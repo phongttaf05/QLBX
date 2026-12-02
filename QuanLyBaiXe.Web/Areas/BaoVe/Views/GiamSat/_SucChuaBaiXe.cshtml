@@ -1,0 +1,13 @@
+@model QuanLyBaiXe.Web.ViewModels.BaoVe.SucChuaBaiXe
+
+<div class="d-flex flex-wrap gap-2 mb-3 small" data-parking-occupancy
+     data-refresh="@Url.Action("SucChuaHienTai", "GiamSat", new { area = "BaoVe" })" aria-live="polite" aria-atomic="true">
+    <span class="badge @(Model.HetChoOTo ? "bg-danger" : "bg-secondary")">
+        Ô tô trong bãi @Model.OToDangGui@(Model.ChoOToToiDa is int capacity ? $"/{capacity}" : "")
+        @if (Model.ChoOToConLai is int available)
+        {
+            <span>· @(available == 0 ? "Hết chỗ" : $"Còn {available} chỗ")</span>
+        }
+    </span>
+    <span class="badge bg-secondary">Xe máy trong bãi @Model.XeMayDangGui</span>
+</div>

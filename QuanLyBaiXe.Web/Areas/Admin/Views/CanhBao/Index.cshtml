@@ -1,0 +1,519 @@
+@model IEnumerable<QuanLyBaiXe.Web.Models.CanhBao>
+@{
+    ViewData["Title"] = "Quản Lý Cảnh Báo An Ninh";
+    var filter = ViewBag.Filter as QuanLyBaiXe.Web.ViewModels.CanhBaoFilterViewModel ?? new();
+    var danhSachNguoiDung = ViewBag.DanhSachNguoiDung as List<QuanLyBaiXe.Web.Models.NguoiDung> ?? new();
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+@Html.AntiForgeryToken()
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0 text-dark"><i class="bi bi-shield-exclamation text-danger me-2"></i>Quản Lý Cảnh Báo An Ninh</h3>
+        <p class="text-muted small mb-0">Theo dõi sự cố an ninh, phân công nhân sự và ghi nhận kết quả xử lý</p>
+    </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm border-start border-danger border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">CẢNH BÁO MỚI</p>
+                        <h3 class="fw-bold text-danger mb-0">@ViewBag.TongCanhBaoMoi</h3>
+                    </div>
+                    <div class="bg-danger bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-bell text-danger fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm border-start border-warning border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">ĐANG XỬ LÝ / PHÂN CÔNG</p>
+                        <h3 class="fw-bold text-warning mb-0">@ViewBag.TongDangXuLy</h3>
+                    </div>
+                    <div class="bg-warning bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-person-gear text-warning fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm border-start border-dark border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">MỨC ĐỘ CAO (KHẨN CẤP)</p>
+                        <h3 class="fw-bold text-dark mb-0">@ViewBag.TongMucDoCao</h3>
+                    </div>
+                    <div class="bg-secondary bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-exclamation-triangle text-dark fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bộ lọc tìm kiếm -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-3">
+        <form method="get" asp-area="Admin" asp-controller="CanhBao" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold mb-1">Loại cảnh báo</label>
+                <select name="LoaiCanhBao" class="form-select form-select-sm">
+                    <option value="">-- Tất cả loại --</option>
+                    <option value="GIAN_LUAN" selected="@(filter.LoaiCanhBao == "GIAN_LUAN")">Gian lận biển số / thẻ</option>
+                    <option value="MAT_KET_NOI_CAMERA" selected="@(filter.LoaiCanhBao == "MAT_KET_NOI_CAMERA")">Mất kết nối Camera</option>
+                    <option value="KHUON_MAT_KHONG_KHOP" selected="@(filter.LoaiCanhBao == "KHUON_MAT_KHONG_KHOP")">Khuôn mặt không khớp</option>
+                    <option value="SAI_BIEN_SO" selected="@(filter.LoaiCanhBao == "SAI_BIEN_SO")">Không khớp biển số vào/ra</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Mức độ</label>
+                <select name="MucDo" class="form-select form-select-sm">
+                    <option value="">-- Tất cả mức độ --</option>
+                    <option value="CAO" selected="@(filter.MucDo == "CAO")">Cao</option>
+                    <option value="TRUNG_BINH" selected="@(filter.MucDo == "TRUNG_BINH")">Trung bình</option>
+                    <option value="THAP" selected="@(filter.MucDo == "THAP")">Thấp</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Trạng thái</label>
+                <select name="TrangThai" class="form-select form-select-sm">
+                    <option value="">-- Tất cả trạng thái --</option>
+                    <option value="MOI" selected="@(filter.TrangThai == "MOI")">Mới (MOI)</option>
+                    <option value="DA_PHAN_CONG" selected="@(filter.TrangThai == "DA_PHAN_CONG")">Đã phân công</option>
+                    <option value="DANG_XU_LY" selected="@(filter.TrangThai == "DANG_XU_LY")">Đang xử lý</option>
+                    <option value="DA_XU_LY" selected="@(filter.TrangThai == "DA_XU_LY")">Đã xử lý</option>
+                    <option value="HUY_BO" selected="@(filter.TrangThai == "HUY_BO")">Đã hủy bỏ</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold mb-1">Người dùng xử lý</label>
+                <select name="MaNguoiDungXuLy" class="form-select form-select-sm">
+                    <option value="">-- Tất cả người dùng --</option>
+                    @foreach (var nd in danhSachNguoiDung)
+                    {
+                        <option value="@nd.MaNguoiDung" selected="@(filter.MaNguoiDungXuLy == nd.MaNguoiDung)">
+                            @(nd.HoTen ?? nd.TenDangNhap)
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-1">
+                <button type="submit" class="btn btn-sm btn-primary w-100">
+                    <i class="bi bi-filter me-1"></i>Lọc
+                </button>
+                <a asp-area="Admin" asp-controller="CanhBao" asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bảng Danh sách Cảnh báo -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="alertTable">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center" style="width: 70px;">Mã</th>
+                        <th>Loại Cảnh Báo & Nội Dung</th>
+                        <th class="text-center">Mức Độ</th>
+                        <th>Thời Gian Tạo</th>
+                        <th>Người Xử Lý</th>
+                        <th class="text-center">Trạng Thái</th>
+                        <th class="text-center" style="width: 170px;">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">Chưa có bản ghi cảnh báo an ninh nào</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center fw-bold">#@item.MaCanhBao</td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    <i class="bi bi-exclamation-circle text-danger me-1"></i>@(item.LoaiCanhBao ?? "Chưa phân loại")
+                                </div>
+                                <div class="small text-muted">@(item.NoiDung ?? "---")</div>
+                                @if (item.MaLuotGui.HasValue)
+                                {
+                                    <div class="small text-primary font-monospace mt-1">
+                                        <i class="bi bi-link-45deg me-1"></i>Lượt gửi #@item.MaLuotGui
+                                    </div>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @{
+                                    string levelBadge = item.MucDo switch
+                                    {
+                                        "CAO" => "bg-danger",
+                                        "TRUNG_BINH" => "bg-warning text-dark",
+                                        _ => "bg-info text-dark"
+                                    };
+                                }
+                                <span class="badge @levelBadge px-2 py-1">@(item.MucDo ?? "THAP")</span>
+                            </td>
+                            <td class="small text-secondary">
+                                <i class="bi bi-clock me-1"></i>@(item.ThoiGianTao?.ToString("dd/MM/yyyy HH:mm:ss") ?? "---")
+                            </td>
+                            <td class="small">
+                                @if (item.MaNguoiDungXuLyNavigation != null)
+                                {
+                                    <div><i class="bi bi-person-check text-success me-1"></i>@(item.MaNguoiDungXuLyNavigation.HoTen ?? item.MaNguoiDungXuLyNavigation.TenDangNhap)</div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted fst-italic">Chưa gán</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @{
+                                    string statusBadge = item.TrangThai switch
+                                    {
+                                        "MOI" => "bg-danger",
+                                        "DA_PHAN_CONG" => "bg-warning text-dark",
+                                        "DANG_XU_LY" => "bg-primary",
+                                        "DA_XU_LY" => "bg-success",
+                                        "HUY_BO" => "bg-secondary",
+                                        _ => "bg-dark"
+                                    };
+
+                                    string statusText = item.TrangThai switch
+                                    {
+                                        "MOI" => "Mới phát hiện",
+                                        "DA_PHAN_CONG" => "Đã phân công",
+                                        "DANG_XU_LY" => "Đang xử lý",
+                                        "DA_XU_LY" => "Đã xử lý",
+                                        "HUY_BO" => "Đã hủy bỏ",
+                                        _ => item.TrangThai ?? "---"
+                                    };
+                                }
+                                <span class="badge @statusBadge px-2 py-1">@statusText</span>
+                            </td>
+                            <td class="text-center">
+                                @if (isAdmin)
+                                {
+                                    <button type="button" class="btn btn-sm btn-outline-warning me-1" onclick="openPhanCongModal(@item.MaCanhBao)" title="Phân công công việc">
+                                        <i class="bi bi-person-plus"></i>
+                                    </button>
+                                }
+                                <button type="button" class="btn btn-sm btn-outline-success me-1" onclick="openXuLyModal(@item.MaCanhBao)" title="Cập nhật kết quả">
+                                    <i class="bi bi-check2-square"></i>
+                                </button>
+                                @if (isAdmin)
+                                {
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmDelete(@item.MaCanhBao)" title="Xóa">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 1: PHÂN CÔNG NGƯỜI XỬ LÝ             -->
+<!-- ========================================== -->
+<div class="modal fade" id="phanCongModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-warning text-dark py-3">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-person-plus-fill me-2"></i>Phân Công Người Xử Lý
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="modalPhanCongAlert" class="alert alert-danger d-none py-2 fs-6"></div>
+                <input type="hidden" id="pcMaCanhBao" value="0" />
+
+                <div class="mb-3">
+                    <label for="pcMaNguoiDungXuLy" class="form-label fw-semibold">Chọn người dùng / Bảo vệ <span class="text-danger">*</span></label>
+                    <select class="form-select" id="pcMaNguoiDungXuLy" required>
+                        <option value="">-- Chọn người dùng --</option>
+                        @foreach (var nd in danhSachNguoiDung)
+                        {
+                            <option value="@nd.MaNguoiDung">@(nd.HoTen ?? nd.TenDangNhap) (ID: #@nd.MaNguoiDung)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="pcGhiChuPhanCong" class="form-label fw-semibold">Ghi chú giao việc</label>
+                    <textarea class="form-control" id="pcGhiChuPhanCong" rows="3" placeholder="Nhập ghi chú giao việc..." maxlength="255"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-top-0 px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-warning px-4 fw-semibold" id="btnSavePhanCong" onclick="savePhanCong()">
+                    <i class="bi bi-check-circle me-1"></i>Lưu Phân Công
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 2: XỬ LÝ / CẬP NHẬT CẢNH BÁO         -->
+<!-- ========================================== -->
+<div class="modal fade" id="xuLyModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-success text-white py-3">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-check2-square me-2"></i>Cập Nhật Kết Quả Xử Lý
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="modalXuLyAlert" class="alert alert-danger d-none py-2 fs-6"></div>
+                <input type="hidden" id="xlMaCanhBao" value="0" />
+
+                <!-- Thông tin tóm tắt sự cố -->
+                <div class="p-3 bg-light rounded border mb-3">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span class="text-muted small">Loại cảnh báo:</span>
+                            <h6 id="xlLoaiCanhBao" class="fw-bold text-danger mb-0">---</h6>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="text-muted small">Nội dung:</span>
+                            <h6 id="xlNoiDung" class="fw-bold text-dark mb-0">---</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="xlTrangThaiMoi" class="form-label fw-semibold">Trạng thái mới <span class="text-danger">*</span></label>
+                        <select class="form-select" id="xlTrangThaiMoi" required>
+                            <option value="DANG_XU_LY">Đang xử lý (DANG_XU_LY)</option>
+                            <option value="DA_XU_LY">Đã xử lý xong (DA_XU_LY)</option>
+                            <option value="HUY_BO">Hủy bỏ / Cảnh báo giả (HUY_BO)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Người chịu trách nhiệm:</label>
+                        <input type="text" id="xlTenNguoiDungXuLy" class="form-control bg-light" readonly value="Chưa gán" />
+                    </div>
+
+                    <div class="col-12">
+                        <label for="xlKetQuaXuLy" class="form-label fw-semibold">Kết quả xử lý <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="xlKetQuaXuLy" rows="4" placeholder="Nhập kết quả hoặc biện pháp đã thực hiện..." required maxlength="500"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-top-0 px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-success px-4" id="btnSaveXuLy" onclick="saveXuLy()">
+                    <i class="bi bi-check-circle me-1"></i>Lưu Kết Quả
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const phanCongModal = new bootstrap.Modal(document.getElementById('phanCongModal'));
+        const xuLyModal = new bootstrap.Modal(document.getElementById('xuLyModal'));
+        const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // 1. Mở Modal Phân Công
+        async function openPhanCongModal(maCanhBao) {
+            const alertDiv = document.getElementById('modalPhanCongAlert');
+            alertDiv.classList.add('d-none');
+
+            document.getElementById('pcMaCanhBao').value = maCanhBao;
+            document.getElementById('pcGhiChuPhanCong').value = '';
+
+            try {
+                const response = await fetch(`/Admin/CanhBao/GetById/${maCanhBao}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    const data = result.data;
+                    document.getElementById('pcMaNguoiDungXuLy').value = data.maNguoiDungXuLy || '';
+                    phanCongModal.show();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi xảy ra khi tải dữ liệu!');
+            }
+        }
+
+        // 2. Thực thi Phân Công qua AJAX
+        async function savePhanCong() {
+            const maCanhBao = parseInt(document.getElementById('pcMaCanhBao').value);
+            const maNguoiDungXuLy = parseInt(document.getElementById('pcMaNguoiDungXuLy').value) || 0;
+            const ghiChuPhanCong = document.getElementById('pcGhiChuPhanCong').value.trim();
+
+            const alertDiv = document.getElementById('modalPhanCongAlert');
+            if (!maNguoiDungXuLy) {
+                alertDiv.innerText = 'Vui lòng chọn người dùng xử lý!';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+
+            const btnSave = document.getElementById('btnSavePhanCong');
+            btnSave.disabled = true;
+
+            const payload = {
+                MaCanhBao: maCanhBao,
+                MaNguoiDungXuLy: maNguoiDungXuLy,
+                GhiChuPhanCong: ghiChuPhanCong
+            };
+
+            try {
+                const response = await fetch('/Admin/CanhBao/PhanCong', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': antiForgeryToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    phanCongModal.hide();
+                    location.reload();
+                } else {
+                    alertDiv.innerHTML = result.message;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (err) {
+                alertDiv.innerText = 'Không thể kết nối đến máy chủ!';
+                alertDiv.classList.remove('d-none');
+            } finally {
+                btnSave.disabled = false;
+            }
+        }
+
+        // 3. Mở Modal Xử Lý Cảnh Báo
+        async function openXuLyModal(maCanhBao) {
+            const alertDiv = document.getElementById('modalXuLyAlert');
+            alertDiv.classList.add('d-none');
+
+            document.getElementById('xlMaCanhBao').value = maCanhBao;
+
+            try {
+                const response = await fetch(`/Admin/CanhBao/GetById/${maCanhBao}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    const data = result.data;
+                    document.getElementById('xlLoaiCanhBao').innerText = data.loaiCanhBao || '---';
+                    document.getElementById('xlNoiDung').innerText = data.noiDung || '---';
+                    document.getElementById('xlTenNguoiDungXuLy').value = data.tenNguoiDungXuLy || 'Chưa gán';
+                    document.getElementById('xlTrangThaiMoi').value = data.trangThai === 'MOI' ? 'DANG_XU_LY' : data.trangThai;
+                    document.getElementById('xlKetQuaXuLy').value = data.ketQuaXuLy || '';
+
+                    xuLyModal.show();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi xảy ra khi lấy thông tin!');
+            }
+        }
+
+        // 4. Thực thi Lưu Kết Quả Xử Lý qua AJAX
+        async function saveXuLy() {
+            const maCanhBao = parseInt(document.getElementById('xlMaCanhBao').value);
+            const trangThaiMoi = document.getElementById('xlTrangThaiMoi').value;
+            const ketQuaXuLy = document.getElementById('xlKetQuaXuLy').value.trim();
+
+            const alertDiv = document.getElementById('modalXuLyAlert');
+            if (!ketQuaXuLy) {
+                alertDiv.innerText = 'Vui lòng nhập kết quả xử lý!';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+
+            const btnSave = document.getElementById('btnSaveXuLy');
+            btnSave.disabled = true;
+
+            const payload = {
+                MaCanhBao: maCanhBao,
+                TrangThaiMoi: trangThaiMoi,
+                KetQuaXuLy: ketQuaXuLy
+            };
+
+            try {
+                const response = await fetch('/Admin/CanhBao/XuLy', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': antiForgeryToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    xuLyModal.hide();
+                    location.reload();
+                } else {
+                    alertDiv.innerHTML = result.message;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (err) {
+                alertDiv.innerText = 'Không thể gửi dữ liệu xử lý!';
+                alertDiv.classList.remove('d-none');
+            } finally {
+                btnSave.disabled = false;
+            }
+        }
+
+        // 5. Thao tác Xóa Cảnh báo
+        async function confirmDelete(maCanhBao) {
+            if (!confirm(`Bạn có chắc chắn muốn xóa bản ghi cảnh báo #${maCanhBao} không?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/Admin/CanhBao/Delete/${maCanhBao}`, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': antiForgeryToken }
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    location.reload();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi xảy ra khi thực hiện xóa!');
+            }
+        }
+    </script>
+}

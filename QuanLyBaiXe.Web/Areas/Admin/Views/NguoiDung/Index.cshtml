@@ -1,0 +1,385 @@
+@model IEnumerable<QuanLyBaiXe.Web.Models.NguoiDung>
+@{
+    ViewData["Title"] = "Quản Lý Tài Khoản Người Dùng";
+    var danhSachQuyen = ViewBag.DanhSachQuyen as List<QuanLyBaiXe.Web.Models.PhanQuyen> ?? new();
+    var danhSachCuDan = ViewBag.DanhSachCuDan as List<QuanLyBaiXe.Web.Models.CuDan> ?? new();
+}
+
+@Html.AntiForgeryToken()
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0 text-dark"><i class="bi bi-person-gear text-primary me-2"></i>Quản Lý Tài Khoản</h3>
+        <p class="text-muted small mb-0">Quản lý tài khoản đăng nhập, trạng thái và phân quyền người dùng</p>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="openCreateModal()">
+        <i class="bi bi-person-plus-fill me-1"></i>Tạo Tài Khoản Mới
+    </button>
+</div>
+
+<!-- Bảng Danh sách Người dùng -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center" style="width: 70px;">Mã</th>
+                        <th>Tài Khoản / Họ Tên</th>
+                        <th>Thông Tin Liên Hệ</th>
+                        <th>Vai Trò</th>
+                        <th>Cư Dân Liên Kết</th>
+                        <th class="text-center">Trạng Thái</th>
+                        <th class="text-center" style="width: 180px;">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">Chưa có dữ liệu người dùng</td>
+                        </tr>
+                    }
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td class="text-center fw-bold">#@user.MaNguoiDung</td>
+                            <td>
+                                <div class="fw-bold text-primary">@user.TenDangNhap</div>
+                                <div class="small text-dark">@user.HoTen</div>
+                            </td>
+                            <td class="small">
+                                <div><i class="bi bi-envelope me-1 text-secondary"></i>@(user.Email ?? "---")</div>
+                                <div><i class="bi bi-phone me-1 text-secondary"></i>@(user.SoDienThoai ?? "---")</div>
+                            </td>
+                            <td>
+                                @{
+                                    string roleBadge = user.MaQuyenNavigation?.TenQuyen switch
+                                    {
+                                        "Admin" => "bg-danger",
+                                        "BaoVe" => "bg-warning text-dark",
+                                        _ => "bg-info text-dark"
+                                    };
+                                }
+                                <span class="badge @roleBadge px-2 py-1">
+                                    @(user.MaQuyenNavigation?.TenQuyen ?? "Chưa gán")
+                                </span>
+                            </td>
+                            <td>
+                                @if (user.MaCuDanNavigation != null)
+                                {
+                                    <span class="badge bg-light text-dark border">
+                                        <i class="bi bi-house-door me-1"></i>@user.MaCuDanNavigation.HoTen
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Khái niệm hệ thống</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <span class="badge @(user.TrangThai == "HOAT_DONG" ? "bg-success" : "bg-secondary")">
+                                    @(user.TrangThai == "HOAT_DONG" ? "Hoạt động" : "Tạm khóa")
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-outline-warning me-1" onclick="openEditModal(@user.MaNguoiDung)" title="Sửa thông tin">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-info me-1" onclick="openResetPasswordModal(@user.MaNguoiDung, '@user.TenDangNhap')" title="Đổi mật khẩu">
+                                    <i class="bi bi-key"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm @(user.TrangThai == "HOAT_DONG" ? "btn-outline-secondary" : "btn-outline-success")" 
+                                        onclick="toggleUserStatus(@user.MaNguoiDung)" 
+                                        title="@(user.TrangThai == "HOAT_DONG" ? "Khóa tài khoản" : "Mở khóa")">
+                                    <i class="bi @(user.TrangThai == "HOAT_DONG" ? "bi-lock-fill" : "bi-unlock-fill")"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 1: THÊM / SỬA TÀI KHOẢN              -->
+<!-- ========================================== -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white py-3">
+                <h5 class="modal-title fw-bold" id="userModalTitle">
+                    <i class="bi bi-person-plus-fill me-2"></i>Thêm Tài Khoản Mới
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="modalUserAlert" class="alert alert-danger d-none py-2 fs-6"></div>
+
+                <form id="userForm">
+                    <input type="hidden" id="MaNguoiDung" value="0" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="TenDangNhap" class="form-label fw-semibold">Tên đăng nhập <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="TenDangNhap" placeholder="VD: baove02..." required />
+                        </div>
+
+                        <div class="col-md-6" id="divPasswordGroup">
+                            <label for="MatKhau" class="form-label fw-semibold">Mật khẩu <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="MatKhau" placeholder="Nhập mật khẩu..." />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="HoTen" class="form-label fw-semibold">Họ và tên <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="HoTen" placeholder="Nhập họ tên đầy đủ..." required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="MaQuyen" class="form-label fw-semibold">Vai trò phân quyền <span class="text-danger">*</span></label>
+                            <select class="form-select" id="MaQuyen" required>
+                                <option value="">-- Chọn vai trò --</option>
+                                @foreach (var q in danhSachQuyen)
+                                {
+                                    <option value="@q.MaQuyen">@q.TenQuyen - (@q.MoTa)</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="Email" class="form-label fw-semibold">Email liên hệ</label>
+                            <input type="email" class="form-control" id="Email" placeholder="name@example.com" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="SoDienThoai" class="form-label fw-semibold">Số điện thoại</label>
+                            <input type="text" class="form-control" id="SoDienThoai" placeholder="09xxxxxxxx" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="MaCuDan" class="form-label fw-semibold">Liên kết Cư dân (Nếu có)</label>
+                            <select class="form-select" id="MaCuDan">
+                                <option value="0">-- Không liên kết (Admin / Bảo vệ) --</option>
+                                @foreach (var c in danhSachCuDan)
+                                {
+                                    <option value="@c.MaCuDan">@c.HoTen - CCCD: @c.SoCccd</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="TrangThai" class="form-label fw-semibold">Trạng thái tài khoản</label>
+                            <select class="form-select" id="TrangThai">
+                                <option value="HOAT_DONG">Hoạt động (HOAT_DONG)</option>
+                                <option value="TAM_KHOA">Tạm khóa (TAM_KHOA)</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light border-top-0 px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="button" class="btn btn-primary px-4" id="btnSaveUser" onclick="saveUser()">
+                    <i class="bi bi-check-circle me-1"></i>Lưu Tài Khoản
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 2: ĐẶT LẠI MẬT KHẨU                   -->
+<!-- ========================================== -->
+<div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-info text-white py-3">
+                <h5 class="modal-title fw-bold fs-6">
+                    <i class="bi bi-key me-2"></i>Đổi Mật Khẩu
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div id="modalResetAlert" class="alert alert-danger d-none py-1 fs-6"></div>
+                <input type="hidden" id="resetUserId" value="0" />
+                <p class="small text-muted mb-2">Tài khoản: <strong id="resetUsername" class="text-primary"></strong></p>
+
+                <div class="mb-2">
+                    <label for="MatKhauMoi" class="form-label fw-semibold small">Mật khẩu mới</label>
+                    <input type="password" class="form-control" id="MatKhauMoi" placeholder="Tối thiểu 6 ký tự" />
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-top-0 p-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-sm btn-info text-white px-3" onclick="saveResetPassword()">Xác Nhận Đổi</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const userModal = new bootstrap.Modal(document.getElementById('userModal'));
+        const resetPasswordModal = new bootstrap.Modal(document.getElementById('resetPasswordModal'));
+        const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // Mở Modal Thêm mới
+        function openCreateModal() {
+            document.getElementById('userForm').reset();
+            document.getElementById('MaNguoiDung').value = '0';
+            document.getElementById('TenDangNhap').disabled = false;
+            document.getElementById('divPasswordGroup').classList.remove('d-none');
+            document.getElementById('modalUserAlert').classList.add('d-none');
+            document.getElementById('userModalTitle').innerHTML = '<i class="bi bi-person-plus-fill me-2"></i>Thêm Tài Khoản Mới';
+            userModal.show();
+        }
+
+        // Mở Modal Sửa
+        async function openEditModal(id) {
+            document.getElementById('modalUserAlert').classList.add('d-none');
+            try {
+                const response = await fetch(`/Admin/NguoiDung/GetById/${id}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('MaNguoiDung').value = result.data.maNguoiDung;
+                    document.getElementById('TenDangNhap').value = result.data.tenDangNhap;
+                    document.getElementById('TenDangNhap').disabled = true; // Không cho sửa tên đăng nhập
+                    document.getElementById('divPasswordGroup').classList.add('d-none'); // Ẩn ô mật khẩu khi sửa
+                    document.getElementById('HoTen').value = result.data.hoTen;
+                    document.getElementById('Email').value = result.data.email || '';
+                    document.getElementById('SoDienThoai').value = result.data.soDienThoai || '';
+                    document.getElementById('MaQuyen').value = result.data.maQuyen;
+                    document.getElementById('MaCuDan').value = result.data.maCuDan || 0;
+                    document.getElementById('TrangThai').value = result.data.trangThai;
+
+                    document.getElementById('userModalTitle').innerHTML = '<i class="bi bi-pencil-square me-2"></i>Cập Nhật Tài Khoản';
+                    userModal.show();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Lỗi kết nối máy chủ!');
+            }
+        }
+
+        // Lưu dữ liệu Thêm / Sửa qua AJAX
+        async function saveUser() {
+            const id = parseInt(document.getElementById('MaNguoiDung').value);
+            const payload = {
+                MaNguoiDung: id,
+                TenDangNhap: document.getElementById('TenDangNhap').value.trim(),
+                MatKhau: document.getElementById('MatKhau').value,
+                HoTen: document.getElementById('HoTen').value.trim(),
+                Email: document.getElementById('Email').value.trim(),
+                SoDienThoai: document.getElementById('SoDienThoai').value.trim(),
+                MaQuyen: parseInt(document.getElementById('MaQuyen').value) || 0,
+                MaCuDan: parseInt(document.getElementById('MaCuDan').value) || 0,
+                TrangThai: document.getElementById('TrangThai').value
+            };
+
+            const alertDiv = document.getElementById('modalUserAlert');
+
+            if (!payload.TenDangNhap || !payload.HoTen || !payload.MaQuyen) {
+                alertDiv.innerHTML = 'Vui lòng điền đầy đủ các thông tin bắt buộc (*)!';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+
+            const btnSave = document.getElementById('btnSaveUser');
+            btnSave.disabled = true;
+
+            try {
+                const response = await fetch('/Admin/NguoiDung/Save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': antiForgeryToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    userModal.hide();
+                    location.reload();
+                } else {
+                    alertDiv.innerHTML = result.message;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (err) {
+                alertDiv.innerHTML = 'Có lỗi xảy ra khi truyền tải dữ liệu!';
+                alertDiv.classList.remove('d-none');
+            } finally {
+                btnSave.disabled = false;
+            }
+        }
+
+        // Đổi trạng thái (Khóa / Mở khóa)
+        async function toggleUserStatus(id) {
+            if (!confirm('Bạn có chắc chắn muốn đổi trạng thái tài khoản này?')) return;
+
+            try {
+                const response = await fetch(`/Admin/NguoiDung/ToggleStatus/${id}`, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': antiForgeryToken }
+                });
+                const result = await response.json();
+                if (result.success) {
+                    location.reload();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi xảy ra!');
+            }
+        }
+
+        // Mở Modal Reset Mật khẩu
+        function openResetPasswordModal(id, username) {
+            document.getElementById('resetUserId').value = id;
+            document.getElementById('resetUsername').innerText = username;
+            document.getElementById('MatKhauMoi').value = '';
+            document.getElementById('modalResetAlert').classList.add('d-none');
+            resetPasswordModal.show();
+        }
+
+        // Thực hiện Reset Mật khẩu
+        async function saveResetPassword() {
+            const id = parseInt(document.getElementById('resetUserId').value);
+            const matKhauMoi = document.getElementById('MatKhauMoi').value;
+            const alertDiv = document.getElementById('modalResetAlert');
+
+            if (!matKhauMoi || matKhauMoi.length < 6) {
+                alertDiv.innerText = 'Mật khẩu mới phải có tối thiểu 6 ký tự!';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+
+            try {
+                const response = await fetch('/Admin/NguoiDung/ResetPassword', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': antiForgeryToken
+                    },
+                    body: JSON.stringify({ MaNguoiDung: id, MatKhauMoi: matKhauMoi })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert(result.message);
+                    resetPasswordModal.hide();
+                } else {
+                    alertDiv.innerText = result.message;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (err) {
+                alert('Không thể cập nhật mật khẩu!');
+            }
+        }
+    </script>
+}

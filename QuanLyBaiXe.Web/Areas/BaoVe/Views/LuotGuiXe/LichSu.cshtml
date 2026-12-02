@@ -1,0 +1,138 @@
+@model List<QuanLyBaiXe.Web.Models.LuotGuiXe>
+@{
+    ViewData["Title"] = "Lịch sử lượt gửi xe";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-info"><i class="bi bi-clock-history me-2"></i>TRA CỨU LỊCH SỬ GỬI XE</h4>
+        <div class="text-muted small">Tra cứu toàn bộ lượt xe vào/ra, đối soát biển số, ảnh chụp và người xác nhận</div>
+    </div>
+</div>
+
+<!-- Form tìm kiếm -->
+<div class="card card-station mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Mã lượt gửi</label>
+                <input type="number" name="maLuot" value="@ViewBag.MaLuot" class="form-control bg-dark text-white border-secondary" placeholder="Nhập mã..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Biển số xe</label>
+                <input type="text" name="bienSo" value="@ViewBag.BienSo" class="form-control bg-dark text-white border-secondary text-uppercase" placeholder="Nhập biển số..." />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Từ ngày</label>
+                <input type="date" name="tuNgay" value="@ViewBag.TuNgay" class="form-control bg-dark text-white border-secondary" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Đến ngày</label>
+                <input type="date" name="denNgay" value="@ViewBag.DenNgay" class="form-control bg-dark text-white border-secondary" />
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">
+                    <i class="bi bi-search me-1"></i>Tìm kiếm
+                </button>
+                <a asp-action="LichSu" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-clockwise"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card card-station">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-station table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Mã</th>
+                        <th>Biển số vào / ra</th>
+                        <th>Loại vé</th>
+                        <th>Thời gian / làn vào</th>
+                        <th>Thời gian / làn ra</th>
+                        <th>Số tiền</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-journal-x fs-1 d-block mb-2"></i>
+                                Không tìm thấy lịch sử lượt gửi phù hợp.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-info">#@item.MaLuotGui</td>
+                                <td>
+                                    <div class="badge bg-light text-dark font-monospace mb-1">@item.BienSoVao</div>
+                                    @if (!string.IsNullOrEmpty(item.BienSoRa) && item.BienSoRa != item.BienSoVao)
+                                    {
+                                        <div class="small text-danger">Ra: @item.BienSoRa</div>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.LoaiVe == "VE_THANG")
+                                    {
+                                        <span class="badge bg-success">Vé tháng</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info text-dark">Vé lượt</span>
+                                    }
+                                </td>
+                                <td>
+                                    @(item.ThoiGianVao?.ToString("dd/MM/yyyy HH:mm") ?? "-")
+                                    <div class="small text-muted">@(item.LanVao?.TenLan ?? "—")</div>
+                                </td>
+                                <td>
+                                    @(item.ThoiGianRa?.ToString("dd/MM/yyyy HH:mm") ?? "-")
+                                    <div class="small text-muted">@(item.LanRa?.TenLan ?? "—")</div>
+                                </td>
+                                <td>
+                                    @if (item.TienThanhToan.HasValue && item.TienThanhToan > 0)
+                                    {
+                                        <span class="fw-bold text-warning">@item.TienThanhToan.Value.ToString("N0") đ</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">0 đ</span>
+                                    }
+                                </td>
+                                <td>
+                                    @switch (item.TrangThaiLuot)
+                                    {
+                                        case "TRONG_BAI":
+                                            <span class="badge bg-warning text-dark">Trong bãi</span>
+                                            break;
+                                        case "DA_RA":
+                                            <span class="badge bg-success">Đã ra</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-secondary">@item.TrangThaiLuot</span>
+                                            break;
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a asp-action="ChiTiet" asp-route-id="@item.MaLuotGui" class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

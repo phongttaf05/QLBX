@@ -1,0 +1,36 @@
+@model QuanLyBaiXe.Web.ViewModels.BaoVe.PhanTichCongViewModel
+@{
+    bool isExit = Model is QuanLyBaiXe.Web.ViewModels.BaoVe.CongRaViewModel;
+}
+
+<section class="card card-station mb-3" data-mixed-gate
+         data-gate-direction="@(isExit ? "exit" : "entry")"
+         data-resume="@Url.Action("TiepTucCameraTongHop")"
+         data-stream="@Url.Action("CameraTongHop", new { maLan = Model.MaLan })">
+    <div class="card-header d-flex justify-content-between align-items-center gap-2">
+        <span>Camera làn tổng hợp · YouTube</span>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-outline-warning d-none" data-mixed-continue>Bỏ qua xe</button>
+            <button type="button" class="btn btn-sm btn-outline-info d-none" data-mixed-retry>Kết nối lại</button>
+        </div>
+    </div>
+    <div class="card-body">
+        <p class="small text-info mb-2" role="status" data-mixed-status>Đang kết nối camera…</p>
+        <div class="row g-2">
+            <div class="col-12 col-xl-7">
+                <img class="img-fluid w-100 rounded d-none" alt="Hình ảnh từ camera làn tổng hợp" data-mixed-frame />
+            </div>
+            <div class="col-12 col-xl-5 d-grid gap-2 align-content-start overflow-auto"
+                 style="max-height: min(60vh, 30rem)" aria-label="Ảnh khối xe và biển số đã nhận diện" data-mixed-crops></div>
+        </div>
+        <form asp-action="PhanTichCameraTongHop" method="post" data-mixed-analysis>
+            <input type="hidden" name="maLan" value="@Model.MaLan" />
+        </form>
+        <details class="mt-3">
+            <summary class="small text-info">Ảnh đối chiếu và nhập thủ công</summary>
+            <div class="mt-2" data-mixed-evidence>
+                <partial name="_AnhNhanDang" model="Model" />
+            </div>
+        </details>
+    </div>
+</section>

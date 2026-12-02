@@ -1,0 +1,105 @@
+@model List<QuanLyBaiXe.Web.ViewModels.CuDan.ThanhToanCuDanViewModel>
+@{
+    ViewData["Title"] = "Lịch sử thanh toán";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="bi bi-receipt text-primary me-2"></i>Lịch sử giao dịch thanh toán</h4>
+        <div class="text-muted small">Danh sách các hóa đơn, giao dịch thanh toán phí gửi xe của các phương tiện liên kết</div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Mã GD</th>
+                        <th>Phương tiện</th>
+                        <th>Lượt gửi</th>
+                        <th>Số tiền</th>
+                        <th>Phương thức</th>
+                        <th>Thời gian</th>
+                        <th>Trạng thái</th>
+                        <th>Ghi chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-wallet2 fs-1 d-block mb-2"></i>
+                                Chưa có giao dịch thanh toán nào được ghi nhận.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold font-monospace text-secondary">
+                                    @(item.MaGiaoDich ?? $"#TT_{item.MaThanhToan}")
+                                </td>
+                                <td>
+                                    <span class="badge bg-dark font-monospace">@(item.BienSo ?? "-")</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">#@item.MaLuotGui</span>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-success fs-6">
+                                        @(item.SoTien?.ToString("N0") ?? "0") đ
+                                    </span>
+                                </td>
+                                <td>
+                                    @switch (item.PhuongThucThanhToan)
+                                    {
+                                        case "TIEN_MAT":
+                                            <span class="badge bg-secondary"><i class="bi bi-cash me-1"></i>Tiền mặt</span>
+                                            break;
+                                        case "CHUYEN_KHOAN":
+                                            <span class="badge bg-primary"><i class="bi bi-bank me-1"></i>Chuyển khoản</span>
+                                            break;
+                                        case "VI_DIEN_TU":
+                                            <span class="badge bg-info text-dark"><i class="bi bi-wallet me-1"></i>Ví điện tử</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-light text-dark">@(item.PhuongThucThanhToan ?? "Khác")</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>
+                                    <div>@(item.ThoiGianThanhToan?.ToString("dd/MM/yyyy HH:mm") ?? "-")</div>
+                                </td>
+                                <td>
+                                    @switch (item.TrangThaiThanhToan)
+                                    {
+                                        case "THANH_CONG":
+                                            <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Thành công</span>
+                                            break;
+                                        case "CHO_XU_LY":
+                                            <span class="badge bg-warning text-dark"><i class="bi bi-clock me-1"></i>Chờ xử lý</span>
+                                            break;
+                                        case "THAT_BAI":
+                                            <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Thất bại</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-light text-dark">@item.TrangThaiThanhToan</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>
+                                    <small class="text-muted text-break">@(item.GhiChu ?? "-")</small>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

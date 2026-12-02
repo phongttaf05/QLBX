@@ -1,0 +1,16 @@
+@using QuanLyBaiXe.Web.Models
+@model int?
+@{
+    var types = (IReadOnlyList<LoaiXe>)ViewBag.LoaiXeTongHop;
+}
+
+<label class="form-label small mb-3">
+    Loại xe
+    <select name="MaLoaiXeChon" class="form-select form-select-sm bg-dark text-white border-secondary">
+        <option value="">Theo kết quả nhận diện hoặc hồ sơ xe</option>
+        @foreach (var type in types)
+        {
+            <option value="@type.MaLoaiXe" selected="@(type.MaLoaiXe == Model)">@type.TenLoaiXe</option>
+        }
+    </select>
+</label>

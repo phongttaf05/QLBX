@@ -1,0 +1,77 @@
+@model IReadOnlyList<QuanLyBaiXe.Web.Models.TheXeThang>
+@{
+    ViewData["Title"] = "Duyệt vé tháng";
+    bool daXuLy = ViewBag.DaXuLy == true;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="h3 mb-0">Duyệt vé tháng</h1>
+    <a asp-controller="TheXeThang" asp-action="Index" class="btn btn-outline-secondary">Danh sách vé tháng</a>
+</div>
+<nav class="nav nav-tabs mb-3" aria-label="Trạng thái yêu cầu">
+    <a asp-action="Index" class="nav-link @(!daXuLy ? "active" : "")">Chờ duyệt</a>
+    <a asp-action="Index" asp-route-daXuLy="true" class="nav-link @(daXuLy ? "active" : "")">Đã xử lý</a>
+</nav>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-3">Yêu cầu / Ngày gửi</th>
+                    <th>Cư dân / Căn hộ</th>
+                    <th>Phương tiện</th>
+                    <th>Kỳ vé</th>
+                    <th>Phí</th>
+                    <th>Trạng thái</th>
+                    <th><span class="visually-hidden">Thao tác</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-4">@(daXuLy ? "Chưa có yêu cầu đã xử lý." : "Chưa có yêu cầu chờ duyệt.")</td></tr>
+                }
+                @foreach (var ticket in Model)
+                {
+                    <tr>
+                        <td class="ps-3">
+                            <strong>#@ticket.MaThe</strong>
+                            <div class="small text-muted">@(ticket.NgayDangKy?.ToString("dd/MM/yyyy") ?? "—")</div>
+                        </td>
+                        <td>
+                            <div>@(ticket.NguoiGuiYeuCau?.HoTen ?? "—")</div>
+                            <small class="text-muted">@ticket.MaCanHoNavigation?.SoCanHo @ticket.MaCanHoNavigation?.ToaNha</small>
+                        </td>
+                        <td class="font-monospace">@ticket.MaPhuongTienNavigation?.BienSo</td>
+                        <td>@(ticket.NgayBatDau?.ToString("dd/MM/yyyy") ?? "—") – @(ticket.NgayHetHan?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>@(ticket.TongTienVe is decimal fee ? $"{fee:N0} đ" : "—")</td>
+                        <td>
+                            @if (!daXuLy)
+                            {
+                                <span class="badge text-bg-warning">Chờ duyệt</span>
+                            }
+                            else if (ticket.LyDoTuChoi != null)
+                            {
+                                <span class="badge text-bg-danger">Đã từ chối</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-success">Đã duyệt</span>
+                            }
+                            @if (ticket.ThoiGianXuLy.HasValue)
+                            {
+                                <div class="small text-muted">@ticket.ThoiGianXuLy.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                            }
+                        </td>
+                        <td class="text-end pe-3">
+                            <a asp-action="ChiTiet" asp-route-id="@ticket.MaThe" class="btn btn-sm btn-outline-primary">
+                                @(daXuLy ? "Xem chi tiết" : "Xét duyệt")
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

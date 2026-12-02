@@ -1,0 +1,72 @@
+@model QuanLyBaiXe.Web.ViewModels.CuDan.GiaHanTheXeThangViewModel
+@{
+    ViewData["Title"] = "Gia hạn vé tháng";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header py-3 bg-white">
+                <span class="fs-5 text-primary"><i class="bi bi-arrow-repeat me-2"></i>Gia hạn vé tháng #@Model.MaThe</span>
+            </div>
+            <div class="card-body p-4">
+                <div class="p-3 bg-light rounded-3 mb-4 border">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted">Phương tiện:</span>
+                        <span class="badge bg-dark font-monospace fs-6">@Model.BienSo</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted">Loại xe:</span>
+                        <span class="fw-semibold">@Model.TenLoaiXe</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted">Đơn giá gia hạn</span>
+                        <span class="fw-semibold">@(Model.GiaMoiThang is decimal rate ? $"{rate:N0} đ/tháng" : "Chưa cấu hình")</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted">Hết hạn hiện tại:</span>
+                        <span class="fw-bold text-danger">@(Model.NgayHetHanHienTai?.ToString("dd/MM/yyyy") ?? "-")</span>
+                    </div>
+                </div>
+
+                <form asp-action="GiaHan" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="MaThe" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="SoThangGiaHan" class="form-label fw-semibold"></label>
+                        <select asp-for="SoThangGiaHan" class="form-select">
+                            <option value="1">Gia hạn thêm 1 Tháng</option>
+                            <option value="3">Gia hạn thêm 3 Tháng</option>
+                            <option value="6">Gia hạn thêm 6 Tháng</option>
+                            <option value="12">Gia hạn thêm 12 Tháng (1 Năm)</option>
+                        </select>
+                        <span asp-validation-for="SoThangGiaHan" class="text-danger small"></span>
+                        <div class="form-text small">Hệ thống sẽ tạo kỳ vé mới nối tiếp sau ngày hết hạn cũ và lưu lịch sử.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="GhiChu" class="form-label fw-semibold"></label>
+                        <textarea asp-for="GhiChu" class="form-control" rows="2" placeholder="Ghi chú thêm nếu có..."></textarea>
+                        <span asp-validation-for="GhiChu" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-3 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Hủy & Quay lại
+                        </a>
+                        <button type="submit" class="btn btn-success" disabled="@(!Model.GiaMoiThang.HasValue)">
+                            <i class="bi bi-check-circle me-1"></i>Xác nhận gửi yêu cầu gia hạn
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

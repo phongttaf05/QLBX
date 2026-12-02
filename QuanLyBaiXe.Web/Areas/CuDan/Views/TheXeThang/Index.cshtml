@@ -1,0 +1,128 @@
+@model List<QuanLyBaiXe.Web.ViewModels.CuDan.TheXeThangCuDanViewModel>
+@{
+    ViewData["Title"] = "Vé tháng & Gia hạn";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="bi bi-card-checklist text-primary me-2"></i>Quản lý vé tháng</h4>
+        <div class="text-muted small">Theo dõi danh sách thẻ xe tháng, thời hạn hiệu lực và gửi yêu cầu cấp mới / gia hạn</div>
+    </div>
+    <a asp-action="DangKy" class="btn btn-primary shadow-sm">
+        <i class="bi bi-plus-circle me-1"></i>Đăng ký vé tháng mới
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Mã vé</th>
+                        <th>Phương tiện</th>
+                        <th>Căn hộ</th>
+                        <th>Ngày đăng ký / Thời hạn</th>
+                        <th>Phí kỳ vé</th>
+                        <th>Trạng thái</th>
+                        <th>Ghi chú</th>
+                        <th class="text-end pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-card-text fs-1 d-block mb-2"></i>
+                                Bạn chưa có vé tháng nào. Bấm <strong>"Đăng ký vé tháng mới"</strong> cho phương tiện đã được duyệt.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-secondary">#@item.MaThe</td>
+                                <td>
+                                    <div class="badge bg-dark font-monospace mb-1">@item.BienSo</div>
+                                    <div class="small text-muted">@item.HangXe @item.MauXe (@item.TenLoaiXe)</div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        <i class="bi bi-building me-1"></i>P.@item.SoCanHo (@item.ToaNha)
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="small">Đăng ký @(item.NgayDangKy?.ToString("dd/MM/yyyy") ?? "—")</div>
+                                    <div class="small">Từ: <strong>@(item.NgayBatDau?.ToString("dd/MM/yyyy") ?? "-")</strong></div>
+                                    <div class="small">Đến: <strong>@(item.NgayHetHan?.ToString("dd/MM/yyyy") ?? "-")</strong></div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">@(item.TongTienVe is decimal total ? $"{total:N0} đ" : "—")</div>
+                                    @if (item.GiaMoiThang is decimal rate)
+                                    {
+                                        <small class="text-muted">@rate.ToString("N0") đ/tháng</small>
+                                    }
+                                </td>
+                                <td>
+                                    @switch (item.TrangThai)
+                                    {
+                                        case "DANG_HIEU_LUC":
+                                            <span class="badge bg-success">Đang hiệu lực</span>
+                                            break;
+                                        case "CHO_DUYET":
+                                            <span class="badge bg-warning text-dark"><i class="bi bi-clock me-1"></i>Chờ Admin duyệt</span>
+                                            break;
+                                        case "CHUA_HIEU_LUC":
+                                            <span class="badge bg-info text-dark">Chưa hiệu lực</span>
+                                            break;
+                                        case "HET_HAN":
+                                            <span class="badge bg-danger">Hết hạn</span>
+                                            break;
+                                        case "TU_CHOI":
+                                            <span class="badge bg-danger">Đã từ chối</span>
+                                            break;
+                                        case "TAM_KHOA":
+                                            <span class="badge bg-secondary">Tạm khóa</span>
+                                            break;
+                                        case "HUY":
+                                            <span class="badge bg-dark">Đã hủy</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-light text-dark">@item.TrangThai</span>
+                                            break;
+                                    }
+                                    @if (item.ThoiGianXuLy is DateTime processed)
+                                    {
+                                        <div class="small text-muted">@processed.ToString("dd/MM/yyyy HH:mm")</div>
+                                    }
+                                </td>
+                                <td>
+                                    <small class="text-muted text-break">@(item.GhiChu ?? "-")</small>
+                                    @if (!string.IsNullOrWhiteSpace(item.LyDoTuChoi))
+                                    {
+                                        <div class="small text-danger text-break">Lý do từ chối: @item.LyDoTuChoi</div>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    @if (item.CoTheGiaHan)
+                                    {
+                                        <a asp-action="GiaHan" asp-route-id="@item.MaThe" class="btn btn-sm btn-outline-success">
+                                            <i class="bi bi-arrow-repeat me-1"></i>Gia hạn
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">-</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

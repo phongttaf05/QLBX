@@ -1,0 +1,442 @@
+@model IEnumerable<QuanLyBaiXe.Web.Models.LuotGuiXe>
+@{
+    ViewData["Title"] = "Quản Lý Lượt Gửi Xe";
+    var filter = ViewBag.Filter as QuanLyBaiXe.Web.ViewModels.LuotGuiXeFilterViewModel ?? new();
+    var danhSachLoaiXe = ViewBag.DanhSachLoaiXe as List<QuanLyBaiXe.Web.Models.LoaiXe> ?? new();
+}
+
+@Html.AntiForgeryToken()
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0 text-dark"><i class="bi bi-clock-history text-primary me-2"></i>Quản Lý Lượt Gửi Xe</h3>
+        <p class="text-muted small mb-0">Theo dõi luồng xe đang gửi trong bãi và tra cứu nhật ký lịch sử vào/ra</p>
+    </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm border-start border-primary border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">XE ĐANG TRONG BÃI</p>
+                        <h3 class="fw-bold text-primary mb-0">@ViewBag.TongDangTrongBai</h3>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-p-square text-primary fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm border-start border-success border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">LƯỢT VÀO HÔM NAY</p>
+                        <h3 class="fw-bold text-success mb-0">@ViewBag.TongXeVaoHomNay</h3>
+                    </div>
+                    <div class="bg-success bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-box-arrow-in-right text-success fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm border-start border-info border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">LƯỢT RA HÔM NAY</p>
+                        <h3 class="fw-bold text-info mb-0">@ViewBag.TongXeRaHomNay</h3>
+                    </div>
+                    <div class="bg-info bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-box-arrow-right text-info fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Form Lọc Nâng Cao -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-3">
+        <form method="get" asp-area="Admin" asp-controller="LuotGuiXe" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Biển số xe</label>
+                <input type="text" name="BienSo" class="form-control form-control-sm text-uppercase" placeholder="VD: 37A12345..." value="@filter.BienSo" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Trạng thái lượt</label>
+                <select name="TrangThaiLuot" class="form-select form-select-sm">
+                    <option value="">-- Tất cả trạng thái --</option>
+                    <option value="TRONG_BAI" selected="@(filter.TrangThaiLuot == "TRONG_BAI")">Đang trong bãi (TRONG_BAI)</option>
+                    <option value="DA_RA" selected="@(filter.TrangThaiLuot == "DA_RA")">Đã ra bãi (DA_RA)</option>
+                    <option value="CANH_BAO_GIAN_LUAN" selected="@(filter.TrangThaiLuot == "CANH_BAO_GIAN_LUAN")">Cảnh báo gian lận</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Loại vé</label>
+                <select name="LoaiVe" class="form-select form-select-sm">
+                    <option value="">-- Tất cả loại vé --</option>
+                    <option value="VE_THANG" selected="@(filter.LoaiVe == "VE_THANG")">Vé tháng</option>
+                    <option value="VE_LUOT" selected="@(filter.LoaiVe == "VE_LUOT")">Vé lượt</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Từ ngày vào</label>
+                <input type="date" name="TuNgay" class="form-control form-control-sm" value="@(filter.TuNgay?.ToString("yyyy-MM-dd"))" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Đến ngày vào</label>
+                <input type="date" name="DenNgay" class="form-control form-control-sm" value="@(filter.DenNgay?.ToString("yyyy-MM-dd"))" />
+            </div>
+            <div class="col-md-2 d-flex gap-1">
+                <button type="submit" class="btn btn-sm btn-primary w-100">
+                    <i class="bi bi-filter me-1"></i>Lọc
+                </button>
+                <a asp-area="Admin" asp-controller="LuotGuiXe" asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bảng Danh sách Lượt Gửi Xe -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center" style="width: 70px;">Mã</th>
+                        <th>Biển Số Xe</th>
+                        <th>Loại Vé / Loại Xe</th>
+                        <th>Thời Gian Vào</th>
+                        <th>Thời Gian Ra</th>
+                        <th>Số Tiền</th>
+                        <th class="text-center">Trạng Thái</th>
+                        <th class="text-center" style="width: 120px;">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">Không tìm thấy lượt gửi xe nào phù hợp</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center fw-bold">#@item.MaLuotGui</td>
+                            <td>
+                                <div class="fw-bold text-primary font-monospace fs-6">
+                                    @(item.BienSoVao ?? item.BienSoRa ?? "---")
+                                </div>
+                                @if (item.MaTheNavigation?.MaCanHoNavigation != null)
+                                {
+                                    <div class="small text-muted">
+                                        <i class="bi bi-house me-1"></i>Căn @item.MaTheNavigation.MaCanHoNavigation.SoCanHo
+                                    </div>
+                                }
+                            </td>
+                            <td>
+                                <div class="mb-1">
+                                    <span class="badge @(item.LoaiVe == "VE_THANG" ? "bg-info text-dark" : "bg-secondary")">
+                                        @(item.LoaiVe == "VE_THANG" ? "Vé tháng" : "Vé lượt")
+                                    </span>
+                                </div>
+                                <div class="small text-muted">@(item.MaLoaiXeNavigation?.TenLoaiXe ?? "Khác")</div>
+                            </td>
+                            <td class="small">
+                                <div><i class="bi bi-box-arrow-in-right text-success me-1"></i>@(item.ThoiGianVao?.ToString("dd/MM/yyyy HH:mm:ss") ?? "---")</div>
+                                <div class="text-muted">Bảo vệ: @(item.MaBaoVeVaoNavigation?.HoTen ?? "---")</div>
+                            </td>
+                            <td class="small">
+                                @if (item.ThoiGianRa.HasValue)
+                                {
+                                    <div><i class="bi bi-box-arrow-right text-danger me-1"></i>@item.ThoiGianRa.Value.ToString("dd/MM/yyyy HH:mm:ss")</div>
+                                    <div class="text-muted">Bảo vệ: @(item.MaBaoVeRaNavigation?.HoTen ?? "---")</div>
+                                }
+                                else
+                                {
+                                    <span class="text-success fw-semibold"><i class="bi bi-dash-circle me-1"></i>Đang trong bãi</span>
+                                }
+                            </td>
+                            <td class="fw-bold text-success">
+                                @(item.TienThanhToan.HasValue ? item.TienThanhToan.Value.ToString("N0") + " đ" : "0 đ")
+                            </td>
+                            <td class="text-center">
+                                @{
+                                    string statusBadge = item.TrangThaiLuot switch
+                                    {
+                                        "TRONG_BAI" => "bg-success",
+                                        "DA_RA" => "bg-secondary",
+                                        "CANH_BAO_GIAN_LUAN" => "bg-danger",
+                                        _ => "bg-dark"
+                                    };
+
+                                    string statusText = item.TrangThaiLuot switch
+                                    {
+                                        "TRONG_BAI" => "Trong bãi",
+                                        "DA_RA" => "Đã ra",
+                                        "CANH_BAO_GIAN_LUAN" => "Gian lận",
+                                        _ => item.TrangThaiLuot ?? "Khác"
+                                    };
+                                }
+                                <span class="badge @statusBadge px-2 py-1">@statusText</span>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-outline-primary" onclick="openDetailModal(@item.MaLuotGui)" title="Xem đối chiếu hình ảnh & AI">
+                                    <i class="bi bi-eye me-1"></i>Chi Tiết
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL: CHI TIẾT LƯỢT GỬI & ĐỐI CHIẾU AI     -->
+<!-- ========================================== -->
+<div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white py-3">
+                <h5 class="modal-title fw-bold" id="detailModalTitle">
+                    <i class="bi bi-card-image me-2"></i>Chi Tiết Đối Chiếu Lượt Gửi Xe #<span id="detailMaLuot"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-4">
+                    <!-- Cột trái: Ảnh Cổng Vào -->
+                    <div class="col-md-6 border-end">
+                        <div class="card border-0 bg-light p-3">
+                            <h6 class="fw-bold text-success border-bottom pb-2 mb-3">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>THÔNG TIN CỔNG VÀO
+                            </h6>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Biển số vào:</span>
+                                    <strong id="dtBienSoVao" class="font-monospace fs-5 text-primary">---</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Thời gian vào:</span>
+                                    <strong id="dtThoiGianVao" class="small text-dark">---</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Camera / Bảo vệ:</span>
+                                    <span id="dtBaoVeVao" class="small text-dark">---</span>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Phương thức xác thực:</span>
+                                    <span id="dtXacThucVao" class="badge bg-secondary">---</span>
+                                </div>
+                            </div>
+                            <!-- Images In -->
+                            <div class="row g-2">
+                                <div class="col-6 text-center">
+                                    <span class="small fw-semibold d-block mb-1">Ảnh xe vào</span>
+                                    <img id="dtImgXeVao" src="#" class="img-fluid rounded border bg-white" style="max-height: 180px; object-fit: contain;" alt="Xe Vào" />
+                                </div>
+                                <div class="col-6 text-center">
+                                    <span class="small fw-semibold d-block mb-1">Ảnh mặt vào</span>
+                                    <img id="dtImgMatVao" src="#" class="img-fluid rounded border bg-white" style="max-height: 180px; object-fit: contain;" alt="Mặt Vào" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Ảnh Cổng Ra -->
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light p-3">
+                            <h6 class="fw-bold text-danger border-bottom pb-2 mb-3">
+                                <i class="bi bi-box-arrow-right me-2"></i>THÔNG TIN CỔNG RA
+                            </h6>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Biển số ra:</span>
+                                    <strong id="dtBienSoRa" class="font-monospace fs-5 text-primary">---</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Thời gian ra:</span>
+                                    <strong id="dtThoiGianRa" class="small text-dark">---</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Camera / Bảo vệ:</span>
+                                    <span id="dtBaoVeRa" class="small text-dark">---</span>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Phương thức xác thực:</span>
+                                    <span id="dtXacThucRa" class="badge bg-secondary">---</span>
+                                </div>
+                            </div>
+                            <!-- Images Out -->
+                            <div class="row g-2">
+                                <div class="col-6 text-center">
+                                    <span class="small fw-semibold d-block mb-1">Ảnh xe ra</span>
+                                    <img id="dtImgXeRa" src="#" class="img-fluid rounded border bg-white" style="max-height: 180px; object-fit: contain;" alt="Xe Ra" />
+                                </div>
+                                <div class="col-6 text-center">
+                                    <span class="small fw-semibold d-block mb-1">Ảnh mặt ra</span>
+                                    <img id="dtImgMatRa" src="#" class="img-fluid rounded border bg-white" style="max-height: 180px; object-fit: contain;" alt="Mặt Ra" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kết quả AI & Ghi chú xử lý -->
+                    <div class="col-12">
+                        <div class="card border shadow-sm">
+                            <div class="card-header bg-white py-2">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-cpu text-primary me-2"></i>Kết Quả AI Nhận Dạng & Xử Lý Ngoại Lệ</h6>
+                            </div>
+                            <div class="card-body p-3">
+                                <div id="dtAiResultsContainer" class="mb-3">
+                                    <!-- Dynamic AI Log Table -->
+                                </div>
+
+                                <div class="row g-2 align-items-center">
+                                    <div class="col-md-9">
+                                        <label class="form-label small fw-semibold mb-1">Ghi chú lý do mở barrier thủ công (Ngoại lệ):</label>
+                                        <input type="text" id="dtLyDoMoTay" class="form-control form-control-sm" placeholder="Nhập lý do bảo vệ xác nhận thủ công..." />
+                                    </div>
+                                    <div class="col-md-3 mt-md-4">
+                                        <button type="button" class="btn btn-sm btn-warning w-100 fw-semibold" onclick="saveNote()">
+                                            <i class="bi bi-save me-1"></i>Lưu Ghi Chú
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-top-0 px-4 py-2">
+                <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const detailModal = new bootstrap.Modal(document.getElementById('detailModal'));
+        const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // AJAX lấy chi tiết lượt gửi xe đối chiếu AI & Hình ảnh
+        async function openDetailModal(id) {
+            document.getElementById('detailMaLuot').innerText = id;
+
+            try {
+                const response = await fetch(`/Admin/LuotGuiXe/GetById/${id}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    const data = result.data;
+
+                    // Cổng Vào
+                    document.getElementById('dtBienSoVao').innerText = data.bienSoVao || '---';
+                    document.getElementById('dtThoiGianVao').innerText = data.thoiGianVao ? new Date(data.thoiGianVao).toLocaleString('vi-VN') : '---';
+                    document.getElementById('dtBaoVeVao').innerText = `${data.tenCameraVao || 'Cam'} / ${data.tenBaoVeVao || 'Hệ thống'}`;
+                    document.getElementById('dtXacThucVao').innerText = data.phuongThucXacThucVao || 'AI_AUTO';
+
+                    document.getElementById('dtImgXeVao').src = data.anhXeVao || '/images/no-image.png';
+                    document.getElementById('dtImgMatVao').src = data.anhMatVao || '/images/no-image.png';
+
+                    // Cổng Ra
+                    document.getElementById('dtBienSoRa').innerText = data.bienSoRa || 'Chưa ra bãi';
+                    document.getElementById('dtThoiGianRa').innerText = data.thoiGianRa ? new Date(data.thoiGianRa).toLocaleString('vi-VN') : 'Chưa ra bãi';
+                    document.getElementById('dtBaoVeRa').innerText = data.thoiGianRa ? `${data.tenCameraRa || 'Cam'} / ${data.tenBaoVeRa || 'Hệ thống'}` : '---';
+                    document.getElementById('dtXacThucRa').innerText = data.phuongThucXacThucRa || '---';
+
+                    document.getElementById('dtImgXeRa').src = data.anhXeRa || '/images/no-image.png';
+                    document.getElementById('dtImgMatRa').src = data.anhMatRa || '/images/no-image.png';
+
+                    // Ghi chú
+                    document.getElementById('dtLyDoMoTay').value = data.lyDoMoTay || '';
+
+                    // Bảng chi tiết kết quả AI nhận dạng
+                    let aiHtml = `
+                        <table class="table table-sm table-bordered align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Loại nhận dạng</th>
+                                    <th>Giá trị AI đọc</th>
+                                    <th>Độ tin cậy (Confidence)</th>
+                                    <th>Camera</th>
+                                    <th>Thời gian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+
+                    if (data.danhSachKetQuaAI && data.danhSachKetQuaAI.length > 0) {
+                        data.danhSachKetQuaAI.forEach(ai => {
+                            const scorePercent = ai.doTinCay ? (ai.doTinCay * 100).toFixed(1) + '%' : '---';
+                            const badgeColor = ai.doTinCay >= 0.85 ? 'bg-success' : 'bg-warning text-dark';
+                            
+                            aiHtml += `
+                                <tr>
+                                    <td><span class="badge bg-secondary">${ai.loaiNhanDang}</span></td>
+                                    <td class="fw-bold font-monospace text-primary">${ai.giaTriNhanDang}</td>
+                                    <td><span class="badge ${badgeColor}">${scorePercent}</span></td>
+                                    <td>${ai.tenCamera}</td>
+                                    <td>${ai.thoiGianNhanDang ? new Date(ai.thoiGianNhanDang).toLocaleTimeString('vi-VN') : '---'}</td>
+                                </tr>
+                            `;
+                        });
+                    } else {
+                        aiHtml += `<tr><td colspan="5" class="text-center text-muted">Không có dữ liệu log AI</td></tr>`;
+                    }
+
+                    aiHtml += `</tbody></table>`;
+                    document.getElementById('dtAiResultsContainer').innerHTML = aiHtml;
+
+                    detailModal.show();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi khi tải thông tin chi tiết!');
+            }
+        }
+
+        // Lưu ghi chú xử lý thủ công qua AJAX
+        async function saveNote() {
+            const id = document.getElementById('detailMaLuot').innerText;
+            const lyDoMoTay = document.getElementById('dtLyDoMoTay').value.trim();
+
+            try {
+                const response = await fetch('/Admin/LuotGuiXe/UpdateNote', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'RequestVerificationToken': antiForgeryToken
+                    },
+                    body: `id=${id}&lyDoMoTay=${encodeURIComponent(lyDoMoTay)}`
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    alert(result.message);
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Không thể cập nhật ghi chú!');
+            }
+        }
+    </script>
+}

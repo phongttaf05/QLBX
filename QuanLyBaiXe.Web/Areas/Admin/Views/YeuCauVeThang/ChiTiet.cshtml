@@ -1,0 +1,93 @@
+@using QuanLyBaiXe.Web.Services
+@model QuanLyBaiXe.Web.Models.TheXeThang
+@{
+    ViewData["Title"] = $"Yêu cầu vé tháng #{Model.MaThe}";
+    bool pending = Model.TrangThai == "CHO_DUYET";
+    var period = pending ? MonthlyPassRules.PeriodForApproval(Model, DateOnly.FromDateTime(DateTime.Today)) : null;
+    var rate = Model.GiaMoiThang ?? (pending ? Model.MaPhuongTienNavigation?.MaLoaiXeNavigation?.GiaVeThang : null);
+    var total = pending ? rate * period?.Months : Model.TongTienVe;
+}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a asp-action="Index" asp-route-daXuLy="@(!pending)" class="btn btn-outline-secondary">Quay lại danh sách</a>
+</div>
+<partial name="_VeThangMessages" />
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Người gửi / Căn hộ</dt>
+            <dd class="col-sm-8">@(Model.NguoiGuiYeuCau?.HoTen ?? "—") / @Model.MaCanHoNavigation?.SoCanHo @Model.MaCanHoNavigation?.ToaNha</dd>
+            <dt class="col-sm-4">Biển số / Loại xe</dt>
+            <dd class="col-sm-8">@Model.MaPhuongTienNavigation?.BienSo / @Model.MaPhuongTienNavigation?.MaLoaiXeNavigation?.TenLoaiXe</dd>
+            <dt class="col-sm-4">Ngày gửi</dt>
+            <dd class="col-sm-8">@(Model.NgayDangKy?.ToString("dd/MM/yyyy") ?? "—")</dd>
+            <dt class="col-sm-4">@(pending ? "Kỳ đề nghị" : "Kỳ vé")</dt>
+            <dd class="col-sm-8">@(Model.NgayBatDau?.ToString("dd/MM/yyyy") ?? "—") – @(Model.NgayHetHan?.ToString("dd/MM/yyyy") ?? "—")</dd>
+            <dt class="col-sm-4">Phí kỳ vé</dt>
+            <dd class="col-sm-8">
+                @(total is decimal amount ? $"{amount:N0} đ" : "Chưa xác định")
+                @if (rate.HasValue)
+                {
+                    <span class="text-muted"> (@rate.Value.ToString("N0") đ/tháng)</span>
+                }
+            </dd>
+            @if (!string.IsNullOrWhiteSpace(Model.GhiChu))
+            {
+                <dt class="col-sm-4">Ghi chú</dt>
+                <dd class="col-sm-8 text-break">@Model.GhiChu</dd>
+            }
+        </dl>
+    </div>
+</div>
+
+@if (pending)
+{
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h5">Duyệt yêu cầu</h2>
+                    @if (period is { } proposed && proposed.Start != Model.NgayBatDau)
+                    {
+                        <p class="small mb-3">Ngày bắt đầu đề nghị đã qua. Nếu duyệt hôm nay, vé có hiệu lực từ <strong>@proposed.Start.ToString("dd/MM/yyyy")</strong> đến <strong>@proposed.End.ToString("dd/MM/yyyy")</strong>.</p>
+                    }
+                    @if (!rate.HasValue)
+                    {
+                        <p class="small"><a asp-controller="CauHinhVeThang" asp-action="Index">Cấu hình giá vé tháng</a> cho loại xe này trước khi duyệt.</p>
+                    }
+                    <form asp-action="Duyet" method="post">
+                        <input name="id" type="hidden" value="@Model.MaThe" />
+                        <button type="submit" class="btn btn-success" disabled="@(!period.HasValue || !rate.HasValue)">Duyệt vé tháng</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h5">Từ chối yêu cầu</h2>
+                    <form asp-action="TuChoi" method="post">
+                        <input name="id" type="hidden" value="@Model.MaThe" />
+                        <label for="lyDo" class="form-label">Lý do gửi cho cư dân</label>
+                        <textarea id="lyDo" name="lyDo" class="form-control mb-3" maxlength="500" rows="3" required></textarea>
+                        <button type="submit" class="btn btn-outline-danger">Từ chối yêu cầu</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <h2 class="h5">@(Model.LyDoTuChoi == null ? "Đã duyệt" : "Đã từ chối")</h2>
+            <p class="mb-2">@(Model.NguoiXuLy?.HoTen ?? Model.NguoiXuLy?.TenDangNhap ?? "—") · @Model.ThoiGianXuLy?.ToString("dd/MM/yyyy HH:mm")</p>
+            @if (Model.LyDoTuChoi != null)
+            {
+                <p class="text-break mb-0">@Model.LyDoTuChoi</p>
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,674 @@
+﻿Drive,Library,Version,Type,Bytes,MiB,SitePackages
+D:,torch,2.15.0,Package,549030127,523.596,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,torch,2.15.0+cpu,Package,543835817,518.642,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,~orch,,Unattributed entry,329257728,314.005,D:\Windows\miniconda3\Lib\site-packages
+D:,microsoftml,9.4.7,Package,319450045,304.651,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,revoscalepy,9.4.7,Package,201544465,192.208,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+C:,polars-runtime-32,1.43.0,Package,184419279,175.876,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,scipy,1.17.1,Package,138771716,132.343,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,scipy,1.18.1,Package,135561965,129.282,D:\Windows\miniconda3\Lib\site-packages
+D:,scipy,1.18.1,Package,135080006,128.822,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,opencv-python,5.1.0.95,Package,132582007,126.44,D:\QuanLyBaiXe_Solution\PythonAI\.venv\desktop\Lib\site-packages
+D:,opencv-python-headless,5.1.0.95,Package,132137575,126.016,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+C:,opencv-python,5.0.0.93,Package,118061374,112.592,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,opencv-python-headless,5.0.0.93,Package,117626095,112.177,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+C:,torch,,Unattributed entry,101822253,97.105,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,cmake,4.4.4,Package,97906097,93.371,D:\Windows\miniconda3\Lib\site-packages
+D:,~v2,,Unattributed entry,86293504,82.296,D:\Windows\miniconda3\Lib\site-packages
+D:,pandas,,Shared files,78462381,74.828,D:\Windows\miniconda3\Lib\site-packages
+D:,sympy,1.14.0,Package,75504833,72.007,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,sympy,1.14.0,Package,72825017,69.451,D:\Windows\miniconda3\Lib\site-packages
+D:,sympy,1.14.0,Package,69476878,66.258,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,mediapipe,1.1.1,Package,68175826,65.018,D:\Windows\miniconda3\Lib\site-packages
+D:,numpy,2.4.6,Package,55856375,53.269,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,onnxruntime,1.32.0,Package,55025650,52.477,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,onnxruntime,1.32.0,Package,54754106,52.218,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,numpy,2.5.4,Package,53942801,51.444,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+C:,sympy,1.14.0,Package,51109716,48.742,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,spyder,6.1.5,Package,49540918,47.246,D:\Windows\miniconda3\Lib\site-packages
+D:,notebook,5.7.7,Package,49408564,47.12,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,scipy,1.1.0,Package,44022299,41.983,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,py-rattler,0.25.0,Package,43342170,41.334,D:\Windows\miniconda3\Lib\site-packages
+D:,scikit-learn,1.9.1,Package,43080555,41.085,D:\Windows\miniconda3\Lib\site-packages
+D:,bokeh,1.0.3,Package,41744618,39.811,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,sympy,1.3,Package,41150585,39.244,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,scikit-image,0.14.1,Package,40732738,38.846,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,numpy,,Shared files,39103182,37.292,D:\Windows\miniconda3\Lib\site-packages
+D:,selenium,4.49.0,Package,34255735,32.669,D:\Windows\miniconda3\Lib\site-packages
+D:,matplotlib,3.11.2,Package,34143855,32.562,D:\Windows\miniconda3\Lib\site-packages
+D:,statsmodels,0.9.0,Package,32828598,31.308,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pandas,0.23.4,Package,32480650,30.976,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Twisted,26.4.0,Package,31784491,30.312,D:\Windows\miniconda3\Lib\site-packages
+D:,babel,2.18.0,Package,31506719,30.047,D:\Windows\miniconda3\Lib\site-packages
+D:,llvmlite,0.27.0,Package,27600704,26.322,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,underthesea,9.5.0,Package,25769630,24.576,D:\Windows\miniconda3\Lib\site-packages
+D:,Babel,2.6.0,Package,25605866,24.42,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,debugpy,1.8.21,Package,24809610,23.66,D:\Windows\miniconda3\Lib\site-packages
+D:,pyarrow,24.0.0,Package,24634584,23.493,D:\Windows\miniconda3\Lib\site-packages
+C:,scikit-image,0.26.0,Package,24401714,23.271,C:\Users\Phongk5\AppData\Roaming\Python\Python314\site-packages
+D:,scikit-image,0.26.0,Package,24354844,23.227,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,scikit-image,0.26.0,Package,23975190,22.865,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,pywin32,312,Package,21853274,20.841,D:\Windows\miniconda3\Lib\site-packages
+D:,yt-dlp,2026.11.23,Package,21706157,20.701,D:\Windows\miniconda3\Lib\site-packages
+D:,numpy,2.5.3,Package,21377210,20.387,D:\Windows\miniconda3\Lib\site-packages
+D:,~umpy.libs,,Unattributed entry,21164112,20.184,D:\Windows\miniconda3\Lib\site-packages
+D:,yt-dlp,2026.11.23,Package,21102069,20.125,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,scikit-learn,0.20.2,Package,20257723,19.319,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Sphinx,9.1.0,Package,19744626,18.83,D:\Windows\miniconda3\Lib\site-packages
+D:,PyQt6,6.11.0,Package,19109644,18.224,D:\Windows\miniconda3\Lib\site-packages
+D:,matplotlib,3.0.2,Package,18775370,17.906,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pyqt5,,Unattributed entry,17991781,17.158,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,fonttools,4.65.0,Package,17523296,16.712,D:\Windows\miniconda3\Lib\site-packages
+D:,pywin32,223,Package,16795691,16.018,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,networkx,3.6.1,Package,16582160,15.814,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,pillow,13.0.0,Package,16398603,15.639,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+C:,networkx,3.7,Package,16377684,15.619,C:\Users\Phongk5\AppData\Roaming\Python\Python314\site-packages
+D:,pillow,13.0.0,Package,16286060,15.532,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,networkx,3.7,Package,16261551,15.508,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,easyocr,1.7.2,Package,16223741,15.472,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,easyocr,1.7.2,Package,16179489,15.43,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,Sphinx,1.8.2,Package,15816108,15.083,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,numpy,1.15.4,Package,15459381,14.743,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,numba,0.42.0,Package,14120363,13.466,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,sip,6.15.1,Package,13713539,13.078,D:\Windows\miniconda3\Lib\site-packages
+C:,networkx,3.4.2,Package,12011399,11.455,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,pip,26.2.1,Package,11465888,10.935,D:\Windows\miniconda3\Lib\site-packages
+D:,pip,26.2.2,Package,11145778,10.629,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,pip,25.0.1,Package,11110003,10.595,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,pip,25.3,Package,10996993,10.488,D:\QuanLyBaiXe_Solution\PythonAI\venv\lib\python3.14\site-packages
+D:,pip,24.3.1,Package,10949525,10.442,D:\Windows\py\Lib\site-packages
+D:,networkx,2.2,Package,10604444,10.113,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,hf-xet,1.6.0,Package,9874597,9.417,D:\Windows\miniconda3\Lib\site-packages
+D:,tables,3.5.1,Package,9738487,9.287,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,nltk,3.4,Package,9729146,9.278,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,lxml,6.1.3,Package,9383367,8.949,D:\Windows\miniconda3\Lib\site-packages
+D:,setuptools,78.1.0,Package,8988036,8.572,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,Pygments,2.20.0,Package,8870739,8.46,D:\Windows\miniconda3\Lib\site-packages
+D:,Pygments,2.21.0,Package,8628727,8.229,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,Pygments,2.21.0,Package,8530096,8.135,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,pyuca,1.2,Package,8495776,8.102,D:\Windows\miniconda3\Lib\site-packages
+D:,PyWavelets,1.0.2,Package,8395856,8.007,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,dlib-bin,20.0.1.post1,Package,8137660,7.761,D:\Windows\miniconda3\Lib\site-packages
+C:,polars,1.43.0,Package,7995507,7.625,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,pip,18.1,Package,7956355,7.588,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Cython,0.29.2,Package,7562206,7.212,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,torchvision,0.29.2,Package,7473282,7.127,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,setuptools,83.0.0,Package,7424735,7.081,D:\Windows\miniconda3\Lib\site-packages
+D:,torchvision,0.29.2+cpu,Package,7210268,6.876,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,huggingface_hub,,Shared files,7043768,6.717,D:\Windows\miniconda3\Lib\site-packages
+D:,shapely,2.2.0,Package,6876681,6.558,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,SQLAlchemy,1.2.15,Package,6761119,6.448,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,shapely,2.2.0,Package,6746920,6.434,D:\Windows\miniconda3\Lib\site-packages
+D:,shapely,2.2.0,Package,6718856,6.408,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,win32,,Unattributed entry,6661326,6.353,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+C:,autocomplete,0.0.104,Package,6635415,6.328,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,~umpy,,Unattributed entry,6342656,6.049,D:\Windows\miniconda3\Lib\site-packages
+D:,pydantic_core,2.50.5,Package,6334926,6.041,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,QtAwesome,1.4.2,Package,6327051,6.034,D:\Windows\miniconda3\Lib\site-packages
+D:,pydantic_core,2.50.4,Package,6300816,6.009,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,pydantic_core,2.46.4,Package,6212719,5.925,D:\Windows\miniconda3\Lib\site-packages
+D:,setuptools,84.2.1,Package,6157710,5.872,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,pillow,12.3.0,Package,6134241,5.85,D:\Windows\miniconda3\Lib\site-packages
+D:,ipython,7.2.0,Package,6063853,5.783,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,cryptography,50.0.0,Package,6027330,5.748,D:\Windows\miniconda3\Lib\site-packages
+C:,setuptools,83.0.0,Package,5914074,5.64,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,pip,25.0.1,Package,5758822,5.492,D:\QuanLyBaiXe_Solution\PythonAI\.python-runtime\tools\Lib\site-packages
+D:,Pygments,2.3.1,Package,5730206,5.465,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,jedi,0.19.2,Package,5644686,5.383,D:\Windows\miniconda3\Lib\site-packages
+D:,pip,,Unattributed entry,5591057,5.332,D:\VSCode_Data\.vscode\extensions\vadimcn.vscode-lldb-1.12.1\lldb\lib\site-packages
+D:,conda,26.7.3,Package,5502235,5.247,D:\Windows\miniconda3\Lib\site-packages
+D:,widgetsnbextension,3.4.2,Package,5477281,5.224,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,narwhals,2.26.0,Package,5186254,4.946,D:\Windows\miniconda3\Lib\site-packages
+D:,dask,1.1.4,Package,5178886,4.939,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,datasets,5.1.0,Package,5162189,4.923,D:\Windows\miniconda3\Lib\site-packages
+D:,curl_cffi,0.16.3,Package,4902238,4.675,D:\Windows\miniconda3\Lib\site-packages
+D:,mpmath,1.3.0,Package,4868155,4.643,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,imageio,2.5.0,Package,4834807,4.611,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,mpmath,1.3.0,Package,4727178,4.508,D:\Windows\miniconda3\Lib\site-packages
+D:,trio,0.34.0,Package,4610096,4.397,D:\Windows\miniconda3\Lib\site-packages
+D:,mpmath,1.3.0,Package,4577442,4.365,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,ipython,9.15.0,Package,4449050,4.243,D:\Windows\miniconda3\Lib\site-packages
+D:,PyGithub,2.9.1,Package,4383285,4.18,D:\Windows\miniconda3\Lib\site-packages
+D:,wcwidth,0.8.2,Package,4382996,4.18,D:\Windows\miniconda3\Lib\site-packages
+D:,pylint,4.0.6,Package,4307860,4.108,D:\Windows\miniconda3\Lib\site-packages
+D:,asyncssh,2.24.0,Package,4251443,4.054,D:\Windows\miniconda3\Lib\site-packages
+D:,conda,4.6.8,Package,4216049,4.021,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,distributed,1.26.0,Package,4142278,3.95,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pydantic,2.14.3,Package,4126726,3.936,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,pydantic,2.13.4,Package,4122228,3.931,D:\Windows\miniconda3\Lib\site-packages
+D:,tornado,6.5.8,Package,4117021,3.926,D:\Windows\miniconda3\Lib\site-packages
+D:,docutils,0.21.2,Package,4060147,3.872,D:\Windows\miniconda3\Lib\site-packages
+D:,lxml,4.3.0,Package,3996310,3.811,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pydantic,2.14.4,Package,3936893,3.755,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,h5py,2.9.0,Package,3765622,3.591,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+C:,mpmath,1.3.0,Package,3623731,3.456,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,docutils,0.14,Package,3382469,3.226,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,prompt_toolkit,3.0.53,Package,3381624,3.225,D:\Windows\miniconda3\Lib\site-packages
+D:,blaze,0.11.3,Package,3360924,3.205,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,underthesea_core,3.3.2,Package,3193438,3.045,D:\Windows\miniconda3\Lib\site-packages
+D:,openpyxl,2.5.12,Package,3184510,3.037,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,aiohttp,3.14.3,Package,3044173,2.903,D:\Windows\miniconda3\Lib\site-packages
+D:,mpmath,1.1.0,Package,3032281,2.892,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Scrapy,2.19.0,Package,3001679,2.863,D:\Windows\miniconda3\Lib\site-packages
+D:,crypto,,Unattributed entry,2992739,2.854,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,rich,15.0.0,Package,2979088,2.841,D:\Windows\miniconda3\Lib\site-packages
+D:,prompt-toolkit,2.0.7,Package,2967336,2.83,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pyzmq,18.0.0,Package,2813374,2.683,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,protobuf,7.36.2,Package,2802413,2.673,D:\Windows\miniconda3\Lib\site-packages
+D:,setuptools,40.6.3,Package,2781398,2.653,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,protobuf,7.36.2,Package,2751403,2.624,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,protobuf,7.36.2,Package,2747198,2.62,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,Pillow,5.4.1,Package,2744686,2.618,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,QDarkStyle,3.2.3,Package,2714531,2.589,D:\Windows\miniconda3\Lib\site-packages
+D:,rich,15.0.0,Package,2691782,2.567,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,tifffile,2026.9.20,Package,2630892,2.509,D:\Windows\miniconda3\Lib\site-packages
+D:,ImageIO,2.38.1,Package,2628842,2.507,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,rich,15.0.0,Package,2588984,2.469,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+C:,ImageIO,2.38.0,Package,2583558,2.464,C:\Users\Phongk5\AppData\Roaming\Python\Python314\site-packages
+D:,nbconvert,5.4.1,Package,2558980,2.44,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,ImageIO,2.38.2,Package,2529225,2.412,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,tifffile,2026.11.16,Package,2510225,2.394,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,tornado,6.0.2,Package,2498695,2.383,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,astroid,4.0.3,Package,2445460,2.332,D:\Windows\miniconda3\Lib\site-packages
+D:,python-docx,1.2.0,Package,2427399,2.315,D:\Windows\miniconda3\Lib\site-packages
+D:,sounddevice,0.5.6,Package,2303903,2.197,D:\Windows\miniconda3\Lib\site-packages
+D:,seaborn,0.13.2,Package,2272369,2.167,D:\Windows\miniconda3\Lib\site-packages
+D:,yapf,0.43.0,Package,2238294,2.135,D:\Windows\miniconda3\Lib\site-packages
+D:,tifffile,2026.3.3,Package,2227905,2.125,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,cryptography,2.4.2,Package,2218074,2.115,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,zope.interface,8.6,Package,2178897,2.078,D:\Windows\miniconda3\Lib\site-packages
+D:,chardet,5.2.0,Package,2177677,2.077,D:\Windows\miniconda3\Lib\site-packages
+D:,rope,1.14.0,Package,2094221,1.997,D:\Windows\miniconda3\Lib\site-packages
+D:,openpyxl,3.1.5,Package,1991471,1.899,D:\Windows\miniconda3\Lib\site-packages
+D:,conda-pypi,0.11.0,Package,1978563,1.887,D:\Windows\miniconda3\Lib\site-packages
+D:,joblib,1.6.0,Package,1970064,1.879,D:\Windows\miniconda3\Lib\site-packages
+D:,fsspec,2026.9.0,Package,1953097,1.863,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,peewee,4.5.2,Package,1916073,1.827,D:\Windows\miniconda3\Lib\site-packages
+D:,winloop,0.6.3,Package,1878019,1.791,D:\Windows\miniconda3\Lib\site-packages
+D:,snowballstemmer,3.1.1,Package,1867044,1.781,D:\Windows\miniconda3\Lib\site-packages
+D:,fsspec,2026.9.0,Package,1823255,1.739,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,~orchvision,,Unattributed entry,1812768,1.729,D:\Windows\miniconda3\Lib\site-packages
+D:,libmambapy,2.3.2,Package,1809537,1.726,D:\Windows\miniconda3\Lib\site-packages
+D:,filelock,4.2.10,Package,1771811,1.69,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,websockets,17.1,Package,1738010,1.657,D:\Windows\miniconda3\Lib\site-packages
+D:,fsspec,,Shared files,1728866,1.649,D:\Windows\miniconda3\Lib\site-packages
+D:,websockets,17.4,Package,1724174,1.644,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,websockets,17.4,Package,1665358,1.588,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,fastapi,0.162.5,Package,1638538,1.563,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,fastapi,0.165.0,Package,1632260,1.557,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,black,26.5.1,Package,1592926,1.519,D:\Windows\miniconda3\Lib\site-packages
+D:,Werkzeug,0.14.1,Package,1509348,1.439,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,multiprocess,0.70.19,Package,1478817,1.41,D:\Windows\miniconda3\Lib\site-packages
+D:,pytest,4.0.2,Package,1446787,1.38,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,bleach,6.4.0,Package,1414754,1.349,D:\Windows\miniconda3\Lib\site-packages
+D:,odo,0.5.1,Package,1411028,1.346,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,anyio,4.16.0,Package,1379337,1.315,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,seaborn,0.9.0,Package,1377233,1.313,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,cytoolz,0.9.0.1,Package,1372118,1.309,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+C:,fsspec,2026.6.0,Package,1371652,1.308,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,pandas-datareader,0.7.0,Package,1351951,1.289,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,jedi,0.13.3,Package,1341914,1.28,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Jinja2,3.1.6,Package,1320681,1.259,D:\Windows\miniconda3\Lib\site-packages
+D:,boltons,25.0.0,Package,1317623,1.257,D:\Windows\miniconda3\Lib\site-packages
+D:,ruamel.yaml,0.18.16,Package,1315685,1.255,D:\Windows\miniconda3\Lib\site-packages
+D:,anyio,4.16.0,Package,1311799,1.251,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,yfinance,1.7.0,Package,1309554,1.249,D:\Windows\miniconda3\Lib\site-packages
+D:,pyzbar,0.1.9,Package,1303255,1.243,D:\Windows\miniconda3\Lib\site-packages
+D:,anyio,4.12.1,Package,1248829,1.191,D:\Windows\miniconda3\Lib\site-packages
+D:,pyzmq,27.1.0,Package,1219175,1.163,D:\Windows\miniconda3\Lib\site-packages
+D:,Jinja2,3.1.6,Package,1214911,1.159,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,lsprotocol,2025.0.0,Package,1213480,1.157,D:\Windows\miniconda3\Lib\site-packages
+D:,filelock,4.2.4,Package,1211809,1.156,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,psutil,5.4.8,Package,1205516,1.15,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Jinja2,3.1.6,Package,1172296,1.118,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,azureml,,Unattributed entry,1157653,1.104,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,patsy,0.5.1,Package,1149910,1.097,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,XlsxWriter,1.1.2,Package,1141033,1.088,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,zstandard,0.25.0,Package,1137252,1.085,D:\Windows\miniconda3\Lib\site-packages
+D:,bleach,3.1.0,Package,1124589,1.072,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,nbformat,4.4.0,Package,1097671,1.047,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pytz,2026.4,Package,1092687,1.042,D:\Windows\miniconda3\Lib\site-packages
+D:,ruamel_yaml,0.15.46,Package,1086869,1.037,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,absl-py,2.5.1,Package,1077108,1.027,D:\Windows\miniconda3\Lib\site-packages
+D:,pytz,2018.9,Package,1071383,1.022,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,packaging,26.3,Package,1071327,1.022,D:\Windows\miniconda3\Lib\site-packages
+D:,installer,1.0.1,Package,1057582,1.009,D:\Windows\miniconda3\Lib\site-packages
+D:,ipykernel,5.1.0,Package,1050331,1.002,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pyparsing,3.3.2,Package,1047101,0.999,D:\Windows\miniconda3\Lib\site-packages
+D:,qtconsole,5.7.2,Package,1037203,0.989,D:\Windows\miniconda3\Lib\site-packages
+D:,click,8.5.0,Package,1036987,0.989,D:\Windows\miniconda3\Lib\site-packages
+D:,packaging,26.3,Package,1036363,0.988,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,cffi,2.1.1,Package,1019953,0.973,D:\Windows\miniconda3\Lib\site-packages
+D:,click,8.5.1,Package,1001155,0.955,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,packaging,26.3,Package,995242,0.949,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,jsonschema,4.26.0,Package,970777,0.926,D:\Windows\miniconda3\Lib\site-packages
+D:,urllib3,2.7.0,Package,970749,0.926,D:\Windows\miniconda3\Lib\site-packages
+D:,httpx2,2.13.1,Package,966137,0.921,D:\Windows\miniconda3\Lib\site-packages
+D:,click,8.5.1,Package,959131,0.915,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,qtconsole,4.4.3,Package,947398,0.904,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,brotlicffi,1.2.0.1,Package,944049,0.9,D:\Windows\miniconda3\Lib\site-packages
+C:,Jinja2,3.1.6,Package,930485,0.887,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,pyreadline,2.1,Package,927891,0.885,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,mkl-random,1.0.2,Package,916690,0.874,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,chardet,3.0.4,Package,913919,0.872,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,menuinst,2.5.2,Package,883161,0.842,D:\Windows\miniconda3\Lib\site-packages
+D:,jupyter_client,8.10.0,Package,870133,0.83,D:\Windows\miniconda3\Lib\site-packages
+D:,brotli,1.2.0,Package,868697,0.828,D:\Windows\miniconda3\Lib\site-packages
+D:,superqt,0.8.1,Package,853734,0.814,D:\Windows\miniconda3\Lib\site-packages
+D:,psutil,7.2.2,Package,849490,0.81,D:\Windows\miniconda3\Lib\site-packages
+D:,pandas,3.0.5,Package,846397,0.807,D:\Windows\miniconda3\Lib\site-packages
+D:,beautifulsoup4,4.15.0,Package,845423,0.806,D:\Windows\miniconda3\Lib\site-packages
+D:,dill,0.4.1,Package,843456,0.804,D:\Windows\miniconda3\Lib\site-packages
+D:,websocket-client,1.9.2,Package,839363,0.8,D:\Windows\miniconda3\Lib\site-packages
+D:,ipywidgets,7.4.2,Package,833499,0.795,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,jupyter-client,5.2.4,Package,824795,0.787,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,asn1crypto,0.24.0,Package,808589,0.771,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,urllib3,1.24.1,Package,799986,0.763,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,contourpy,1.4.0,Package,792995,0.756,D:\Windows\miniconda3\Lib\site-packages
+D:,Jinja2,2.10,Package,788758,0.752,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,watchfiles,1.3.0,Package,786057,0.75,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,watchfiles,1.3.0,Package,780279,0.744,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,pycparser,2.19,Package,778552,0.742,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,PyYAML,6.0.3,Package,760289,0.725,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,python-dateutil,2.9.0.post0,Package,759156,0.724,D:\Windows\miniconda3\Lib\site-packages
+D:,traitlets,5.15.0,Package,756040,0.721,D:\Windows\miniconda3\Lib\site-packages
+D:,isort,8.0.1,Package,752442,0.718,D:\Windows\miniconda3\Lib\site-packages
+D:,ipykernel,6.31.0,Package,746672,0.712,D:\Windows\miniconda3\Lib\site-packages
+D:,snowballstemmer,1.2.1,Package,739051,0.705,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,PyYAML,6.0.4,Package,728969,0.695,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,cffi,1.11.5,Package,727344,0.694,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,PyQt6-WebEngine,6.11.0,Package,726938,0.693,D:\Windows\miniconda3\Lib\site-packages
+D:,pyflakes,3.4.0,Package,726452,0.693,D:\Windows\miniconda3\Lib\site-packages
+D:,httpcore2,2.13.1,Package,723076,0.69,D:\Windows\miniconda3\Lib\site-packages
+D:,PyNaCl,1.6.2,Package,721049,0.688,D:\Windows\miniconda3\Lib\site-packages
+D:,py,1.8.0,Package,712939,0.68,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,parso,0.8.7,Package,711417,0.678,D:\Windows\miniconda3\Lib\site-packages
+D:,pywin32_system32,,Unattributed entry,707872,0.675,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,uvicorn,0.54.0,Package,705150,0.672,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,httpx,0.28.1,Package,703557,0.671,D:\Windows\miniconda3\Lib\site-packages
+D:,starlette,1.10.0,Package,700147,0.668,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+C:,psutil,7.2.2,Package,695320,0.663,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,httpcore,1.0.9,Package,693597,0.661,D:\Windows\miniconda3\Lib\site-packages
+D:,uvicorn,0.54.0,Package,678343,0.647,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,PyYAML,6.0.3,Package,672985,0.642,D:\Windows\miniconda3\Lib\site-packages
+D:,xlwt,1.3.0,Package,656960,0.627,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,nbconvert,7.17.1,Package,654500,0.624,D:\Windows\miniconda3\Lib\site-packages
+D:,starlette,1.10.0,Package,652824,0.623,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,dateutil,,Shared files,648159,0.618,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,dill,0.2.8.2,Package,634784,0.605,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Bottleneck,1.2.1,Package,633183,0.604,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,arrow,1.4.0,Package,614879,0.586,D:\Windows\miniconda3\Lib\site-packages
+C:,filelock,3.32.0,Package,612650,0.584,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,datashape,0.5.4,Package,611559,0.583,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,rpds-py,0.28.0,Package,610716,0.582,D:\Windows\miniconda3\Lib\site-packages
+D:,jupyter-core,4.4.0,Package,608423,0.58,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,watchdog,6.0.0,Package,589827,0.563,D:\Windows\miniconda3\Lib\site-packages
+D:,tzdata,2026.3,Package,587861,0.561,D:\Windows\miniconda3\Lib\site-packages
+D:,traitlets,4.3.2,Package,585974,0.559,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,typer,0.25.1,Package,579426,0.553,D:\Windows\miniconda3\Lib\site-packages
+D:,numpydoc,1.10.0,Package,578782,0.552,D:\Windows\miniconda3\Lib\site-packages
+D:,spyder-kernels,3.1.6,Package,575226,0.549,D:\Windows\miniconda3\Lib\site-packages
+D:,cattrs,25.3.0,Package,574009,0.547,D:\Windows\miniconda3\Lib\site-packages
+D:,diff-match-patch,20200713,Package,570642,0.544,D:\Windows\miniconda3\Lib\site-packages
+D:,Flask,1.0.2,Package,552219,0.527,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,parso,0.3.4,Package,551519,0.526,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,markdown-it-py,4.2.0,Package,548396,0.523,D:\Windows\miniconda3\Lib\site-packages
+D:,toolz,0.9.0,Package,546881,0.522,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,more-itertools,11.0.2,Package,546058,0.521,D:\Windows\miniconda3\Lib\site-packages
+D:,markdown-it-py,4.3.0,Package,545043,0.52,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+C:,pyreadline3,3.5.4,Package,544354,0.519,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,mistune,3.3.3,Package,542650,0.518,D:\Windows\miniconda3\Lib\site-packages
+D:,tomlkit,0.15.1,Package,539607,0.515,D:\Windows\miniconda3\Lib\site-packages
+D:,xlrd,1.2.0,Package,538762,0.514,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,python-lsp-server,1.14.0,Package,529691,0.505,D:\Windows\miniconda3\Lib\site-packages
+D:,markdown-it-py,4.3.0,Package,525755,0.501,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,idna,3.20,Package,525251,0.501,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+C:,nvidia-ml-py,13.610.43,Package,520979,0.497,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,opencv-contrib-python,5.0.0.93,Package,518403,0.494,D:\Windows\miniconda3\Lib\site-packages
+D:,idna,3.20,Package,517797,0.494,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,QtPy,2.4.3,Package,517680,0.494,D:\Windows\miniconda3\Lib\site-packages
+D:,pydantic-settings,2.14.2,Package,517281,0.493,D:\Windows\miniconda3\Lib\site-packages
+D:,requests,2.34.2,Package,516950,0.493,D:\Windows\miniconda3\Lib\site-packages
+D:,jellyfish,1.2.1,Package,501246,0.478,D:\Windows\miniconda3\Lib\site-packages
+D:,idna,3.18,Package,499174,0.476,D:\Windows\miniconda3\Lib\site-packages
+D:,Click,7.0,Package,496710,0.474,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,nbformat,5.11.0,Package,494618,0.472,D:\Windows\miniconda3\Lib\site-packages
+D:,pyOpenSSL,26.4.0,Package,490744,0.468,D:\Windows\miniconda3\Lib\site-packages
+D:,pycparser,3.0,Package,476089,0.454,D:\Windows\miniconda3\Lib\site-packages
+D:,tqdm,4.70.1,Package,474539,0.453,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,fast-plate-ocr,1.1.0,Package,461734,0.44,D:\Windows\miniconda3\Lib\site-packages
+D:,mkl-fft,1.0.10,Package,459055,0.438,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,tqdm,4.70.0,Package,456070,0.435,D:\Windows\miniconda3\Lib\site-packages
+D:,fast-plate-ocr,1.1.0,Package,449360,0.429,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,attrs,26.1.0,Package,448753,0.428,D:\Windows\miniconda3\Lib\site-packages
+D:,tqdm,4.70.1,Package,448185,0.427,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,feedparser,6.0.14,Package,447419,0.427,D:\Windows\miniconda3\Lib\site-packages
+D:,anaconda-auth,0.15.2,Package,443534,0.423,D:\Windows\miniconda3\Lib\site-packages
+D:,tldextract,5.3.2,Package,437771,0.417,D:\Windows\miniconda3\Lib\site-packages
+D:,opentelemetry-api,1.45.2,Package,437625,0.417,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,yaml,,Unattributed entry,435400,0.415,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,fast-plate-ocr,1.1.0,Package,426996,0.407,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,python-bidi,0.6.12,Package,420308,0.401,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,hyperlink,21.0.0,Package,418416,0.399,D:\Windows\miniconda3\Lib\site-packages
+D:,adal,1.2.1,Package,418276,0.399,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,opentelemetry-api,1.45.2,Package,416118,0.397,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,yarl,1.24.2,Package,415710,0.396,D:\Windows\miniconda3\Lib\site-packages
+D:,pexpect,4.9.0,Package,414883,0.396,D:\Windows\miniconda3\Lib\site-packages
+D:,requests,2.21.0,Package,412550,0.393,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,python-bidi,0.6.12,Package,412536,0.393,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,python-bidi,0.6.11,Package,411339,0.392,D:\Windows\miniconda3\Lib\site-packages
+D:,prometheus-client,0.6.0,Package,410122,0.391,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Automat,25.4.16,Package,409329,0.39,D:\Windows\miniconda3\Lib\site-packages
+D:,charset-normalizer,3.4.7,Package,407891,0.389,D:\Windows\miniconda3\Lib\site-packages
+D:,numexpr,2.6.9,Package,401979,0.383,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,flake8,7.3.0,Package,401729,0.383,D:\Windows\miniconda3\Lib\site-packages
+D:,conda_index,0.12.1,Package,399065,0.381,D:\Windows\miniconda3\Lib\site-packages
+D:,sqlparse,0.2.4,Package,396774,0.378,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pytokens,0.4.1,Package,379670,0.362,D:\Windows\miniconda3\Lib\site-packages
+D:,unearth,0.18.2,Package,371469,0.354,D:\Windows\miniconda3\Lib\site-packages
+D:,idna,2.8,Package,370880,0.354,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,typing_extensions,4.16.0,Package,365597,0.349,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,autopep8,2.0.4,Package,364973,0.348,D:\Windows\miniconda3\Lib\site-packages
+D:,pkginfo,1.5.0.1,Package,363425,0.347,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,typing_extensions,4.16.0,Package,362572,0.346,D:\Windows\miniconda3\Lib\site-packages
+D:,jsonschema,2.6.0,Package,358932,0.342,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,archspec,0.2.6,Package,358371,0.342,D:\Windows\miniconda3\Lib\site-packages
+C:,bottle,0.13.4,Package,349615,0.333,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,typing_extensions,4.16.0,Package,349454,0.333,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,soupsieve,2.8.4,Package,339070,0.323,D:\Windows\miniconda3\Lib\site-packages
+D:,bcrypt,5.0.0,Package,333868,0.318,D:\Windows\miniconda3\Lib\site-packages
+D:,certifi,2019.03.09,Package,327214,0.312,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pathspec,1.1.1,Package,324196,0.309,D:\Windows\miniconda3\Lib\site-packages
+D:,filelock,3.29.4,Package,323591,0.309,D:\Windows\miniconda3\Lib\site-packages
+D:,text-unidecode,1.3,Package,322660,0.308,D:\Windows\miniconda3\Lib\site-packages
+D:,conda-libmamba-solver,26.7.0,Package,320875,0.306,D:\Windows\miniconda3\Lib\site-packages
+D:,pyOpenSSL,18.0.0,Package,318796,0.304,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,rtree,1.4.1,Package,312099,0.298,D:\Windows\miniconda3\Lib\site-packages
+D:,pydocstyle,6.3.0,Package,301226,0.287,D:\Windows\miniconda3\Lib\site-packages
+D:,platformdirs,4.11.0,Package,296939,0.283,D:\Windows\miniconda3\Lib\site-packages
+D:,more-itertools,6.0.0,Package,291769,0.278,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,referencing,0.37.0,Package,280418,0.267,D:\Windows\miniconda3\Lib\site-packages
+D:,~-mpy,,Unattributed entry,276480,0.264,D:\Windows\miniconda3\Lib\site-packages
+D:,sphinxcontrib-websupport,1.1.0,Package,271551,0.259,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pandas,3.0.6,Package,270970,0.258,D:\Windows\miniconda3\Lib\site-packages
+D:,sortedcontainers,2.4.0,Package,270030,0.258,D:\Windows\miniconda3\Lib\site-packages
+D:,ruamel.yaml.clib,0.2.14,Package,267962,0.256,D:\Windows\miniconda3\Lib\site-packages
+D:,menuinst,1.4.14,Package,262681,0.251,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pyparsing,2.3.1,Package,259644,0.248,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,sphinxcontrib-applehelp,2.0.0,Package,257809,0.246,D:\Windows\miniconda3\Lib\site-packages
+D:,textdistance,4.6.3,Package,251571,0.24,D:\Windows\miniconda3\Lib\site-packages
+D:,msgpack,1.2.1,Package,251484,0.24,D:\Windows\miniconda3\Lib\site-packages
+D:,PyJWT,2.13.0,Package,251440,0.24,D:\Windows\miniconda3\Lib\site-packages
+D:,certifi,2026.10.23,Package,251100,0.239,D:\Windows\miniconda3\Lib\site-packages
+D:,testpath,0.4.2,Package,245336,0.234,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,cookiecutter,2.7.1,Package,244727,0.233,D:\Windows\miniconda3\Lib\site-packages
+D:,msgpack,0.6.1,Package,243789,0.232,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,conda-content-trust,0.3.2,Package,242776,0.232,D:\Windows\miniconda3\Lib\site-packages
+D:,ipython_genutils,0.2.0,Package,241407,0.23,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,multidict,6.7.1,Package,239832,0.229,D:\Windows\miniconda3\Lib\site-packages
+D:,keyring,25.6.0,Package,239765,0.229,D:\Windows\miniconda3\Lib\site-packages
+D:,pyclipper,1.4.0,Package,238751,0.228,D:\Windows\miniconda3\Lib\site-packages
+D:,attrs,19.1.0,Package,237989,0.227,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,tinycss2,1.5.1,Package,237617,0.227,D:\Windows\miniconda3\Lib\site-packages
+D:,pyclipper,1.4.0,Package,235683,0.225,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,conda-rattler-solver,0.1.1,Package,235111,0.224,D:\Windows\miniconda3\Lib\site-packages
+D:,pyclipper,1.4.0,Package,232250,0.221,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,httptools,0.9.0,Package,230090,0.219,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,partd,0.3.9,Package,230083,0.219,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,flatbuffers,25.12.19,Package,228507,0.218,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,httptools,0.9.0,Package,227687,0.217,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,wheel,0.48.0,Package,225664,0.215,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,flatbuffers,25.12.19,Package,224078,0.214,D:\Windows\miniconda3\Lib\site-packages
+D:,pycodestyle,2.14.0,Package,223608,0.213,D:\Windows\miniconda3\Lib\site-packages
+D:,build,1.5.1,Package,220547,0.21,D:\Windows\miniconda3\Lib\site-packages
+D:,flatbuffers,25.12.19,Package,220418,0.21,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,wheel,0.47.0,Package,217233,0.207,D:\Windows\miniconda3\Lib\site-packages
+D:,defusedxml,0.5.0,Package,214921,0.205,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,win-unicode-console,0.5,Package,208771,0.199,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Incremental,24.11.0,Package,207915,0.198,D:\Windows\miniconda3\Lib\site-packages
+D:,_yaml.cp37-win_amd64.pyd,,Unattributed entry,207760,0.198,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,jupyter_core,5.9.1,Package,207734,0.198,D:\Windows\miniconda3\Lib\site-packages
+D:,fastjsonschema,2.22.1,Package,207614,0.198,D:\Windows\miniconda3\Lib\site-packages
+D:,pycares,4.10.0,Package,206900,0.197,D:\Windows\miniconda3\Lib\site-packages
+D:,anaconda-cli-base,0.9.1,Package,206683,0.197,D:\Windows\miniconda3\Lib\site-packages
+D:,wheel,0.32.3,Package,206560,0.197,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pywinpty,0.5.5,Package,205678,0.196,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,h11,0.16.0,Package,205180,0.196,D:\Windows\miniconda3\Lib\site-packages
+D:,python-multipart,0.0.33,Package,203848,0.194,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,python-multipart,0.0.34,Package,199241,0.19,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,executing,2.2.1,Package,198413,0.189,D:\Windows\miniconda3\Lib\site-packages
+D:,packaging,19.0,Package,196550,0.187,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,h11,0.16.0,Package,195729,0.187,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,PyJWT,1.7.1,Package,193418,0.184,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,cssselect,1.5.0,Package,189928,0.181,D:\Windows\miniconda3\Lib\site-packages
+D:,wsproto,1.3.2,Package,187141,0.178,D:\Windows\miniconda3\Lib\site-packages
+D:,h11,0.16.0,Package,185578,0.177,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,sortedcontainers,2.1.0,Package,184521,0.176,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,jupyter-console,6.0.0,Package,183023,0.175,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,intervaltree,3.2.1,Package,181894,0.173,D:\Windows\miniconda3\Lib\site-packages
+D:,importlib_metadata,9.0.0,Package,180885,0.173,D:\Windows\miniconda3\Lib\site-packages
+D:,colorama,0.4.6,Package,179197,0.171,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,pywin32-ctypes,0.2.3,Package,176551,0.168,D:\Windows\miniconda3\Lib\site-packages
+D:,open-image-models,0.6.0,Package,176468,0.168,D:\Windows\miniconda3\Lib\site-packages
+D:,kiwisolver,1.5.1,Package,175906,0.168,D:\Windows\miniconda3\Lib\site-packages
+D:,trio-websocket,0.12.2,Package,174915,0.167,D:\Windows\miniconda3\Lib\site-packages
+D:,nbclient,0.11.0,Package,174379,0.166,D:\Windows\miniconda3\Lib\site-packages
+D:,colorama,0.4.6,Package,172672,0.165,D:\Windows\miniconda3\Lib\site-packages
+D:,wrapt,1.11.1,Package,172645,0.165,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,itsdangerous,1.1.0,Package,172322,0.164,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,colorama,0.4.6,Package,169051,0.161,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,open-image-models,0.6.0,Package,168805,0.161,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,threadpoolctl,3.7.0,Package,167864,0.16,D:\Windows\miniconda3\Lib\site-packages
+D:,numpy,2.5.4,Package,167643,0.16,D:\Windows\miniconda3\Lib\site-packages
+D:,queuelib,1.10.0,Package,167162,0.159,D:\Windows\miniconda3\Lib\site-packages
+D:,stack_data,0.6.3,Package,165885,0.158,D:\Windows\miniconda3\Lib\site-packages
+D:,sphinxcontrib-htmlhelp,2.1.0,Package,164656,0.157,D:\Windows\miniconda3\Lib\site-packages
+D:,pyodbc.cp37-win_amd64.pyd,,Unattributed entry,164240,0.157,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,open-image-models,0.6.0,Package,161135,0.154,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,sphinxcontrib-qthelp,2.0.0,Package,160671,0.153,D:\Windows\miniconda3\Lib\site-packages
+D:,conda-anaconda-tos,0.2.2,Package,160538,0.153,D:\Windows\miniconda3\Lib\site-packages
+D:,importlib-metadata,0.0.0,Package,159245,0.152,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,huggingface_hub,1.33.0,Package,156308,0.149,D:\Windows\miniconda3\Lib\site-packages
+D:,kiwisolver.cp37-win_amd64.pyd,,Unattributed entry,153488,0.146,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,itemadapter,0.13.1,Package,151715,0.145,D:\Windows\miniconda3\Lib\site-packages
+D:,pluggy,1.6.0,Package,151195,0.144,D:\Windows\miniconda3\Lib\site-packages
+D:,jmespath,1.1.0,Package,149190,0.142,D:\Windows\miniconda3\Lib\site-packages
+D:,pandasql,0.7.3,Package,148391,0.142,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,olefile,0.46,Package,144668,0.138,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,asttokens,3.0.1,Package,144591,0.138,D:\Windows\miniconda3\Lib\site-packages
+D:,numpydoc,0.8.0,Package,141018,0.134,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,zict,0.1.4,Package,140822,0.134,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+C:,functorch,,Unattributed entry,139831,0.133,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,constantly,23.10.4,Package,138269,0.132,D:\Windows\miniconda3\Lib\site-packages
+D:,sphinxcontrib-serializinghtml,2.0.0,Package,136269,0.13,D:\Windows\miniconda3\Lib\site-packages
+D:,docstring-to-markdown,0.17,Package,134046,0.128,D:\Windows\miniconda3\Lib\site-packages
+D:,pycurl.cp37-win_amd64.pyd,,Unattributed entry,133008,0.127,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,distro,1.9.0,Package,132708,0.127,D:\Windows\miniconda3\Lib\site-packages
+D:,path.py,11.5.0,Package,131555,0.125,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,truststore,0.10.4,Package,130381,0.124,D:\Windows\miniconda3\Lib\site-packages
+D:,pluggy,0.9.0,Package,130239,0.124,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,wcwidth,0.1.7,Package,127747,0.122,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,PyQt6_sip,13.11.1,Package,127065,0.121,D:\Windows\miniconda3\Lib\site-packages
+D:,cloudpickle,3.1.2,Package,126830,0.121,D:\Windows\miniconda3\Lib\site-packages
+D:,anaconda-anon-usage,0.8.1,Package,126686,0.121,D:\Windows\miniconda3\Lib\site-packages
+D:,fastcache,1.0.2,Package,126422,0.121,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,sphinxcontrib-devhelp,2.0.0,Package,125786,0.12,D:\Windows\miniconda3\Lib\site-packages
+D:,w3lib,2.4.1,Package,125512,0.12,D:\Windows\miniconda3\Lib\site-packages
+D:,frozenlist,1.8.0,Package,125378,0.12,D:\Windows\miniconda3\Lib\site-packages
+D:,python-dotenv,1.2.2,Package,125068,0.119,D:\Windows\miniconda3\Lib\site-packages
+D:,terminado,0.8.1,Package,124353,0.119,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,python-dotenv,1.2.4,Package,122761,0.117,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,colorama,0.4.1,Package,121307,0.116,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pycosat,0.6.6,Package,120609,0.115,D:\Windows\miniconda3\Lib\site-packages
+D:,propcache,0.5.2,Package,120420,0.115,D:\Windows\miniconda3\Lib\site-packages
+D:,sip.pyd,,Unattributed entry,117648,0.112,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,python-dotenv,1.2.4,Package,116976,0.112,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,semver,3.0.4,Package,116275,0.111,D:\Windows\miniconda3\Lib\site-packages
+D:,conda_package_streaming,0.13.0,Package,113405,0.108,D:\Windows\miniconda3\Lib\site-packages
+D:,sipconfig.py,,Unattributed entry,113317,0.108,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,parsel,1.12.1,Package,113170,0.108,D:\Windows\miniconda3\Lib\site-packages
+D:,defusedxml,0.7.1,Package,110582,0.105,D:\Windows\miniconda3\Lib\site-packages
+D:,multipledispatch,0.6.0,Package,109514,0.104,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Send2Trash,1.5.0,Package,109442,0.104,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,qstylizer,0.2.4,Package,109154,0.104,D:\Windows\miniconda3\Lib\site-packages
+D:,MarkupSafe,1.1.0,Package,108425,0.103,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,configobj,5.0.6,Package,105550,0.101,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,ujson,5.13.0,Package,104131,0.099,D:\Windows\miniconda3\Lib\site-packages
+D:,conda-package-handling,2.5.0,Package,103091,0.098,D:\Windows\miniconda3\Lib\site-packages
+D:,unicodecsv,0.14.1,Package,99117,0.095,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,conda-self,0.2.1,Package,99100,0.095,D:\Windows\miniconda3\Lib\site-packages
+D:,Flask-Cors,3.0.7,Package,98849,0.094,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,webencodings,0.5.1,Package,98613,0.094,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,conda-lockfiles,0.2.1,Package,97822,0.093,D:\Windows\miniconda3\Lib\site-packages
+D:,itemloaders,1.5.0,Package,97059,0.093,D:\Windows\miniconda3\Lib\site-packages
+D:,fsspec,2026.9.0,Package,95082,0.091,D:\Windows\miniconda3\Lib\site-packages
+D:,PySocks,1.7.1,Package,93472,0.089,D:\Windows\miniconda3\Lib\site-packages
+D:,typing-inspection,0.4.5,Package,92953,0.089,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,pytoolconfig,1.3.1,Package,92740,0.088,D:\Windows\miniconda3\Lib\site-packages
+D:,typing-inspection,0.4.3,Package,92718,0.088,D:\Windows\miniconda3\Lib\site-packages
+D:,et_xmlfile,2.0.0,Package,91632,0.087,D:\Windows\miniconda3\Lib\site-packages
+D:,typing-inspection,0.4.5,Package,91627,0.087,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,et-xmlfile,1.0.1,Package,90657,0.086,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,whatthepatch,1.0.7,Package,89576,0.085,D:\Windows\miniconda3\Lib\site-packages
+D:,tblib,1.3.2,Package,88718,0.085,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pycosat.cp37-win_amd64.pyd,,Unattributed entry,87952,0.084,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,frozendict,2.4.7,Package,86069,0.082,D:\Windows\miniconda3\Lib\site-packages
+D:,tomli,2.4.0,Package,84360,0.08,D:\Windows\miniconda3\Lib\site-packages
+D:,six,1.17.0,Package,82590,0.079,D:\Windows\miniconda3\Lib\site-packages
+D:,ptyprocess,0.7.0,Package,82451,0.079,D:\Windows\miniconda3\Lib\site-packages
+D:,xxhash,4.0.1,Package,81456,0.078,D:\Windows\miniconda3\Lib\site-packages
+D:,MarkupSafe,3.0.3,Package,78107,0.074,D:\Windows\miniconda3\Lib\site-packages
+D:,backcall,0.1.0,Package,76149,0.073,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,annotated-types,0.7.0,Package,75574,0.072,D:\Windows\miniconda3\Lib\site-packages
+D:,alabaster,0.7.12,Package,75531,0.072,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,Protego,0.7.0,Package,73800,0.07,D:\Windows\miniconda3\Lib\site-packages
+D:,python-lsp-ruff,2.3.0,Package,72992,0.07,D:\Windows\miniconda3\Lib\site-packages
+D:,pure_eval,0.2.3,Package,72812,0.069,D:\Windows\miniconda3\Lib\site-packages
+D:,cloudpickle,0.6.1,Package,72333,0.069,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pyproject_hooks,1.2.0,Package,71543,0.068,D:\Windows\miniconda3\Lib\site-packages
+D:,annotated-types,0.8.0,Package,71531,0.068,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,pathlib2,2.3.3,Package,71218,0.068,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pytesseract,0.3.13,Package,70200,0.067,D:\Windows\miniconda3\Lib\site-packages
+D:,service-identity,26.1.0,Package,69246,0.066,D:\Windows\miniconda3\Lib\site-packages
+D:,binaryornot,0.6.0,Package,69150,0.066,D:\Windows\miniconda3\Lib\site-packages
+D:,chest,0.2.3,Package,68769,0.066,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,aiohappyeyeballs,2.6.2,Package,67503,0.064,D:\Windows\miniconda3\Lib\site-packages
+D:,annotated-types,0.8.0,Package,67406,0.064,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,PyDispatcher,2.0.7,Package,64789,0.062,D:\Windows\miniconda3\Lib\site-packages
+D:,feedparser-sgmllib,2.1.0,Package,64100,0.061,D:\Windows\miniconda3\Lib\site-packages
+D:,multitasking,0.0.13,Package,63694,0.061,D:\Windows\miniconda3\Lib\site-packages
+D:,MarkupSafe,3.0.4,Package,62378,0.059,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,PySocks,1.6.8,Package,62252,0.059,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,validate.py,,Unattributed entry,60370,0.058,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,mistune,0.8.4,Package,60296,0.058,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,huggingface_hub,2.1.1,Package,59602,0.057,D:\Windows\miniconda3\Lib\site-packages
+D:,MarkupSafe,3.0.3,Package,58809,0.056,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,liac-arff,2.4.0,Package,58052,0.055,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,ruff,0.15.1,Package,55348,0.053,D:\Windows\miniconda3\Lib\site-packages
+D:,zipp,4.1.0,Package,55331,0.053,D:\Windows\miniconda3\Lib\site-packages
+D:,webencodings,0.6.1,Package,53250,0.051,D:\Windows\miniconda3\Lib\site-packages
+C:,MarkupSafe,3.0.3,Package,53075,0.051,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,jaraco.functools,4.4.0,Package,52755,0.05,D:\Windows\miniconda3\Lib\site-packages
+D:,jsonschema-specifications,2025.9.1,Package,52109,0.05,D:\Windows\miniconda3\Lib\site-packages
+D:,python-lsp-jsonrpc,1.1.2,Package,50508,0.048,D:\Windows\miniconda3\Lib\site-packages
+D:,decorator,5.3.1,Package,49828,0.048,D:\Windows\miniconda3\Lib\site-packages
+D:,cycler,0.12.1,Package,49098,0.047,D:\Windows\miniconda3\Lib\site-packages
+D:,mkl,,Unattributed entry,48815,0.047,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,six,1.12.0,Package,48206,0.046,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+C:,ninja,1.13.2,Package,47710,0.045,C:\Users\Phongk5\AppData\Roaming\Python\Python314\site-packages
+D:,aiodns,3.6.1,Package,47557,0.045,D:\Windows\miniconda3\Lib\site-packages
+D:,ninja,1.13.2,Package,46150,0.044,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,alabaster,1.0.0,Package,43699,0.042,D:\Windows\miniconda3\Lib\site-packages
+D:,mdurl,0.1.2,Package,43467,0.041,D:\Windows\miniconda3\Lib\site-packages
+D:,ninja,1.13.2,Package,43313,0.041,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,mdurl,0.1.2,Package,42561,0.041,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,ipython_pygments_lexers,1.1.1,Package,40652,0.039,D:\Windows\miniconda3\Lib\site-packages
+D:,matplotlib-inline,0.2.2,Package,40586,0.039,D:\Windows\miniconda3\Lib\site-packages
+D:,mdurl,0.1.2,Package,40073,0.038,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,python-slugify,8.0.4,Package,39809,0.038,D:\Windows\miniconda3\Lib\site-packages
+D:,outcome,1.3.0.post0,Package,39786,0.038,D:\Windows\miniconda3\Lib\site-packages
+D:,lazy-loader,0.6,Package,38992,0.037,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,shellingham,1.5.4,Package,38958,0.037,D:\Windows\miniconda3\Lib\site-packages
+C:,lazy-loader,0.6,Package,38005,0.036,C:\Users\Phongk5\AppData\Roaming\Python\Python314\site-packages
+D:,backports.os,0.1.1,Package,37526,0.036,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,lazy-loader,0.6,Package,37320,0.036,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,anaconda-channel-guide,0.2.0,Package,37104,0.035,D:\Windows\miniconda3\Lib\site-packages
+D:,mccabe,0.7.0,Package,37098,0.035,D:\Windows\miniconda3\Lib\site-packages
+D:,comm,0.2.3,Package,36711,0.035,D:\Windows\miniconda3\Lib\site-packages
+D:,decorator,4.4.0,Package,36245,0.035,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,imagesize,1.4.1,Package,35093,0.033,D:\Windows\miniconda3\Lib\site-packages
+D:,conda-anaconda-telemetry,0.3.0,Package,34019,0.032,D:\Windows\miniconda3\Lib\site-packages
+D:,pandocfilters,1.5.1,Package,33269,0.032,D:\Windows\miniconda3\Lib\site-packages
+D:,roman-numerals,3.1.0,Package,33005,0.031,D:\Windows\miniconda3\Lib\site-packages
+D:,inflection,0.5.1,Package,32885,0.031,D:\Windows\miniconda3\Lib\site-packages
+D:,jaraco.classes,3.4.0,Package,32496,0.031,D:\Windows\miniconda3\Lib\site-packages
+D:,jdcal,1.4,Package,31999,0.031,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,jaraco.context,6.1.0,Package,31827,0.03,D:\Windows\miniconda3\Lib\site-packages
+D:,sniffio,1.3.1,Package,31523,0.03,D:\Windows\miniconda3\Lib\site-packages
+D:,wincertstore,0.2,Package,30794,0.029,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+C:,tabcompleter,1.4.0,Package,29996,0.029,C:\Users\Phongk5\AppData\Roaming\Python\Python310\site-packages
+D:,cycler,0.10.0,Package,29922,0.029,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pandocfilters,1.4.2,Package,29504,0.028,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pickleshare,0.7.5,Package,29161,0.028,D:\Windows\miniconda3\Lib\site-packages
+D:,tomli_w,1.2.0,Package,28304,0.027,D:\Windows\miniconda3\Lib\site-packages
+D:,three-merge,0.1.1,Package,27116,0.026,D:\Windows\miniconda3\Lib\site-packages
+D:,atomicwrites,1.3.0,Package,26824,0.026,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,imagesize,1.1.0,Package,26098,0.025,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,readchar,4.2.2,Package,25880,0.025,D:\Windows\miniconda3\Lib\site-packages
+D:,nest_asyncio,1.6.0,Package,25689,0.024,D:\Windows\miniconda3\Lib\site-packages
+D:,pickleshare,0.7.5,Package,25243,0.024,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,isympy.py,,Unattributed entry,24036,0.023,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pyls-spyder,0.4.0,Package,23480,0.022,D:\Windows\miniconda3\Lib\site-packages
+D:,python-lsp-black,2.0.0,Package,23306,0.022,D:\Windows\miniconda3\Lib\site-packages
+D:,mypy_extensions,1.1.0,Package,22052,0.021,D:\Windows\miniconda3\Lib\site-packages
+D:,test_pycosat.py,,Unattributed entry,21939,0.021,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,entrypoints,0.3,Package,21393,0.02,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,aiosignal,1.4.0,Package,21193,0.02,D:\Windows\miniconda3\Lib\site-packages
+D:,jupyterlab_pygments,0.3.0,Package,20787,0.02,D:\Windows\miniconda3\Lib\site-packages
+D:,fsspec,2026.7.0,Package,20778,0.02,D:\Windows\miniconda3\Lib\site-packages
+D:,curl,,Unattributed entry,20328,0.019,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,locket,0.2.0,Package,20008,0.019,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,sipdistutils.py,,Unattributed entry,19174,0.018,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,zipp,0.3.3,Package,19021,0.018,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pylint-venv,3.0.3,Package,18849,0.018,D:\Windows\miniconda3\Lib\site-packages
+D:,heapdict,1.0.0,Package,17896,0.017,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,win_inet_pton,1.0.1,Package,16749,0.016,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,readline.py,,Unattributed entry,15839,0.015,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,sphinxcontrib-jsmath,1.0.1,Package,15271,0.015,D:\Windows\miniconda3\Lib\site-packages
+D:,requests-file,3.0.1,Package,14897,0.014,D:\Windows\miniconda3\Lib\site-packages
+D:,python-dateutil,2.8.0,Package,13725,0.013,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,python-dateutil,2.7.5,Package,13570,0.013,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,_version.py,,Unattributed entry,13154,0.013,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,win_inet_pton,1.1.0,Package,12986,0.012,D:\Windows\miniconda3\Lib\site-packages
+D:,jupyter.py,,Shared files,12948,0.012,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,annotated-doc,0.0.5,Package,12738,0.012,D:\Windows\miniconda3\Lib\site-packages
+D:,annotated-doc,0.0.6,Package,11983,0.011,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,annotated-doc,0.0.7,Package,11792,0.011,D:\QuanLyBaiXe_Solution\PythonAI\.venv\Lib\site-packages
+D:,pkce,1.0.3,Package,9828,0.009,D:\Windows\miniconda3\Lib\site-packages
+D:,xontrib,,Unattributed entry,7909,0.008,D:\Windows\miniconda3\Lib\site-packages
+D:,pycosat,0.6.3,Package,6512,0.006,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pycurl,7.43.0.2,Package,4845,0.005,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,sip.pyi,,Unattributed entry,2801,0.003,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,xonsh,,Unattributed entry,2762,0.003,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pyodbc,4.0.25,Package,2401,0.002,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,kiwisolver,1.0.1,Package,1784,0.002,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,PyYAML,5.1,Package,1773,0.002,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,jupyter,1.0.0,Package,1617,0.002,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pycrypto,2.6.1,Package,685,0.001,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,pywin32.pth,,Unattributed entry,630,0.001,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,sphinxcontrib_websupport-1.1.0-py3.7-nspkg.pth,,Unattributed entry,575,0.001,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,matplotlib-3.0.2-py3.7-nspkg.pth,,Unattributed entry,570,0.001,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,distutils-precedence.pth,,Unattributed entry,152,0.0,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,distutils-precedence.pth,,Unattributed entry,152,0.0,D:\Windows\miniconda3\Lib\site-packages
+D:,readme.txt,,Unattributed entry,121,0.0,D:\QuanLyBaiXe_Solution\PythonAI\.python-runtime\tools\Lib\site-packages
+D:,readme.txt,,Unattributed entry,121,0.0,D:\Windows\Dev-Cpp\TDM-GCC-64\gdb32\bin\Lib\site-packages
+D:,readme.txt,,Unattributed entry,121,0.0,D:\Windows\Dev-Cpp\TDM-GCC-64\gdb64\bin\Lib\site-packages
+D:,readme.txt,,Unattributed entry,121,0.0,D:\Windows\py\Lib\site-packages
+C:,readme.txt,,Unattributed entry,119,0.0,C:\msys64\ucrt64\lib\python3.10\site-packages
+D:,readme.txt,,Unattributed entry,119,0.0,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages
+D:,readme.txt,,Unattributed entry,119,0.0,D:\msys64\ucrt64\lib\python3.14\site-packages
+D:,readme.txt,,Unattributed entry,119,0.0,D:\Windows\Dev-Cpp\MinGW64\bin\lib\site-packages
+D:,readme.txt,,Unattributed entry,119,0.0,D:\Windows\miniconda3\envs\aiparking\Lib\site-packages
+D:,readme.txt,,Unattributed entry,119,0.0,D:\Windows\miniconda3\Lib\site-packages
+D:,project-packages.pth,,Unattributed entry,58,0.0,D:\QuanLyBaiXe_Solution\PythonAI\.venv\desktop\Lib\site-packages
+D:,pywin32.version.txt,,Unattributed entry,5,0.0,D:\Microsoft SQL Server\MSSQL15.MSSQLSERVER\PYTHON_SERVICES\Lib\site-packages

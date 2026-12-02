@@ -1,0 +1,195 @@
+@model QuanLyBaiXe.Web.ViewModels.BaoVe.CongVaoViewModel
+@{
+    var lan = (QuanLyBaiXe.Web.Models.LanXe)ViewBag.Lan;
+    var occupancy = (QuanLyBaiXe.Web.ViewModels.BaoVe.SucChuaBaiXe)ViewData["SucChuaBaiXe"]!;
+    ViewData["Title"] = $"Cổng vào · {lan.TenLan}";
+    ViewData["PhanTichAction"] = "PhanTichVao";
+    string barrierAction = TempData[$"BarrierAction_{Model.MaLan}"] as string ?? "";
+    bool isBarrierOpen = barrierAction.StartsWith("OPEN_ENTRY");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="fw-bold mb-1 text-success"><i class="bi bi-box-arrow-in-right me-2"></i>Cổng vào · @lan.TenLan</h4>
+        <a asp-action="CongVao" class="link-info small">Đổi làn</a>
+
+    </div>
+    <div>
+        <span class="barrier-indicator @(isBarrierOpen ? "barrier-open" : "barrier-closed")" data-mixed-barrier>
+            <i class="bi @(isBarrierOpen ? "bi-door-open-fill" : "bi-door-closed-fill") me-1"></i>
+            BARRIER: @(isBarrierOpen ? "ĐANG MỞ (CHO QUA)" : "ĐANG ĐÓNG")
+        </span>
+    </div>
+</div>
+
+<partial name="_SucChuaBaiXe" model="occupancy" />
+
+<div class="row g-4">
+    <!-- CỘT TRÁI: KHUNG CAMERA & FORM TIẾP NHẬN -->
+    <div class="@(lan.LaLanTongHop ? "col-12" : "col-lg-6")">
+        @if (lan.LaLanTongHop)
+        {
+            <partial name="_CameraTongHop" model="Model" />
+        }
+        else
+        {
+            <div class="card card-station mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-camera-fill me-2"></i>Ảnh xe và biển số</span>
+                    <span class="badge bg-secondary">@lan.TenLan</span>
+                </div>
+                <div class="card-body">
+                    <partial name="_AnhNhanDang" model="Model" />
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- CỘT PHẢI: BẢNG THÔNG SỐ AI, KẾT QUẢ ĐỐI SOÁT & ĐIỀU KHIỂN BARRIER -->
+    <div class="@(lan.LaLanTongHop ? "col-12" : "col-lg-6")" data-gate-decision>
+        <div class="card card-station mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-card-checklist me-2"></i>THÔNG SỐ AI & KẾT QUẢ ĐỐI CHIẾU</span>
+                @if (Model.DaPhanTich)
+                {
+                    <span class="badge @(Model.HetChoOTo ? "bg-danger" : Model.DuDieuKienTuDong ? "bg-success" : "bg-warning text-dark")">
+                        @(Model.HetChoOTo ? "BÃI HẾT CHỖ Ô TÔ" : Model.DuDieuKienTuDong ? "HỢP LỆ (MỞ CỔNG)" : "CẦN BẢO VỆ XÁC NHẬN")
+                    </span>
+                }
+            </div>
+            <div class="card-body">
+                @if (!Model.DaPhanTich)
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-arrow-left-circle fs-1 d-block mb-2"></i>
+                        @(lan.LaLanTongHop ? "Chờ camera nhận diện xe để tự động đối chiếu." : "Chụp ảnh hoặc nhập biển số để kiểm tra xe vào.")
+                    </div>
+                }
+                else
+                {
+                    <!-- Bảng thông số nhận dạng -->
+                    <div class="p-3 bg-dark rounded border border-secondary mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-muted">Biển số xác nhận</span>
+                            <span class="badge bg-light text-dark font-monospace fs-5 px-3 py-1">
+                                @(Model.BienSoNhanDang ?? "Không đọc được")
+                                @if (lan.LaLanTongHop && Model.TenLoaiXe is { } tenLoaiXe)
+                                {
+                                    <span> - @tenLoaiXe</span>
+                                }
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Trạng thái vé / Phương tiện:</span>
+                            <span>
+                                @if (Model.CoTheXeThang)
+                                {
+                                    <span class="badge @(Model.TrangThaiThe == "DANG_HIEU_LUC" ? "bg-success" : "bg-danger")">
+                                        VÉ THÁNG: @Model.TrangThaiThe (Hạn: @(Model.NgayHetHanThe?.ToString("dd/MM/yyyy") ?? "-"))
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info text-dark">KHÁCH VÃNG LAI (VÉ LƯỢT)</span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+
+                    @if (Model.TimThayPhuongTien)
+                    {
+                        <div class="small p-2 bg-secondary bg-opacity-25 rounded mb-3">
+                            <i class="bi bi-info-circle me-1 text-info"></i>
+                            <strong>Xe đăng ký:</strong> @Model.HangXe - @Model.MauXe (@Model.TenLoaiXe) | 
+                            <strong>Chủ sở hữu:</strong> @Model.ThongTinChuXe | <strong>Căn hộ:</strong> @Model.PhongCanHo
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.LyDoCanhBao))
+                    {
+                        <div class="alert alert-warning py-2 small mb-3 border-0" data-car-park-full="@(Model.HetChoOTo ? "true" : "false")">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            <strong>Cảnh báo:</strong> @Model.LyDoCanhBao
+                        </div>
+                    }
+
+                    <!-- Khung thao tác điều khiển -->
+                    <div class="d-flex gap-2" data-gate-actions>
+                        @if (Model.DuDieuKienTuDong)
+                        {
+                            <form asp-action="XacNhanChoVao" method="post" class="flex-fill" data-gate-confirm>
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="MaLan" value="@Model.MaLan" />
+                                <input type="hidden" name="CaptureToken" value="@Model.CaptureToken" />
+
+                                <button type="submit" class="btn btn-success w-100 py-3 fw-bold fs-5 shadow">
+                                    <i class="bi bi-check-circle-fill me-2"></i>XÁC NHẬN CHO VÀO & MỞ BARRIER
+                                </button>
+                            </form>
+                        }
+                        
+                        @if (!Model.SaiLan && !Model.HetChoOTo)
+                        {
+                            <button type="button" class="btn btn-outline-warning py-2" data-bs-toggle="modal" data-bs-target="#modalMoThuCong">
+                                <i class="bi bi-shield-exclamation me-1"></i>Mở thủ công
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL MỞ THỦ CÔNG CỔNG VÀO (BẮT BUỘC NHẬP LÝ DO) -->
+<div data-gate-modals>
+<div class="modal fade" id="modalMoThuCong" tabindex="-1" aria-labelledby="modalMoThuCongLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content card-station border-warning">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title text-warning" id="modalMoThuCongLabel">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Mở Barrier Cổng Vào Thủ Công
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-action="MoThuCongVao" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="CaptureToken" value="@Model.CaptureToken" />
+                <div class="modal-body">
+                    <input type="hidden" name="MaLan" value="@Model.MaLan" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Biển số xe xác nhận</label>
+                        <input type="text" name="BienSoXacNhan" value="@Model.BienSoNhanDang" class="form-control bg-dark text-white border-secondary text-uppercase" required />
+                    </div>
+                    @if (lan.LaLanTongHop && Model.Anh?.MaLoaiXeAi == null)
+                    {
+                        <partial name="_LoaiXeTongHop" model="@(Model.MaLoaiXeChon ?? Model.Anh?.MaLoaiXeAi)" />
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-warning">Lý do mở cổng thủ công (Bắt buộc theo quy định)</label>
+                        <textarea name="LyDoMoTay" class="form-control bg-dark text-white border-secondary" rows="3" placeholder="Ví dụ, biển số bị mờ và đã được kiểm tra trực tiếp." required></textarea>
+                        <div class="form-text text-muted">Thao tác này sẽ được lưu dấu vết vào Nhật ký hệ thống và phát cảnh báo kiểm toán.</div>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning fw-bold">
+                        <i class="bi bi-unlock-fill me-1"></i>Xác nhận & Mở Barrier
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+
+@section Scripts {
+    <script src="~/js/parking-occupancy.js" asp-append-version="true"></script>
+    <script src="~/js/gate-capture.js" asp-append-version="true"></script>
+    @if (lan.LaLanTongHop)
+    {
+        <script src="~/js/mixed-gate.js" asp-append-version="true"></script>
+    }
+}

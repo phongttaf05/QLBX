@@ -1,0 +1,107 @@
+@model List<QuanLyBaiXe.Web.Models.CanhBao>
+@{
+    ViewData["Title"] = "Cảnh báo an ninh";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>SỰ CỐ & CẢNH BÁO AN NINH</h4>
+        <div class="text-muted small">Danh sách các cảnh báo bất thường được tự động phát sinh trong quá trình vận hành cổng</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(ViewBag.CurrentTrangThai) ? "btn-primary" : "btn-outline-secondary")">Tất cả</a>
+        <a asp-action="Index" asp-route-trangThai="MOI" class="btn btn-sm @(ViewBag.CurrentTrangThai == "MOI" ? "btn-danger" : "btn-outline-danger")">Mới</a>
+        <a asp-action="Index" asp-route-trangThai="DA_XU_LY" class="btn btn-sm @(ViewBag.CurrentTrangThai == "DA_XU_LY" ? "btn-success" : "btn-outline-success")">Đã xử lý</a>
+    </div>
+</div>
+
+<div class="card card-station">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-station table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Mã</th>
+                        <th>Loại cảnh báo</th>
+                        <th>Nội dung sự cố</th>
+                        <th>Mức độ</th>
+                        <th>Thời gian tạo</th>
+                        <th>Trạng thái</th>
+                        <th>Người xử lý</th>
+                        <th class="text-end pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-shield-check fs-1 d-block mb-2 text-success"></i>
+                                Tuyệt vời! Hiện không có cảnh báo an ninh nào cần xử lý.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-info">#@item.MaCanhBao</td>
+                                <td>
+                                    <span class="badge bg-secondary font-monospace">@item.LoaiCanhBao</span>
+                                </td>
+                                <td>
+                                    <div class="text-white text-break" style="max-width: 320px;">@item.NoiDung</div>
+                                    @if (item.MaLuotGui.HasValue)
+                                    {
+                                        <small class="text-info">Lượt gửi liên quan: #@item.MaLuotGui</small>
+                                    }
+                                </td>
+                                <td>
+                                    @switch (item.MucDo)
+                                    {
+                                        case "NGUY_HIEM":
+                                            <span class="badge bg-danger">Nguy hiểm</span>
+                                            break;
+                                        case "CANH_BAO":
+                                            <span class="badge bg-warning text-dark">Cảnh báo</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-info text-dark">Thông tin</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>@(item.ThoiGianTao?.ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
+                                <td>
+                                    @if (item.TrangThai == "DA_XU_LY")
+                                    {
+                                        <span class="badge bg-success">Đã xử lý</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger animate-pulse">Cần xử lý</span>
+                                    }
+                                </td>
+                                <td>
+                                    @(item.MaNguoiDungXuLyNavigation?.HoTen ?? "-")
+                                </td>
+                                <td class="text-end pe-4">
+                                    @if (item.TrangThai != "DA_XU_LY")
+                                    {
+                                        <a asp-action="XuLy" asp-route-id="@item.MaCanhBao" class="btn btn-sm btn-warning fw-semibold">
+                                            <i class="bi bi-pencil-square me-1"></i>Xử lý
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Hoàn tất</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

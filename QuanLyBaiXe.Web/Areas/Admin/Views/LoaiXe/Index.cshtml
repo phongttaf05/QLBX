@@ -1,0 +1,309 @@
+@model IEnumerable<QuanLyBaiXe.Web.Models.LoaiXe>
+@{
+    ViewData["Title"] = "Quản Lý Loại Xe";
+    var oTo = Model.SingleOrDefault(type => type.NhomGiamSat == QuanLyBaiXe.Web.Models.LoaiXe.NhomOTo);
+}
+
+@Html.AntiForgeryToken()
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0 text-dark"><i class="bi bi-truck text-primary me-2"></i>Quản Lý Loại Xe</h3>
+        <p class="text-muted small mb-0">Danh mục phân loại phương tiện và mức giá dịch vụ gửi xe cơ bản</p>
+    </div>
+    <div class="d-flex gap-2"><a asp-controller="CauHinhVeThang" asp-action="Index" class="btn btn-outline-primary">Cấu hình vé tháng</a>
+    <button type="button" class="btn btn-primary" onclick="openCreateModal()">
+        <i class="bi bi-plus-lg me-1"></i>Thêm Loại Xe Mới
+    </button></div>
+</div>
+
+<partial name="_VeThangMessages" />
+
+@if (oTo != null)
+{
+    <form asp-action="CapNhatSucChuaOTo" method="post" class="card border-0 shadow-sm p-3 mb-4">
+        <label for="SoChoToiDa" class="form-label fw-semibold">Sức chứa ô tô của bãi</label>
+        <div class="d-flex align-items-center gap-2">
+            <input id="SoChoToiDa" name="soChoToiDa" value="@oTo.SoChoToiDa" type="number" min="0" step="1"
+                   required class="form-control" style="max-width: 9rem" />
+            <button type="submit" class="btn btn-primary">Lưu sức chứa</button>
+        </div>
+        <div class="form-text">Đặt 0 để tạm ngừng nhận ô tô. Xe máy được thống kê theo số lượt đang gửi.</div>
+    </form>
+}
+
+<!-- Thanh tìm kiếm -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-3">
+        <div class="row g-2">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Tìm theo tên loại xe, mô tả..." onkeyup="filterTable()" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bảng Danh sách Loại xe -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="vehicleTypeTable">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center" style="width: 70px;">Mã</th>
+                        <th style="width: 220px;">Tên Loại Xe</th>
+                        <th>Giá Cơ Bản (VNĐ)</th>
+                        <th>Giá vé tháng</th>
+                        <th>Mô Tả</th>
+                        <th class="text-center">Số Phương Tiện</th>
+                        <th class="text-center" style="width: 150px;">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">Chưa có dữ liệu loại xe</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr class="type-row">
+                            <td class="text-center fw-bold">#@item.MaLoaiXe</td>
+                            <td>
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary fs-6 px-3 py-1">
+                                    <i class="bi bi-car-front me-1"></i>@item.TenLoaiXe
+                                </span>
+                            </td>
+                            <td class="fw-bold text-success fs-6">
+                                @(item.GiaCoBan.HasValue ? item.GiaCoBan.Value.ToString("N0") + " đ" : "0 đ")
+                            </td>
+                            <td class="fw-semibold">@(item.GiaVeThang is decimal rate ? $"{rate:N0} đ/tháng" : "Chưa cấu hình")</td>
+                            <td class="text-secondary small">@(string.IsNullOrEmpty(item.MoTa) ? "---" : item.MoTa)</td>
+                            <td class="text-center">
+                                <span class="badge bg-info text-dark px-2 py-1">
+                                    <i class="bi bi-shield-check me-1"></i>@(item.PhuongTiens?.Count ?? 0) xe
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-outline-warning me-1" onclick="openEditModal(@item.MaLoaiXe)" title="Sửa">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="openDeleteModal(@item.MaLoaiXe, '@item.TenLoaiXe')" title="Xóa">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 1: THÊM / SỬA LOẠI XE                -->
+<!-- ========================================== -->
+<div class="modal fade" id="vehicleTypeModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white py-3">
+                <h5 class="modal-title fw-bold" id="vehicleTypeModalTitle">
+                    <i class="bi bi-plus-square me-2"></i>Thêm Loại Xe Mới
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="modalTypeAlert" class="alert alert-danger d-none py-2 fs-6"></div>
+
+                <form id="vehicleTypeForm">
+                    <input type="hidden" id="MaLoaiXe" value="0" />
+
+                    <div class="mb-3">
+                        <label for="TenLoaiXe" class="form-label fw-semibold">Tên loại xe <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="TenLoaiXe" placeholder="VD: Xe máy, Ô tô, Xe điện..." required maxlength="100" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="GiaCoBan" class="form-label fw-semibold">Giá cơ bản lượt gửi (VNĐ) <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="GiaCoBan" placeholder="VD: 5000, 30000..." min="0" step="1000" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="MoTa" class="form-label fw-semibold">Mô tả</label>
+                        <textarea class="form-control" id="MoTa" rows="3" placeholder="Nhập ghi chú chi tiết loại phương tiện..." maxlength="255"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light border-top-0 px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="button" class="btn btn-primary px-4" id="btnSaveType" onclick="saveVehicleType()">
+                    <i class="bi bi-check-circle me-1"></i>Lưu thông tin
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 2: XÁC NHẬN XÓA                      -->
+<!-- ========================================== -->
+<div class="modal fade" id="deleteTypeModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow text-center">
+            <div class="modal-body p-4">
+                <div class="text-danger mb-3">
+                    <i class="bi bi-exclamation-octagon fs-1"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Xác Nhận Xóa?</h5>
+                <p class="text-muted small mb-3">Bạn có chắc chắn muốn xóa loại xe <strong id="deleteTypeName" class="text-dark"></strong> không?</p>
+                <input type="hidden" id="deleteTypeId" value="0" />
+
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-outline-secondary px-3" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger px-4" id="btnConfirmDelete" onclick="confirmDeleteType()">Xóa Ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const vehicleTypeModal = new bootstrap.Modal(document.getElementById('vehicleTypeModal'));
+        const deleteTypeModal = new bootstrap.Modal(document.getElementById('deleteTypeModal'));
+        const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // Reset & Mở Modal Thêm mới
+        function openCreateModal() {
+            document.getElementById('vehicleTypeForm').reset();
+            document.getElementById('MaLoaiXe').value = '0';
+            document.getElementById('modalTypeAlert').classList.add('d-none');
+            document.getElementById('vehicleTypeModalTitle').innerHTML = '<i class="bi bi-plus-square me-2"></i>Thêm Loại Xe Mới';
+            vehicleTypeModal.show();
+        }
+
+        // Mở Modal Sửa & Lấy thông tin qua AJAX
+        async function openEditModal(id) {
+            document.getElementById('modalTypeAlert').classList.add('d-none');
+            try {
+                const response = await fetch(`/Admin/LoaiXe/GetById/${id}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('MaLoaiXe').value = result.data.maLoaiXe;
+                    document.getElementById('TenLoaiXe').value = result.data.tenLoaiXe;
+                    document.getElementById('GiaCoBan').value = result.data.giaCoBan || 0;
+                    document.getElementById('MoTa').value = result.data.moTa || '';
+
+                    document.getElementById('vehicleTypeModalTitle').innerHTML = '<i class="bi bi-pencil-square me-2"></i>Cập Nhật Loại Xe';
+                    vehicleTypeModal.show();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Lỗi kết nối máy chủ!');
+            }
+        }
+
+        // Lưu thông tin loại xe qua AJAX
+        async function saveVehicleType() {
+            const id = parseInt(document.getElementById('MaLoaiXe').value);
+            const payload = {
+                MaLoaiXe: id,
+                TenLoaiXe: document.getElementById('TenLoaiXe').value.trim(),
+                GiaCoBan: parseFloat(document.getElementById('GiaCoBan').value) || 0,
+                MoTa: document.getElementById('MoTa').value.trim()
+            };
+
+            const alertDiv = document.getElementById('modalTypeAlert');
+
+            if (!payload.TenLoaiXe || payload.GiaCoBan < 0) {
+                alertDiv.innerHTML = 'Vui lòng nhập Tên loại xe và Giá cơ bản hợp lệ!';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+
+            const btnSave = document.getElementById('btnSaveType');
+            btnSave.disabled = true;
+
+            try {
+                const response = await fetch('/Admin/LoaiXe/Save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': antiForgeryToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    vehicleTypeModal.hide();
+                    location.reload();
+                } else {
+                    alertDiv.innerHTML = result.message;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (err) {
+                alertDiv.innerHTML = 'Không thể gửi dữ liệu tới server!';
+                alertDiv.classList.remove('d-none');
+            } finally {
+                btnSave.disabled = false;
+            }
+        }
+
+        // Mở Modal Xác Nhận Xóa
+        function openDeleteModal(id, name) {
+            document.getElementById('deleteTypeId').value = id;
+            document.getElementById('deleteTypeName').innerText = name;
+            deleteTypeModal.show();
+        }
+
+        // Thực thi Xóa qua AJAX
+        async function confirmDeleteType() {
+            const id = document.getElementById('deleteTypeId').value;
+            const btnConfirm = document.getElementById('btnConfirmDelete');
+            btnConfirm.disabled = true;
+
+            try {
+                const response = await fetch(`/Admin/LoaiXe/Delete/${id}`, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': antiForgeryToken }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    deleteTypeModal.hide();
+                    location.reload();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi xảy ra khi thực hiện xóa!');
+            } finally {
+                btnConfirm.disabled = false;
+            }
+        }
+
+        // Bộ lọc bảng tìm kiếm
+        function filterTable() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('#vehicleTypeTable tbody tr.type-row');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if (text.includes(keyword)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+}

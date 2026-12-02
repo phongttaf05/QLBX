@@ -1,0 +1,87 @@
+@model QuanLyBaiXe.Web.ViewModels.CuDan.DangKyTheXeThangViewModel
+@{
+    ViewData["Title"] = "Đăng ký vé tháng mới";
+    var danhSachXe = ViewBag.DanhSachPhuongTien as List<SelectListItem> ?? new();
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header py-3 bg-white">
+                <span class="fs-5 text-primary"><i class="bi bi-card-plus me-2"></i>Đăng ký vé tháng mới</span>
+            </div>
+            <div class="card-body p-4">
+                @if (!danhSachXe.Any())
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Chọn xe đã được duyệt hoạt động, có giá vé tháng và chưa có kỳ hiện tại hoặc kỳ sắp tới.
+                        <div class="mt-2">
+                            <a asp-area="CuDan" asp-controller="PhuongTien" asp-action="Index" class="btn btn-sm btn-outline-dark">
+                                Xem danh sách phương tiện
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info py-2 small mb-4">
+                        <i class="bi bi-info-circle-fill me-1"></i>
+                        Yêu cầu đăng ký vé tháng sẽ được gửi đến Ban Quản Trị ở trạng thái <strong>Chờ duyệt</strong>. Vé có hiệu lực trong kỳ được Ban Quản Trị duyệt. Bạn có thể xem kết quả trong danh sách vé tháng.
+                    </div>
+
+                    <form asp-action="DangKy" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="MaPhuongTien" class="form-label fw-semibold"></label>
+                            <select asp-for="MaPhuongTien" asp-items="danhSachXe" class="form-select">
+                                <option value="">-- Chọn phương tiện cần cấp vé --</option>
+                            </select>
+                            <span asp-validation-for="MaPhuongTien" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="SoThang" class="form-label fw-semibold"></label>
+                                <select asp-for="SoThang" class="form-select">
+                                    <option value="1">1 Tháng</option>
+                                    <option value="3">3 Tháng</option>
+                                    <option value="6">6 Tháng</option>
+                                    <option value="12">12 Tháng (1 Năm)</option>
+                                </select>
+                                <span asp-validation-for="SoThang" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="NgayBatDau" class="form-label fw-semibold"></label>
+                                <input asp-for="NgayBatDau" class="form-control" type="date" />
+                                <span asp-validation-for="NgayBatDau" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="GhiChu" class="form-label fw-semibold"></label>
+                            <textarea asp-for="GhiChu" class="form-control" rows="3" placeholder="Nhập ghi chú thêm cho ban quản lý nếu có..."></textarea>
+                            <span asp-validation-for="GhiChu" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-3 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>Hủy & Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-send-check me-1"></i>Gửi yêu cầu cấp vé
+                            </button>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

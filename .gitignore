@@ -1,0 +1,28 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+# Python / AI Runtime & Caches
+.venv/
+venv/
+.python-runtime/
+.model-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Runtime captured images & temporary crops
+crops/
+PythonAI/app/static/crops/
+QuanLyBaiXe.Web/App_Data/GatePhotos/
+
+# Office lock files & OS artifacts
+~$*
+*.tmp
+.DS_Store
+Thumbs.db

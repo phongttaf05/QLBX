@@ -1,0 +1,96 @@
+@* Views/TestNhanDang/Index.cshtml *@
+@model QuanLyBaiXe.ViewModels.TestNhanDangViewModel
+@{
+    ViewData["Title"] = "Test nhận diện vào/ra";
+}
+
+<h2>🧪 Test nhận diện vào/ra</h2>
+
+<form asp-action="Index" method="post" enctype="multipart/form-data">
+    <div style="display:flex; gap:20px; margin-bottom:20px;">
+        <div>
+            <label><b>Ảnh VÀO (xe + người lái)</b></label><br />
+            <input type="file" asp-for="AnhVao" accept="image/*" />
+        </div>
+        <div>
+            <label><b>Ảnh RA (xe + người lái)</b></label><br />
+            <input type="file" asp-for="AnhRa" accept="image/*" />
+        </div>
+    </div>
+    <button type="submit" style="padding:10px 20px; background:#007bff; color:white; border:none; border-radius:5px; cursor:pointer;">
+        🔍 Phân tích
+    </button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.ThongBao))
+{
+    var mau = Model.KhopBienSo == true && Model.KhopKhuonMat == true ? "#28a745"
+             : Model.KhopBienSo == false || Model.KhopKhuonMat == false ? "#dc3545"
+             : "#ffc107";
+    <div style="margin-top:20px; padding:15px; background:@mau; color:white; border-radius:5px; font-size:16px;">
+        @Model.ThongBao
+        @if (Model.DiemKhuonMat.HasValue)
+        {
+            <div>Điểm tương đồng khuôn mặt: <b>@Model.DiemKhuonMat.Value.ToString("F3")</b></div>
+        }
+    </div>
+}
+
+@if (Model.KetQuaVao != null || Model.KetQuaRa != null)
+{
+    <div style="display:flex; gap:30px; margin-top:30px; flex-wrap:wrap;">
+        @if (Model.KetQuaVao != null)
+        {
+            <div style="flex:1; min-width:300px; border:1px solid #ddd; padding:15px; border-radius:8px;">
+                <h3>📥 Kết quả ẢNH VÀO</h3>
+                @if (Model.KetQuaVao.AnhGocBase64 != null)
+                {
+                    <img src="@Model.KetQuaVao.AnhGocBase64" style="max-width:100%; border-radius:5px;" />
+                }
+                <p><b>Biển số:</b> @(Model.KetQuaVao.BienSo ?? "Không nhận diện được")</p>
+                <p><b>Độ tin cậy:</b> @Model.KetQuaVao.DoTinCayBienSo.ToString("F2")</p>
+                @if (Model.KetQuaVao.AnhBienSoBase64 != null)
+                {
+                    <p><b>Ảnh biển số:</b></p>
+                    <img src="@Model.KetQuaVao.AnhBienSoBase64" style="max-width:200px; border-radius:5px;" />
+                }
+                @if (Model.KetQuaVao.CoKhuonMat && Model.KetQuaVao.AnhKhuonMatBase64 != null)
+                {
+                    <p><b>Ảnh khuôn mặt:</b></p>
+                    <img src="@Model.KetQuaVao.AnhKhuonMatBase64" style="max-width:150px; border-radius:5px;" />
+                }
+                else
+                {
+                    <p style="color:#dc3545;"><b>Không phát hiện khuôn mặt</b></p>
+                }
+            </div>
+        }
+
+        @if (Model.KetQuaRa != null)
+        {
+            <div style="flex:1; min-width:300px; border:1px solid #ddd; padding:15px; border-radius:8px;">
+                <h3>📤 Kết quả ẢNH RA</h3>
+                @if (Model.KetQuaRa.AnhGocBase64 != null)
+                {
+                    <img src="@Model.KetQuaRa.AnhGocBase64" style="max-width:100%; border-radius:5px;" />
+                }
+                <p><b>Biển số:</b> @(Model.KetQuaRa.BienSo ?? "Không nhận diện được")</p>
+                <p><b>Độ tin cậy:</b> @Model.KetQuaRa.DoTinCayBienSo.ToString("F2")</p>
+                @if (Model.KetQuaRa.AnhBienSoBase64 != null)
+                {
+                    <p><b>Ảnh biển số:</b></p>
+                    <img src="@Model.KetQuaRa.AnhBienSoBase64" style="max-width:200px; border-radius:5px;" />
+                }
+                @if (Model.KetQuaRa.CoKhuonMat && Model.KetQuaRa.AnhKhuonMatBase64 != null)
+                {
+                    <p><b>Ảnh khuôn mặt:</b></p>
+                    <img src="@Model.KetQuaRa.AnhKhuonMatBase64" style="max-width:150px; border-radius:5px;" />
+                }
+                else
+                {
+                    <p style="color:#dc3545;"><b>Không phát hiện khuôn mặt</b></p>
+                }
+            </div>
+        }
+    </div>
+}

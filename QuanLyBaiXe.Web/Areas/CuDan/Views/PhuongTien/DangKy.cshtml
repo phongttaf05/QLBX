@@ -1,0 +1,88 @@
+@model QuanLyBaiXe.Web.ViewModels.CuDan.DangKyPhuongTienViewModel
+@{
+    ViewData["Title"] = "Đăng ký phương tiện mới";
+    var danhSachLoaiXe = ViewBag.DanhSachLoaiXe as List<QuanLyBaiXe.Web.Models.LoaiXe> ?? new();
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header py-3 bg-white">
+                <span class="fs-5 text-primary"><i class="bi bi-car-front me-2"></i>Đăng ký phương tiện mới</span>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info py-2 small mb-4">
+                    <i class="bi bi-info-circle-fill me-1"></i>
+                    Phương tiện do cư dân tự đăng ký sẽ ở trạng thái <strong>Chờ duyệt</strong> và được Ban Quản Trị phê duyệt trước khi có thể sử dụng vé tháng hoặc ra vào bãi.
+                </div>
+
+                <form asp-action="DangKy" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="MaLoaiXe" class="form-label fw-semibold"></label>
+                            <select asp-for="MaLoaiXe" class="form-select">
+                                <option value="">-- Chọn loại xe --</option>
+                                @foreach (var lx in danhSachLoaiXe)
+                                {
+                                    <option value="@lx.MaLoaiXe">@lx.TenLoaiXe</option>
+                                }
+                            </select>
+                            <span asp-validation-for="MaLoaiXe" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="BienSo" class="form-label fw-semibold"></label>
+                            <input asp-for="BienSo" class="form-control text-uppercase" placeholder="VD: 30A12345, 29B199999" />
+                            <span asp-validation-for="BienSo" class="text-danger small"></span>
+                            <div class="form-text small">Hệ thống sẽ tự động viết hoa và chuẩn hóa ký tự.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="HangXe" class="form-label fw-semibold"></label>
+                            <input asp-for="HangXe" class="form-control" placeholder="VD: Honda, Toyota, VinFast..." />
+                            <span asp-validation-for="HangXe" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="MauXe" class="form-label fw-semibold"></label>
+                            <input asp-for="MauXe" class="form-control" placeholder="VD: Đen, Trắng, Đỏ..." />
+                            <span asp-validation-for="MauXe" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="MoiQuanHe" class="form-label fw-semibold"></label>
+                            <select asp-for="MoiQuanHe" class="form-select">
+                                <option value="CHU_SO_HUU">Chủ sở hữu</option>
+                                <option value="NGUOI_SU_DUNG">Người sử dụng</option>
+                                <option value="DUOC_UY_QUYEN">Được ủy quyền</option>
+                            </select>
+                            <span asp-validation-for="MoiQuanHe" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="FileAnh" class="form-label fw-semibold"></label>
+                            <input asp-for="FileAnh" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp" />
+                            <span asp-validation-for="FileAnh" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Hủy & Quay lại
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-cloud-arrow-up me-1"></i>Gửi yêu cầu đăng ký
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

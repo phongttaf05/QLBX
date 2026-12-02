@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Trạm Giám Sát Bãi Xe (Bảo Vệ)</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body { background-color: #0f172a; color: #f1f5f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .sidebar { min-height: 100vh; background-color: #020617; border-right: 1px solid #1e293b; width: 260px; }
+        .sidebar .nav-link { color: #94a3b8; padding: 11px 18px; margin: 3px 12px; border-radius: 8px; font-weight: 500; }
+        .sidebar .nav-link:hover { background-color: #1e293b; color: #38bdf8; }
+        .sidebar .nav-link.active { background-color: #0284c7; color: #ffffff; font-weight: 600; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3); }
+        .sidebar .nav-link i { margin-right: 12px; width: 22px; text-align: center; font-size: 1.15rem; }
+        .sidebar-heading { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; color: #64748b; padding: 16px 22px 6px; font-weight: 700; }
+        .main-content { flex: 1; overflow-x: hidden; min-width: 0; }
+        .navbar-top { background-color: #020617; border-bottom: 1px solid #1e293b; }
+        .card-station { background-color: #1e293b; border: 1px solid #334155; border-radius: 10px; color: #f1f5f9; }
+        .card-station .card-header { background-color: #0f172a; border-bottom: 1px solid #334155; font-weight: 600; color: #38bdf8; }
+        .table-station { color: #cbd5e1; }
+        .table-station thead { background-color: #0f172a; color: #94a3b8; }
+        .table-station tbody tr:hover { background-color: #334155; color: #fff; }
+        .barrier-indicator { font-weight: 700; padding: 0.4rem 0.8rem; border-radius: 6px; }
+        .barrier-open { background-color: #15803d; color: #dcfce7; animation: pulse 1.5s infinite; }
+        .barrier-closed { background-color: #b91c1c; color: #fee2e2; }
+        @@keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar Bảo Vệ -->
+        <aside class="sidebar d-flex flex-column flex-shrink-0">
+            <div class="p-3 border-bottom border-secondary text-center">
+                <a class="text-white text-decoration-none fw-bold fs-5" asp-area="BaoVe" asp-controller="GiamSat" asp-action="Index">
+                    <i class="bi bi-shield-shaded text-warning me-2"></i>TRẠM BẢO VỆ
+                </a>
+            </div>
+
+            <ul class="nav nav-pills flex-column mb-auto pt-3">
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "GiamSat" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" 
+                       asp-area="BaoVe" asp-controller="GiamSat" asp-action="Index">
+                        <i class="bi bi-display"></i>Màn hình điều khiển
+                    </a>
+                </li>
+
+                <div class="sidebar-heading">Làn vào / ra</div>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "GiamSat" && ViewContext.RouteData.Values["action"]?.ToString() == "CongVao" ? "active" : "")" 
+                       asp-area="BaoVe" asp-controller="GiamSat" asp-action="CongVao">
+                        <i class="bi bi-box-arrow-in-right text-success"></i>Giám sát Cổng Vào
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "GiamSat" && ViewContext.RouteData.Values["action"]?.ToString() == "CongRa" ? "active" : "")" 
+                       asp-area="BaoVe" asp-controller="GiamSat" asp-action="CongRa">
+                        <i class="bi bi-box-arrow-right text-danger"></i>Giám sát Cổng Ra
+                    </a>
+                </li>
+
+                <div class="sidebar-heading">Quản lý bãi xe</div>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "LuotGuiXe" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" 
+                       asp-area="BaoVe" asp-controller="LuotGuiXe" asp-action="Index">
+                        <i class="bi bi-p-square-fill text-warning"></i>Xe đang trong bãi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "LuotGuiXe" && ViewContext.RouteData.Values["action"]?.ToString() == "LichSu" ? "active" : "")" 
+                       asp-area="BaoVe" asp-controller="LuotGuiXe" asp-action="LichSu">
+                        <i class="bi bi-clock-history"></i>Tra cứu lịch sử lượt
+                    </a>
+                </li>
+
+                <div class="sidebar-heading">Sự cố & Cảnh báo</div>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "CanhBao" ? "active" : "")" 
+                       asp-area="BaoVe" asp-controller="CanhBao" asp-action="Index">
+                        <i class="bi bi-exclamation-triangle-fill text-danger"></i>Cảnh báo an ninh
+                    </a>
+                </li>
+            </ul>
+
+            <div class="p-3 border-top border-secondary">
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-danger w-100 text-start">
+                        <i class="bi bi-box-arrow-right me-2"></i>Đăng xuất
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-content d-flex flex-column">
+            <!-- Header Top Bar -->
+            <nav class="navbar navbar-top px-4 py-2 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="fs-6 fw-bold text-info">
+                        <i class="bi bi-broadcast me-2"></i>HỆ THỐNG KIỂM SOÁT BÃI XE THÔNG MINH
+                    </span>
+                    <span class="badge bg-success"><i class="bi bi-cpu me-1"></i>AI Engine: ONNX (Ready)</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="text-end">
+                        <div class="fw-bold text-white">@User.Identity?.Name</div>
+                        <small class="badge bg-warning text-dark">Nhân viên Trực ban</small>
+                    </div>
+                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px;">
+                        <i class="bi bi-person-fill fs-5"></i>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Body -->
+            <main class="container-fluid p-4">
+                <div data-gate-notices>
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show border-0 shadow" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show border-0 shadow" role="alert">
+                        <i class="bi bi-exclamation-octagon-fill me-2"></i>@TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                </div>
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

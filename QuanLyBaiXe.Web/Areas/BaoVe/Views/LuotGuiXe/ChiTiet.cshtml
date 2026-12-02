@@ -1,0 +1,202 @@
+@model QuanLyBaiXe.Web.Models.LuotGuiXe
+@{
+    ViewData["Title"] = $"Chi tiết lượt gửi #{Model.MaLuotGui}";
+    var ketQuaBienSo = Model.KetQuaNhanDangs
+        .Where(k => k.LoaiNhanDang is "BIEN_SO" or "BIEN_SO_RA")
+        .OrderByDescending(k => k.ThoiGianNhanDang)
+        .ToList();
+    var cropVao = ketQuaBienSo.FirstOrDefault(k => k.LoaiNhanDang == "BIEN_SO")?.DuongDanAnh;
+    var cropRa = ketQuaBienSo.FirstOrDefault(k => k.LoaiNhanDang == "BIEN_SO_RA")?.DuongDanAnh;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-info"><i class="bi bi-file-earmark-text me-2"></i>CHI TIẾT LƯỢT GỬI #{Model.MaLuotGui}</h4>
+        <div class="text-muted small">Thông tin toàn diện về dữ liệu vào, ra, hình ảnh camera và kết quả AI</div>
+    </div>
+    <a asp-action="LichSu" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Quay lại
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Hình ảnh Vào -->
+    <div class="col-md-6">
+        <div class="card card-station h-100">
+            <div class="card-header bg-dark text-success fw-bold">
+                <i class="bi bi-box-arrow-in-right me-1"></i>THÔNG TIN CỔNG VÀO
+            </div>
+            <div class="card-body">
+                <div class="row g-2 mb-3">
+                    <figure class="col-sm-7 mb-0">
+                        <figcaption class="small mb-2">Ảnh gốc</figcaption>
+                        <div class="bg-black text-center p-2 rounded border border-secondary">
+                            @if (Model.AnhXeVao is { Length: > 0 } anhGoc)
+                            {
+                                <a href="@anhGoc" target="_blank" rel="noopener">
+                                    <img src="@anhGoc" class="img-fluid rounded" style="max-height: 170px; object-fit: contain" alt="Ảnh gốc lúc xe vào" />
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="text-secondary py-4 small">Chưa có ảnh gốc</div>
+                            }
+                        </div>
+                    </figure>
+                    <figure class="col-sm-5 mb-0">
+                        <figcaption class="small mb-2">Ảnh cắt biển số</figcaption>
+                        <div class="bg-black text-center p-2 rounded border border-secondary">
+                            @if (cropVao is { Length: > 0 } anhCat && anhCat != Model.AnhXeVao)
+                            {
+                                <a href="@anhCat" target="_blank" rel="noopener">
+                                    <img src="@anhCat" class="img-fluid rounded" style="max-height: 170px; object-fit: contain" alt="Biển số lúc xe vào" />
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="text-secondary py-4 small">Chưa có ảnh cắt</div>
+                            }
+                        </div>
+                    </figure>
+                </div>
+
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Biển số vào:</span>
+                    <span class="col-7 fw-bold font-monospace text-white fs-6">@Model.BienSoVao</span>
+                </div>
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Làn vào</span>
+                    <span class="col-7">@(Model.LanVao?.TenLan ?? "—")</span>
+                </div>
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Thời gian vào:</span>
+                    <span class="col-7 text-white">@(Model.ThoiGianVao?.ToString("dd/MM/yyyy HH:mm:ss") ?? "-")</span>
+                </div>
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Xác thực:</span>
+                    <span class="col-7">@Model.PhuongThucXacThucVao</span>
+                </div>
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Bảo vệ tiếp nhận:</span>
+                    <span class="col-7">@(Model.MaBaoVeVaoNavigation?.HoTen ?? "N/A")</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hình ảnh Ra -->
+    <div class="col-md-6">
+        <div class="card card-station h-100">
+            <div class="card-header bg-dark text-danger fw-bold">
+                <i class="bi bi-box-arrow-right me-1"></i>THÔNG TIN CỔNG RA
+            </div>
+            <div class="card-body">
+                <div class="row g-2 mb-3">
+                    <figure class="col-sm-7 mb-0">
+                        <figcaption class="small mb-2">Ảnh gốc</figcaption>
+                        <div class="bg-black text-center p-2 rounded border border-secondary">
+                            @if (Model.AnhXeRa is { Length: > 0 } anhGocRa)
+                            {
+                                <a href="@anhGocRa" target="_blank" rel="noopener">
+                                    <img src="@anhGocRa" class="img-fluid rounded" style="max-height: 170px; object-fit: contain" alt="Ảnh gốc lúc xe ra" />
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="text-secondary py-4 small">Chưa có ảnh gốc</div>
+                            }
+                        </div>
+                    </figure>
+                    <figure class="col-sm-5 mb-0">
+                        <figcaption class="small mb-2">Ảnh cắt biển số</figcaption>
+                        <div class="bg-black text-center p-2 rounded border border-secondary">
+                            @if (cropRa is { Length: > 0 } anhCatRa && anhCatRa != Model.AnhXeRa)
+                            {
+                                <a href="@anhCatRa" target="_blank" rel="noopener">
+                                    <img src="@anhCatRa" class="img-fluid rounded" style="max-height: 170px; object-fit: contain" alt="Biển số lúc xe ra" />
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="text-secondary py-4 small">Chưa có ảnh cắt</div>
+                            }
+                        </div>
+                    </figure>
+                </div>
+
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Biển số ra:</span>
+                    <span class="col-7 fw-bold font-monospace text-white fs-6">@(Model.BienSoRa ?? "-")</span>
+                </div>
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Làn ra</span>
+                    <span class="col-7">@(Model.LanRa?.TenLan ?? "—")</span>
+                </div>
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Thời gian ra:</span>
+                    <span class="col-7 text-white">@(Model.ThoiGianRa?.ToString("dd/MM/yyyy HH:mm:ss") ?? "Đang trong bãi")</span>
+                </div>
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Số tiền thu:</span>
+                    <span class="col-7 text-warning fw-bold">@(Model.TienThanhToan?.ToString("N0") ?? "0") đ</span>
+                </div>
+                <div class="row mb-2">
+                    <span class="col-5 text-muted">Trạng thái:</span>
+                    <span class="col-7">
+                        <span class="badge @(Model.TrangThaiLuot == "DA_RA" ? "bg-success" : "bg-warning text-dark")">
+                            @Model.TrangThaiLuot
+                        </span>
+                    </span>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.LyDoMoTay))
+                {
+                    <div class="alert alert-warning py-2 small mt-2">
+                        <strong>Lý do mở thủ công:</strong> @Model.LyDoMoTay
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Kết quả đọc biển số của lượt gửi -->
+<div class="card card-station mb-4">
+    <div class="card-header bg-dark text-info fw-bold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-cpu-fill me-2"></i>Kết quả đọc biển số</span>
+        <span class="badge bg-secondary">@ketQuaBienSo.Count bản ghi</span>
+    </div>
+    <div class="card-body">
+        @if (ketQuaBienSo.Count == 0)
+        {
+            <div class="text-muted text-center py-4">
+                <i class="bi bi-cpu fs-2 d-block mb-2"></i>
+                Chưa có dữ liệu phân tích AI chi tiết cho lượt gửi xe này.
+            </div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var ai in ketQuaBienSo)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 bg-white text-dark rounded shadow-sm border border-secondary">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge @(ai.LoaiNhanDang == "BIEN_SO_RA" ? "bg-danger" : "bg-primary")">
+                                    @(ai.LoaiNhanDang == "BIEN_SO_RA" ? "AI CỔNG RA" : "AI CỔNG VÀO")
+                                </span>
+                                <span class="fw-bold font-monospace fs-6 text-success">
+                                    @ai.GiaTriNhanDang (@((ai.DoTinCay ?? 0).ToString("P0")))
+                                </span>
+                            </div>
+
+                            <div class="small text-muted">
+                                <div><i class="bi bi-clock me-1"></i>@(ai.ThoiGianNhanDang?.ToString("dd/MM/yyyy HH:mm:ss") ?? "-")</div>
+                                <div><i class="bi bi-check2-circle me-1"></i>Xác thực: <strong class="text-dark">@ai.KetQuaXacThuc</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

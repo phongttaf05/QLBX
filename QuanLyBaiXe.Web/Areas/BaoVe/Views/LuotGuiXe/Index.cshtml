@@ -1,0 +1,91 @@
+@model List<QuanLyBaiXe.Web.Models.LuotGuiXe>
+@{
+    ViewData["Title"] = "Xe đang trong bãi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1 text-warning"><i class="bi bi-p-square-fill me-2"></i>XE ĐANG TRONG BÃI</h4>
+        <div class="text-muted small">Danh sách các phương tiện hiện đang đỗ trong bãi (Trạng thái: TRONG_BAI)</div>
+    </div>
+    <div class="badge bg-primary fs-6 px-3 py-2">
+        Tổng số: @Model.Count xe
+    </div>
+</div>
+
+<div class="card card-station">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-station table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Mã lượt</th>
+                        <th>Biển số vào</th>
+                        <th>Loại vé</th>
+                        <th>Loại xe</th>
+                        <th>Thời gian / làn vào</th>
+                        <th>Thời gian gửi</th>
+                        <th class="text-end pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                Hiện tại không có xe nào đang đỗ trong bãi.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            var now = DateTime.Now;
+                            var duration = now - (item.ThoiGianVao ?? now);
+                            int hours = (int)duration.TotalHours;
+                            int minutes = duration.Minutes;
+
+                            <tr>
+                                <td class="ps-4 fw-bold text-info">#@item.MaLuotGui</td>
+                                <td>
+                                    <span class="badge bg-light text-dark font-monospace fs-6">@item.BienSoVao</span>
+                                    @if (!string.IsNullOrEmpty(item.AnhXeVao))
+                                    {
+                                        <a href="@item.AnhXeVao" target="_blank" class="small ms-2 text-info text-decoration-none">
+                                            <i class="bi bi-image"></i>
+                                        </a>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.LoaiVe == "VE_THANG")
+                                    {
+                                        <span class="badge bg-success">Vé tháng</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info text-dark">Vé lượt</span>
+                                    }
+                                </td>
+                                <td>@(item.MaLoaiXeNavigation?.TenLoaiXe ?? "-")</td>
+                                <td>
+                                    @(item.ThoiGianVao?.ToString("dd/MM/yyyy HH:mm") ?? "-")
+                                    <div class="small text-muted">@(item.LanVao?.TenLan ?? "—")</div>
+                                </td>
+                                <td>
+                                    <span class="fw-semibold text-warning">@hours giờ @minutes phút</span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a asp-action="ChiTiet" asp-route-id="@item.MaLuotGui" class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-eye me-1"></i>Chi tiết
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

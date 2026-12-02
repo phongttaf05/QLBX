@@ -1,0 +1,613 @@
+@model IEnumerable<QuanLyBaiXe.Web.Models.TheXeThang>
+@{
+    ViewData["Title"] = "Quản Lý Vé Tháng";
+    var danhSachCanHo = ViewBag.DanhSachCanHo as List<QuanLyBaiXe.Web.Models.CanHo> ?? new();
+    var danhSachPhuongTien = ViewBag.DanhSachPhuongTien as List<QuanLyBaiXe.Web.Models.PhuongTien> ?? new();
+}
+
+@Html.AntiForgeryToken()
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0 text-dark"><i class="bi bi-card-heading text-primary me-2"></i>Quản Lý Vé Tháng</h3>
+        <p class="text-muted small mb-0">Quản lý thẻ gửi xe theo tháng, gia hạn thời gian và kiểm soát trạng thái vé</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="YeuCauVeThang" asp-action="Index" class="btn btn-outline-primary">Duyệt vé tháng</a>
+        <a asp-controller="CauHinhVeThang" asp-action="Index" class="btn btn-outline-secondary">Cấu hình vé tháng</a>
+        <button type="button" class="btn btn-primary" onclick="openCreateModal()">
+            <i class="bi bi-plus-lg me-1"></i>Cấp Vé Tháng Mới
+        </button>
+    </div>
+</div>
+
+<!-- Thanh tìm kiếm & lọc -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-3">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Tìm biển số, căn hộ, ghi chú..." onkeyup="filterTable()" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select id="statusFilter" class="form-select" onchange="filterTable()">
+                    <option value="">-- Tất cả Trạng thái --</option>
+                    <option value="CHO_DUYET">Chờ duyệt</option>
+                    <option value="TU_CHOI">Đã từ chối</option>
+                    <option value="DANG_HIEU_LUC">Đang hiệu lực (DANG_HIEU_LUC)</option>
+                    <option value="HET_HAN">Hết hạn (HET_HAN)</option>
+                    <option value="CHUA_HIEU_LUC">Chưa hiệu lực (CHUA_HIEU_LUC)</option>
+                    <option value="TAM_KHOA">Tạm khóa (TAM_KHOA)</option>
+                    <option value="HUY">Đã hủy (HUY)</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select id="apartmentFilter" class="form-select" onchange="filterTable()">
+                    <option value="">-- Tất cả Căn hộ --</option>
+                    @foreach (var ch in danhSachCanHo)
+                    {
+                        <option value="@ch.MaCanHo">Căn @ch.SoCanHo (@ch.ToaNha)</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bảng Danh sách Vé Tháng -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="ticketTable">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center" style="width: 70px;">Mã Thẻ</th>
+                        <th>Biển Số / Loại Xe</th>
+                        <th>Căn Hộ</th>
+                        <th>Ngày đăng ký / Hiệu lực</th>
+                        <th>Phí kỳ vé</th>
+                        <th class="text-center">Định Mức</th>
+                        <th class="text-center">Trạng Thái</th>
+                        <th class="text-center" style="width: 170px;">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">Chưa có dữ liệu vé tháng</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr class="ticket-row" data-status="@item.TrangThai" data-apartment="@item.MaCanHo">
+                            <td class="text-center fw-bold">#@item.MaThe</td>
+                            <td>
+                                <div class="fw-bold text-primary font-monospace fs-6">
+                                    @(item.MaPhuongTienNavigation?.BienSo ?? "Chưa gán xe")
+                                </div>
+                                <div class="small text-muted">
+                                    Loại: @(item.MaPhuongTienNavigation?.MaLoaiXeNavigation?.TenLoaiXe ?? "Khác")
+                                </div>
+                            </td>
+                            <td>
+                                @if (item.MaCanHoNavigation != null)
+                                {
+                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-2 py-1">
+                                        <i class="bi bi-building me-1"></i>Căn @item.MaCanHoNavigation.SoCanHo - @item.MaCanHoNavigation.ToaNha
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Khách vãng lai</span>
+                                }
+                            </td>
+                            <td class="small">
+                                <div>Đăng ký @(item.NgayDangKy?.ToString("dd/MM/yyyy") ?? "—")</div>
+                                <div><i class="bi bi-calendar-event me-1 text-success"></i>Từ: @(item.NgayBatDau?.ToString("dd/MM/yyyy") ?? "---")</div>
+                                <div><i class="bi bi-calendar-x me-1 text-danger"></i>Đến: @(item.NgayHetHan?.ToString("dd/MM/yyyy") ?? "---")</div>
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@(item.TongTienVe is decimal total ? $"{total:N0} đ" : "—")</div>
+                                @if (item.GiaMoiThang is decimal rate)
+                                {
+                                    <small class="text-muted">@rate.ToString("N0") đ/tháng</small>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @if (item.VuotDinhMuc == true)
+                                {
+                                    <span class="badge bg-warning text-dark">Vượt định mức</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-light text-dark border">Trong định mức</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @{
+                                    string statusBadge = item.TrangThai switch
+                                    {
+                                        "CHO_DUYET" => "bg-warning text-dark",
+                                        "TU_CHOI" => "bg-danger",
+                                        "DANG_HIEU_LUC" => "bg-success",
+                                        "HET_HAN" => "bg-danger",
+                                        "CHUA_HIEU_LUC" => "bg-info text-dark",
+                                        "TAM_KHOA" => "bg-warning text-dark",
+                                        "HUY" => "bg-secondary",
+                                        _ => "bg-dark"
+                                    };
+
+                                    string statusText = item.TrangThai switch
+                                    {
+                                        "CHO_DUYET" => "Chờ duyệt",
+                                        "TU_CHOI" => "Đã từ chối",
+                                        "DANG_HIEU_LUC" => "Đang hiệu lực",
+                                        "HET_HAN" => "Hết hạn",
+                                        "CHUA_HIEU_LUC" => "Chưa hiệu lực",
+                                        "TAM_KHOA" => "Tạm khóa",
+                                        "HUY" => "Đã hủy",
+                                        _ => item.TrangThai ?? "Chưa rõ"
+                                    };
+                                }
+                                <span class="badge @statusBadge px-2 py-1">@statusText</span>
+                            </td>
+                            <td class="text-center">
+                                @if (item.TrangThai == "CHO_DUYET" || item.ThoiGianXuLy.HasValue)
+                                {
+                                    <a asp-controller="YeuCauVeThang" asp-action="ChiTiet" asp-route-id="@item.MaThe"
+                                       class="btn btn-sm btn-outline-primary me-1">
+                                        @(item.TrangThai == "CHO_DUYET" ? "Xét duyệt" : "Quyết định")
+                                    </a>
+                                }
+                                @if (item.TrangThai is not ("CHO_DUYET" or "TU_CHOI"))
+                                {
+                                    if (item.TrangThai is "DANG_HIEU_LUC" or "CHUA_HIEU_LUC" or "HET_HAN")
+                                    {
+                                        <button type="button" class="btn btn-sm btn-outline-success me-1"
+                                                data-bien-so="@item.MaPhuongTienNavigation?.BienSo"
+                                                data-het-han="@item.NgayHetHan?.ToString("dd/MM/yyyy")"
+                                                data-gia="@item.MaPhuongTienNavigation?.MaLoaiXeNavigation?.GiaVeThang?.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                                onclick="openGiaHanModal(@item.MaThe, this.dataset)" title="Gia hạn vé">
+                                            <i class="bi bi-arrow-repeat"></i>
+                                        </button>
+                                    }
+                                    <button type="button" class="btn btn-sm btn-outline-warning me-1" onclick="openEditModal(@item.MaThe)" title="Sửa vé">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </button>
+                                    if (!item.ThoiGianXuLy.HasValue)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="openDeleteModal(@item.MaThe, '@(item.MaPhuongTienNavigation?.BienSo)')" title="Xóa vé">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 1: THÊM / SỬA VÉ THÁNG               -->
+<!-- ========================================== -->
+<div class="modal fade" id="ticketModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white py-3">
+                <h5 class="modal-title fw-bold" id="ticketModalTitle">
+                    <i class="bi bi-card-checklist me-2"></i>Cấp Vé Tháng Mới
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="modalTicketAlert" class="alert alert-danger d-none py-2 fs-6"></div>
+
+                <form id="ticketForm">
+                    <input type="hidden" id="MaThe" value="0" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="MaCanHo" class="form-label fw-semibold">Căn hộ đăng ký <span class="text-danger">*</span></label>
+                            <select class="form-select" id="MaCanHo" onchange="loadVehiclesByApartment(this.value)" required>
+                                <option value="">-- Chọn căn hộ --</option>
+                                @foreach (var ch in danhSachCanHo)
+                                {
+                                    <option value="@ch.MaCanHo">Căn @ch.SoCanHo - Tòa @ch.ToaNha (Chủ hộ: @ch.TenChuHo)</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="MaPhuongTien" class="form-label fw-semibold">Phương tiện đăng ký <span class="text-danger">*</span></label>
+                            <select class="form-select" id="MaPhuongTien" required>
+                                <option value="">-- Chọn phương tiện --</option>
+                                @foreach (var pt in danhSachPhuongTien)
+                                {
+                                    <option value="@pt.MaPhuongTien">@pt.BienSo - (@(pt.MaLoaiXeNavigation?.TenLoaiXe ?? "Khác"))</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="NgayBatDau" class="form-label fw-semibold">Ngày bắt đầu <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="NgayBatDau" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="NgayHetHan" class="form-label fw-semibold">Ngày hết hạn <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="NgayHetHan" required />
+                            <div class="form-text">Tính cả ngày hết hạn. Nếu có tháng lẻ, phí được làm tròn lên theo tháng.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="TrangThai" class="form-label fw-semibold">Trạng thái vé</label>
+                            <select class="form-select" id="TrangThai">
+                                <option value="HET_HAN">Hết hạn</option>
+                                <option value="DANG_HIEU_LUC">Đang hiệu lực (DANG_HIEU_LUC)</option>
+                                <option value="CHUA_HIEU_LUC">Chưa hiệu lực (CHUA_HIEU_LUC)</option>
+                                <option value="TAM_KHOA">Tạm khóa (TAM_KHOA)</option>
+                                <option value="HUY">Hủy vé (HUY)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 d-flex align-items-end">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="VuotDinhMuc" />
+                                <label class="form-check-label fw-semibold text-dark" for="VuotDinhMuc">
+                                    Vé vượt định mức đăng ký căn hộ
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="GhiChu" class="form-label fw-semibold">Ghi chú vé</label>
+                            <textarea class="form-control" id="GhiChu" rows="2" placeholder="Nhập ghi chú hoặc quy định cấp vé..." maxlength="500"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light border-top-0 px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="button" class="btn btn-primary px-4" id="btnSaveTicket" onclick="saveTicket()">
+                    <i class="bi bi-check-circle me-1"></i>Lưu Thẻ Vé
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 2: GIA HẠN VÉ THÁNG                  -->
+<!-- ========================================== -->
+<div class="modal fade" id="giaHanModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-success text-white py-3">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-arrow-repeat me-2"></i>Gia Hạn Vé Tháng
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="modalGiaHanAlert" class="alert alert-danger d-none py-2 fs-6"></div>
+                <input type="hidden" id="giaHanMaThe" value="0" />
+
+                <div class="mb-3 p-3 bg-light rounded border">
+                    <div class="row">
+                        <div class="col-6">
+                            <span class="text-muted small">Biển số xe:</span>
+                            <h6 id="giaHanBienSo" class="fw-bold text-primary font-monospace mb-0">---</h6>
+                        </div>
+                        <div class="col-6">
+                            <span class="text-muted small">Hạn hiện tại:</span>
+                            <h6 id="giaHanNgayHetHanCu" class="fw-bold text-danger mb-0">---</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="SoThangGiaHan" class="form-label fw-semibold">Chọn gói gia hạn</label>
+                    <select class="form-select" id="SoThangGiaHan" onchange="showRenewalPrice()">
+                        <option value="1">1 Tháng</option>
+                        <option value="3">3 Tháng (Quý)</option>
+                        <option value="6">6 Tháng (Nửa năm)</option>
+                        <option value="12">12 Tháng (1 Năm)</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <p id="giaHanPrice" data-rate="" class="small fw-semibold text-primary"></p>
+                    <label for="GhiChuGiaHan" class="form-label fw-semibold">Ghi chú gia hạn / Mã biên nhận thu tiền</label>
+                    <input type="text" class="form-control" id="GhiChuGiaHan" maxlength="400" placeholder="VD: Thu tiền mặt 200,000đ ngày 06/11..." />
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-top-0 px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-success px-4" id="btnConfirmGiaHan" onclick="saveGiaHan()">
+                    <i class="bi bi-check-circle me-1"></i>Xác Nhận Gia Hạn
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 3: XÁC NHẬN XÓA VÉ                   -->
+<!-- ========================================== -->
+<div class="modal fade" id="deleteTicketModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow text-center">
+            <div class="modal-body p-4">
+                <div class="text-danger mb-3">
+                    <i class="bi bi-exclamation-octagon fs-1"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Xác Nhận Xóa?</h5>
+                <p class="text-muted small mb-3">Bạn có chắc muốn xóa thẻ vé tháng của xe <strong id="deleteTicketPlate" class="text-dark"></strong> không?</p>
+                <input type="hidden" id="deleteTicketId" value="0" />
+
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-outline-secondary px-3" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger px-4" id="btnConfirmDelete" onclick="confirmDeleteTicket()">Xóa Ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const ticketModal = new bootstrap.Modal(document.getElementById('ticketModal'));
+        const giaHanModal = new bootstrap.Modal(document.getElementById('giaHanModal'));
+        const deleteTicketModal = new bootstrap.Modal(document.getElementById('deleteTicketModal'));
+        const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // Tải xe thuộc căn hộ được chọn qua AJAX
+        async function loadVehiclesByApartment(maCanHo) {
+            if (!maCanHo) {
+                document.getElementById('MaPhuongTien').replaceChildren(new Option('-- Chọn phương tiện --', ''));
+                return;
+            }
+            try {
+                const response = await fetch(`/Admin/TheXeThang/GetVehiclesByApartment?maCanHo=${maCanHo}`);
+                const result = await response.json();
+                if (result.success) {
+                    const select = document.getElementById('MaPhuongTien');
+                    select.replaceChildren(new Option('-- Chọn phương tiện --', ''));
+                    result.data.forEach(v => {
+                        const price = v.giaVeThang == null ? 'chưa cấu hình giá' : new Intl.NumberFormat('vi-VN').format(v.giaVeThang) + ' đ/tháng';
+                        select.add(new Option(`${v.bienSo} - ${v.tenLoaiXe} (${price})`, v.maPhuongTien));
+                    });
+                }
+            } catch (err) { }
+        }
+
+        // Reset và mở Modal Cấp vé mới
+        function openCreateModal() {
+            document.getElementById('ticketForm').reset();
+            loadVehiclesByApartment('');
+            document.getElementById('MaThe').value = '0';
+            document.getElementById('TrangThai').value = 'DANG_HIEU_LUC';
+            
+            // Đặt ngày mặc định: Bắt đầu hôm nay, hết hạn sau 1 tháng
+            const today = new Date();
+            const year = today.getFullYear(), month = today.getMonth();
+            const lastDay = new Date(year, month + 2, 0).getDate();
+            const nextMonth = new Date(year, month + 1, Math.min(today.getDate(), lastDay));
+            nextMonth.setDate(nextMonth.getDate() - 1);
+            const localDate = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(v => String(v).padStart(2, '0')).join('-');
+
+            document.getElementById('NgayBatDau').value = localDate(today);
+            document.getElementById('NgayHetHan').value = localDate(nextMonth);
+            document.getElementById('modalTicketAlert').classList.add('d-none');
+
+            document.getElementById('ticketModalTitle').innerHTML = '<i class="bi bi-card-checklist me-2"></i>Cấp Vé Tháng Mới';
+            ticketModal.show();
+        }
+
+        // Mở Modal Sửa thông tin vé
+        async function openEditModal(id) {
+            document.getElementById('modalTicketAlert').classList.add('d-none');
+            try {
+                const response = await fetch(`/Admin/TheXeThang/GetById/${id}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('MaThe').value = result.data.maThe;
+                    document.getElementById('MaCanHo').value = result.data.maCanHo;
+                    await loadVehiclesByApartment(result.data.maCanHo);
+                    const vehicleSelect = document.getElementById('MaPhuongTien');
+                    const vehicleId = String(result.data.maPhuongTien);
+                    if (result.data.maPhuongTien && !Array.from(vehicleSelect.options).some(option => option.value === vehicleId)) {
+                        vehicleSelect.add(new Option(result.data.bienSo || 'Xe đã lưu trên vé', vehicleId));
+                    }
+                    vehicleSelect.value = vehicleId;
+                    document.getElementById('NgayBatDau').value = result.data.ngayBatDau;
+                    document.getElementById('NgayHetHan').value = result.data.ngayHetHan;
+                    document.getElementById('VuotDinhMuc').checked = result.data.vuotDinhMuc;
+                    document.getElementById('TrangThai').value = result.data.trangThai;
+                    document.getElementById('GhiChu').value = result.data.ghiChu || '';
+
+                    document.getElementById('ticketModalTitle').innerHTML = '<i class="bi bi-pencil-square me-2"></i>Cập Nhật Vé Tháng';
+                    ticketModal.show();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi kết nối máy chủ!');
+            }
+        }
+
+        // Lưu vé tháng (Thêm / Sửa) qua AJAX
+        async function saveTicket() {
+            const payload = {
+                MaThe: parseInt(document.getElementById('MaThe').value),
+                MaCanHo: parseInt(document.getElementById('MaCanHo').value) || 0,
+                MaPhuongTien: parseInt(document.getElementById('MaPhuongTien').value) || 0,
+                NgayBatDau: document.getElementById('NgayBatDau').value,
+                NgayHetHan: document.getElementById('NgayHetHan').value,
+                VuotDinhMuc: document.getElementById('VuotDinhMuc').checked,
+                TrangThai: document.getElementById('TrangThai').value,
+                GhiChu: document.getElementById('GhiChu').value.trim()
+            };
+
+            const alertDiv = document.getElementById('modalTicketAlert');
+            if (!payload.MaCanHo || !payload.MaPhuongTien || !payload.NgayBatDau || !payload.NgayHetHan) {
+                alertDiv.innerHTML = 'Vui lòng điền đầy đủ các thông tin bắt buộc (*)!';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+
+            const btnSave = document.getElementById('btnSaveTicket');
+            btnSave.disabled = true;
+
+            try {
+                const response = await fetch('/Admin/TheXeThang/Save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': antiForgeryToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    ticketModal.hide();
+                    location.reload();
+                } else {
+                    alertDiv.innerHTML = result.message;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (err) {
+                alertDiv.innerHTML = 'Không thể kết nối đến server!';
+                alertDiv.classList.remove('d-none');
+            } finally {
+                btnSave.disabled = false;
+            }
+        }
+
+        // Mở Modal Gia hạn vé
+        function openGiaHanModal(id, { bienSo, hetHan, gia }) {
+            document.getElementById('giaHanMaThe').value = id;
+            document.getElementById('giaHanBienSo').innerText = bienSo || 'Chưa rõ';
+            document.getElementById('giaHanNgayHetHanCu').innerText = hetHan || '---';
+            document.getElementById('SoThangGiaHan').value = '1';
+            document.getElementById('giaHanPrice').dataset.rate = gia ?? '';
+            showRenewalPrice();
+            document.getElementById('GhiChuGiaHan').value = '';
+            document.getElementById('modalGiaHanAlert').classList.add('d-none');
+            giaHanModal.show();
+        }
+
+        // Thực thi Gia hạn vé qua AJAX
+        function showRenewalPrice() {
+            const display = document.getElementById('giaHanPrice');
+            const rate = display.dataset.rate;
+            const months = Number(document.getElementById('SoThangGiaHan').value);
+            const format = new Intl.NumberFormat('vi-VN');
+            display.textContent = rate === '' ? 'Loại xe chưa cấu hình giá vé tháng.'
+                : `Phí kỳ gia hạn ${format.format(Number(rate) * months)} đ (${format.format(Number(rate))} đ/tháng)`;
+        }
+
+        async function saveGiaHan() {
+            const payload = {
+                MaThe: parseInt(document.getElementById('giaHanMaThe').value),
+                SoThangGiaHan: parseInt(document.getElementById('SoThangGiaHan').value),
+                GhiChuGiaHan: document.getElementById('GhiChuGiaHan').value.trim()
+            };
+
+            const btnConfirm = document.getElementById('btnConfirmGiaHan');
+            btnConfirm.disabled = true;
+
+            try {
+                const response = await fetch('/Admin/TheXeThang/GiaHan', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': antiForgeryToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    giaHanModal.hide();
+                    location.reload();
+                } else {
+                    document.getElementById('modalGiaHanAlert').innerText = result.message;
+                    document.getElementById('modalGiaHanAlert').classList.remove('d-none');
+                }
+            } catch (err) {
+                alert('Có lỗi xảy ra khi gia hạn!');
+            } finally {
+                btnConfirm.disabled = false;
+            }
+        }
+
+        // Mở Modal Xác Nhận Xóa
+        function openDeleteModal(id, plate) {
+            document.getElementById('deleteTicketId').value = id;
+            document.getElementById('deleteTicketPlate').innerText = plate || 'này';
+            deleteTicketModal.show();
+        }
+
+        // Thực thi Xóa vé qua AJAX
+        async function confirmDeleteTicket() {
+            const id = document.getElementById('deleteTicketId').value;
+            const btnConfirm = document.getElementById('btnConfirmDelete');
+            btnConfirm.disabled = true;
+
+            try {
+                const response = await fetch(`/Admin/TheXeThang/Delete/${id}`, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': antiForgeryToken }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    deleteTicketModal.hide();
+                    location.reload();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi xảy ra khi xóa!');
+            } finally {
+                btnConfirm.disabled = false;
+            }
+        }
+
+        // Bộ lọc danh sách vé
+        function filterTable() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            const selectedStatus = document.getElementById('statusFilter').value;
+            const selectedApartment = document.getElementById('apartmentFilter').value;
+            const rows = document.querySelectorAll('#ticketTable tbody tr.ticket-row');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                const status = row.getAttribute('data-status');
+                const apartmentId = row.getAttribute('data-apartment');
+
+                const matchKeyword = text.includes(keyword);
+                const matchStatus = !selectedStatus || status === selectedStatus;
+                const matchApartment = !selectedApartment || apartmentId === selectedApartment;
+
+                if (matchKeyword && matchStatus && matchApartment) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+}

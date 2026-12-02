@@ -1,0 +1,66 @@
+@model QuanLyBaiXe.Web.ViewModels.BaoVe.XuLyCanhBaoViewModel
+@{
+    ViewData["Title"] = $"Xử lý cảnh báo #{Model.MaCanhBao}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card card-station">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-shield-exclamation text-warning me-2"></i>XỬ LÝ CẢNH BÁO AN NINH #{Model.MaCanhBao}</span>
+                <span class="badge bg-danger">@Model.MucDo</span>
+            </div>
+            <div class="card-body p-4">
+                <div class="p-3 bg-dark rounded border border-secondary mb-4">
+                    <div class="mb-2">
+                        <span class="text-muted small">Loại cảnh báo:</span>
+                        <span class="badge bg-secondary ms-2">@Model.LoaiCanhBao</span>
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-muted small">Thời gian phát hiện:</span>
+                        <span class="text-white ms-2">@(Model.ThoiGianTao?.ToString("dd/MM/yyyy HH:mm:ss") ?? "-")</span>
+                    </div>
+                    @if (Model.MaLuotGui.HasValue)
+                    {
+                        <div class="mb-2">
+                            <span class="text-muted small">Mã lượt xe liên quan:</span>
+                            <span class="badge bg-info text-dark ms-2">#@Model.MaLuotGui</span>
+                        </div>
+                    }
+                    <div class="mt-2 text-warning">
+                        <strong>Nội dung:</strong> @Model.NoiDung
+                    </div>
+                </div>
+
+                <form asp-action="XuLy" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="MaCanhBao" />
+                    <input type="hidden" asp-for="LoaiCanhBao" />
+                    <input type="hidden" asp-for="NoiDung" />
+                    <input type="hidden" asp-for="MucDo" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-4">
+                        <label asp-for="KetQuaXuLy" class="form-label fw-semibold text-white"></label>
+                        <textarea asp-for="KetQuaXuLy" class="form-control bg-dark text-white border-secondary" rows="4" placeholder="Nhập ghi chú chi tiết cách thức xử lý sự cố (VD: Đã kiểm tra trực tiếp giấy tờ xe, xác minh người điều khiển và cho xe qua...)" required></textarea>
+                        <span asp-validation-for="KetQuaXuLy" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-3 border-top border-secondary">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Hủy & Quay lại
+                        </a>
+                        <button type="submit" class="btn btn-success fw-bold">
+                            <i class="bi bi-check-circle-fill me-1"></i>Hoàn tất & Đóng Cảnh Báo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

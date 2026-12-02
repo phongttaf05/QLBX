@@ -1,0 +1,332 @@
+@model IEnumerable<QuanLyBaiXe.Web.Models.CanHo>
+@{
+    ViewData["Title"] = "Quản Lý Căn Hộ";
+    var danhSachToaNha = ViewBag.DanhSachToaNha as List<string> ?? new();
+}
+
+@Html.AntiForgeryToken()
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0 text-dark"><i class="bi bi-building text-primary me-2"></i>Quản Lý Căn Hộ</h3>
+        <p class="text-muted small mb-0">Quản lý thông tin căn hộ, tòa nhà, chủ hộ và số lượng cư dân lưu trú</p>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="openCreateModal()">
+        <i class="bi bi-plus-circle me-1"></i>Thêm Căn Hộ Mới
+    </button>
+</div>
+
+<!-- Thẻ lọc & Tìm kiếm -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-3">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Tìm theo số căn hộ, tên chủ hộ, SĐT..." onkeyup="filterTable()" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select id="buildingFilter" class="form-select" onchange="filterTable()">
+                    <option value="">-- Tất cả Tòa nhà --</option>
+                    @foreach (var toa in danhSachToaNha)
+                    {
+                        <option value="@toa">@toa</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bảng Danh sách Căn hộ -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="apartmentTable">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center" style="width: 70px;">Mã</th>
+                        <th>Căn Hộ</th>
+                        <th>Tòa Nhà / Tầng</th>
+                        <th>Chủ Hộ</th>
+                        <th>Số Điện Thoại</th>
+                        <th class="text-center">Số Cư Dân</th>
+                        <th class="text-center" style="width: 150px;">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">Chưa có dữ liệu căn hộ</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr class="apartment-row" data-building="@item.ToaNha">
+                            <td class="text-center fw-bold">#@item.MaCanHo</td>
+                            <td>
+                                <span class="badge bg-primary fs-6 px-3 py-1">@item.SoCanHo</span>
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-dark">@item.ToaNha</div>
+                                <div class="small text-muted">Tầng @item.Tang</div>
+                            </td>
+                            <td class="fw-semibold text-dark">@item.TenChuHo</td>
+                            <td class="small">
+                                @if (!string.IsNullOrEmpty(item.SoDienThoai))
+                                {
+                                    <span><i class="bi bi-telephone me-1 text-secondary"></i>@item.SoDienThoai</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">---</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-info text-dark px-2 py-1">
+                                    <i class="bi bi-people me-1"></i>@(item.CuDans?.Count ?? 0) cư dân
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-outline-warning me-1" onclick="openEditModal(@item.MaCanHo)" title="Sửa thông tin">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="openDeleteModal(@item.MaCanHo, '@item.SoCanHo - @item.ToaNha')" title="Xóa căn hộ">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 1: THÊM / SỬA CĂN HỘ                 -->
+<!-- ========================================== -->
+<div class="modal fade" id="apartmentModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white py-3">
+                <h5 class="modal-title fw-bold" id="apartmentModalTitle">
+                    <i class="bi bi-building-add me-2"></i>Thêm Căn Hộ Mới
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="modalApartmentAlert" class="alert alert-danger d-none py-2 fs-6"></div>
+
+                <form id="apartmentForm">
+                    <input type="hidden" id="MaCanHo" value="0" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="SoCanHo" class="form-label fw-semibold">Số căn hộ <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="SoCanHo" placeholder="VD: A101, B205..." required maxlength="50" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="ToaNha" class="form-label fw-semibold">Tòa nhà <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ToaNha" placeholder="VD: Tòa A, Block B..." required maxlength="100" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="Tang" class="form-label fw-semibold">Tầng số <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="Tang" placeholder="VD: 1, 2, 10..." min="1" max="150" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="SoDienThoai" class="form-label fw-semibold">Số điện thoại chủ hộ</label>
+                            <input type="text" class="form-control" id="SoDienThoai" placeholder="VD: 0912345678" maxlength="20" />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="TenChuHo" class="form-label fw-semibold">Tên chủ hộ <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="TenChuHo" placeholder="Nhập họ tên đầy đủ..." required maxlength="150" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light border-top-0 px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="button" class="btn btn-primary px-4" id="btnSaveApartment" onclick="saveApartment()">
+                    <i class="bi bi-check-circle me-1"></i>Lưu thông tin
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 2: XÁC NHẬN XÓA                      -->
+<!-- ========================================== -->
+<div class="modal fade" id="deleteApartmentModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow text-center">
+            <div class="modal-body p-4">
+                <div class="text-danger mb-3">
+                    <i class="bi bi-exclamation-octagon fs-1"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Xác Nhận Xóa?</h5>
+                <p class="text-muted small mb-3">Bạn có chắc chắn muốn xóa căn hộ <strong id="deleteApartmentName" class="text-dark"></strong> không?</p>
+                <input type="hidden" id="deleteApartmentId" value="0" />
+
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-outline-secondary px-3" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger px-4" id="btnConfirmDelete" onclick="confirmDeleteApartment()">Xóa Ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const apartmentModal = new bootstrap.Modal(document.getElementById('apartmentModal'));
+        const deleteApartmentModal = new bootstrap.Modal(document.getElementById('deleteApartmentModal'));
+        const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // Reset và mở Modal Thêm mới
+        function openCreateModal() {
+            document.getElementById('apartmentForm').reset();
+            document.getElementById('MaCanHo').value = '0';
+            document.getElementById('modalApartmentAlert').classList.add('d-none');
+            document.getElementById('apartmentModalTitle').innerHTML = '<i class="bi bi-building-add me-2"></i>Thêm Căn Hộ Mới';
+            apartmentModal.show();
+        }
+
+        // Lấy dữ liệu qua AJAX và mở Modal Sửa
+        async function openEditModal(id) {
+            document.getElementById('modalApartmentAlert').classList.add('d-none');
+            try {
+                const response = await fetch(`/Admin/CanHo/GetById/${id}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('MaCanHo').value = result.data.maCanHo;
+                    document.getElementById('SoCanHo').value = result.data.soCanHo;
+                    document.getElementById('ToaNha').value = result.data.toaNha;
+                    document.getElementById('Tang').value = result.data.tang;
+                    document.getElementById('TenChuHo').value = result.data.tenChuHo;
+                    document.getElementById('SoDienThoai').value = result.data.soDienThoai || '';
+
+                    document.getElementById('apartmentModalTitle').innerHTML = '<i class="bi bi-pencil-square me-2"></i>Cập Nhật Căn Hộ';
+                    apartmentModal.show();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi kết nối máy chủ!');
+            }
+        }
+
+        // Lưu thông tin căn hộ (Thêm / Sửa) qua AJAX
+        async function saveApartment() {
+            const id = parseInt(document.getElementById('MaCanHo').value);
+            const payload = {
+                MaCanHo: id,
+                SoCanHo: document.getElementById('SoCanHo').value.trim(),
+                ToaNha: document.getElementById('ToaNha').value.trim(),
+                Tang: parseInt(document.getElementById('Tang').value) || null,
+                TenChuHo: document.getElementById('TenChuHo').value.trim(),
+                SoDienThoai: document.getElementById('SoDienThoai').value.trim()
+            };
+
+            const alertDiv = document.getElementById('modalApartmentAlert');
+
+            if (!payload.SoCanHo || !payload.ToaNha || !payload.Tang || !payload.TenChuHo) {
+                alertDiv.innerHTML = 'Vui lòng điền đầy đủ các thông tin bắt buộc (*)!';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+
+            const btnSave = document.getElementById('btnSaveApartment');
+            btnSave.disabled = true;
+
+            try {
+                const response = await fetch('/Admin/CanHo/Save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': antiForgeryToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    apartmentModal.hide();
+                    location.reload();
+                } else {
+                    alertDiv.innerHTML = result.message;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (err) {
+                alertDiv.innerHTML = 'Không thể gửi dữ liệu đến server!';
+                alertDiv.classList.remove('d-none');
+            } finally {
+                btnSave.disabled = false;
+            }
+        }
+
+        // Mở Modal Xác Nhận Xóa
+        function openDeleteModal(id, name) {
+            document.getElementById('deleteApartmentId').value = id;
+            document.getElementById('deleteApartmentName').innerText = name;
+            deleteApartmentModal.show();
+        }
+
+        // Thực thi Xóa qua AJAX
+        async function confirmDeleteApartment() {
+            const id = document.getElementById('deleteApartmentId').value;
+            const btnConfirm = document.getElementById('btnConfirmDelete');
+            btnConfirm.disabled = true;
+
+            try {
+                const response = await fetch(`/Admin/CanHo/Delete/${id}`, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': antiForgeryToken }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    deleteApartmentModal.hide();
+                    location.reload();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi xảy ra khi thực hiện xóa!');
+            } finally {
+                btnConfirm.disabled = false;
+            }
+        }
+
+        // Lọc danh sách theo Tòa nhà & Từ khóa tìm kiếm
+        function filterTable() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            const selectedBuilding = document.getElementById('buildingFilter').value.toLowerCase();
+            const rows = document.querySelectorAll('#apartmentTable tbody tr.apartment-row');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                const building = row.getAttribute('data-building').toLowerCase();
+
+                const matchKeyword = text.includes(keyword);
+                const matchBuilding = !selectedBuilding || building === selectedBuilding;
+
+                if (matchKeyword && matchBuilding) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+}

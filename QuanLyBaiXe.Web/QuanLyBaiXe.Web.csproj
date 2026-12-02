@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Update="App_Data/**" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <ItemGroup>
+  <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+  <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.*">
+    <PrivateAssets>all</PrivateAssets>
+    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+  </PackageReference>
+  <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.*" />
+  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.*">
+    <PrivateAssets>all</PrivateAssets>
+    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+  </PackageReference>
+  <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.31.1" />
+  <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.31.1" />
+  <PackageReference Include="OpenCvSharp4" Version="4.13.0.20260318" />
+  <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.13.0.20260318" />
+</ItemGroup>
+
+</Project>

@@ -1,0 +1,508 @@
+@model IEnumerable<QuanLyBaiXe.Web.Models.PhuongTien>
+@{
+    ViewData["Title"] = "Quản Lý Phương Tiện";
+    var danhSachLoaiXe = ViewBag.DanhSachLoaiXe as List<QuanLyBaiXe.Web.Models.LoaiXe> ?? new();
+    var danhSachCuDan = ViewBag.DanhSachCuDan as List<QuanLyBaiXe.Web.Models.CuDan> ?? new();
+}
+
+@Html.AntiForgeryToken()
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0 text-dark"><i class="bi bi-car-front text-primary me-2"></i>Quản Lý Phương Tiện</h3>
+        <p class="text-muted small mb-0">Quản lý phương tiện gửi xe và danh sách cư dân liên kết (Chủ sở hữu / Ủy quyền)</p>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="openCreateModal()">
+        <i class="bi bi-plus-lg me-1"></i>Đăng Ký Xe Mới
+    </button>
+</div>
+
+<!-- Thẻ lọc & Tìm kiếm -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-3">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Tìm theo biển số, hãng xe, màu xe..." onkeyup="filterTable()" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select id="typeFilter" class="form-select" onchange="filterTable()">
+                    <option value="">-- Tất cả Loại xe --</option>
+                    @foreach (var lx in danhSachLoaiXe)
+                    {
+                        <option value="@lx.MaLoaiXe">@lx.TenLoaiXe</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bảng Danh sách Phương tiện -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="vehicleTable">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center" style="width: 70px;">Mã</th>
+                        <th class="text-center" style="width: 90px;">Hình Ảnh</th>
+                        <th>Biển Số Xe</th>
+                        <th>Loại Xe</th>
+                        <th>Hãng / Màu Xe</th>
+                        <th>Cư Dân Liên Kết</th>
+                        <th class="text-center">Trạng Thái</th>
+                        <th class="text-center" style="width: 140px;">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">Chưa có dữ liệu phương tiện</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr class="vehicle-row" data-type="@item.MaLoaiXe">
+                            <td class="text-center fw-bold">#@item.MaPhuongTien</td>
+                            <td class="text-center">
+                                @if (!string.IsNullOrEmpty(item.AnhPhuongTien))
+                                {
+                                    <img src="@item.AnhPhuongTien" class="rounded border" style="width: 55px; height: 40px; object-fit: cover;" alt="Vehicle" />
+                                }
+                                else
+                                {
+                                    <div class="bg-light text-secondary rounded d-flex align-items-center justify-content-center mx-auto border" style="width: 55px; height: 40px;">
+                                        <i class="bi bi-image fs-5"></i>
+                                    </div>
+                                }
+                            </td>
+                            <td>
+                                <span class="badge bg-dark text-warning fs-6 border border-warning px-3 py-1 font-monospace">
+                                    @item.BienSo
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-2 py-1">
+                                    @(item.MaLoaiXeNavigation?.TenLoaiXe ?? "Chưa rõ")
+                                </span>
+                            </td>
+                            <td class="small">
+                                <div class="fw-semibold text-dark">@(item.HangXe ?? "---")</div>
+                                <div class="text-muted">Màu: @(item.MauXe ?? "---")</div>
+                            </td>
+                            <td>
+                                @if (item.CuDanPhuongTiens != null && item.CuDanPhuongTiens.Any())
+                                {
+                                    <div class="d-flex flex-wrap gap-1">
+                                        @foreach (var cp in item.CuDanPhuongTiens)
+                                        {
+                                            string relBadge = cp.MoiQuanHe switch
+                                            {
+                                                "CHU_SO_HUU" => "bg-success",
+                                                "NGUOI_SU_DUNG" => "bg-info text-dark",
+                                                _ => "bg-secondary"
+                                            };
+
+                                            string relText = cp.MoiQuanHe switch
+                                            {
+                                                "CHU_SO_HUU" => "Chủ sở hữu",
+                                                "NGUOI_SU_DUNG" => "Người dùng",
+                                                _ => "Ủy quyền"
+                                            };
+
+                                            <span class="badge @relBadge small">
+                                                <i class="bi bi-person me-1"></i>@(cp.MaCuDanNavigation?.HoTen) (@relText)
+                                            </span>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Chưa liên kết cư dân</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <span class="badge @(item.TrangThai == "HOAT_DONG" ? "bg-success" : "bg-secondary")">
+                                    @(item.TrangThai == "HOAT_DONG" ? "Hoạt động" : "Tạm khóa")
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-outline-warning me-1" onclick="openEditModal(@item.MaPhuongTien)" title="Sửa thông tin">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="openDeleteModal(@item.MaPhuongTien, '@item.BienSo')" title="Xóa xe">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 1: THÊM / SỬA PHƯƠNG TIỆN            -->
+<!-- ========================================== -->
+<div class="modal fade" id="vehicleModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white py-3">
+                <h5 class="modal-title fw-bold" id="vehicleModalTitle">
+                    <i class="bi bi-car-front-fill me-2"></i>Đăng Ký Phương Tiện Mới
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div id="modalVehicleAlert" class="alert alert-danger d-none py-2 fs-6"></div>
+
+                <form id="vehicleForm" enctype="multipart/form-data">
+                    <input type="hidden" id="MaPhuongTien" name="MaPhuongTien" value="0" />
+                    <input type="hidden" id="AnhPhuongTien" name="AnhPhuongTien" value="" />
+                    <input type="hidden" id="JsonCuDanLienKet" name="JsonCuDanLienKet" value="" />
+
+                    <!-- Thông tin chung phương tiện -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="BienSo" class="form-label fw-semibold">Biển số xe <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control text-uppercase fw-bold text-primary" id="BienSo" name="BienSo" placeholder="VD: 37A12345, 29B19999..." required maxlength="30" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="MaLoaiXe" class="form-label fw-semibold">Loại xe <span class="text-danger">*</span></label>
+                            <select class="form-select" id="MaLoaiXe" name="MaLoaiXe" required>
+                                <option value="">-- Chọn loại xe --</option>
+                                @foreach (var lx in danhSachLoaiXe)
+                                {
+                                    <option value="@lx.MaLoaiXe">@lx.TenLoaiXe</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="HangXe" class="form-label fw-semibold">Hãng xe</label>
+                            <input type="text" class="form-control" id="HangXe" name="HangXe" placeholder="VD: Honda, Toyota..." maxlength="100" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="MauXe" class="form-label fw-semibold">Màu xe</label>
+                            <input type="text" class="form-control" id="MauXe" name="MauXe" placeholder="VD: Đen, Trắng, Đỏ..." maxlength="50" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="TrangThai" class="form-label fw-semibold">Trạng thái</label>
+                            <select class="form-select" id="TrangThai" name="TrangThai">
+                                <option value="HOAT_DONG">Hoạt động (HOAT_DONG)</option>
+                                <option value="TAM_KHOA">Tạm khóa (TAM_KHOA)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-7">
+                            <label for="FileAnhPhuongTien" class="form-label fw-semibold">Ảnh chụp xe</label>
+                            <input type="file" class="form-control" id="FileAnhPhuongTien" name="FileAnhPhuongTien" accept="image/*" onchange="previewImage(this)" />
+                        </div>
+
+                        <div class="col-md-5 text-center">
+                            <img id="imgPreview" src="#" class="rounded border d-none" style="width: 100px; height: 60px; object-fit: cover;" alt="Preview" />
+                            <div id="noImgText" class="text-muted small py-2 bg-light rounded border">Chưa chọn ảnh</div>
+                        </div>
+                    </div>
+
+                    <!-- Quan hệ Cư dân - Phương tiện -->
+                    <div class="border-top pt-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="fw-bold text-dark mb-0"><i class="bi bi-people me-1 text-primary"></i>Liên Kết Cư Dân Sử Dụng Xe</h6>
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addResidentRow()">
+                                <i class="bi bi-plus-lg me-1"></i>Thêm Cư Dân
+                            </button>
+                        </div>
+
+                        <div id="residentRowsContainer">
+                            <!-- Dynamic Resident Rows Added via JS -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light border-top-0 px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="button" class="btn btn-primary px-4" id="btnSaveVehicle" onclick="saveVehicle()">
+                    <i class="bi bi-check-circle me-1"></i>Lưu Xe & Cư Dân
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Template dòng cư dân ẩn dùng cho Javascript Cloning -->
+<div id="residentRowTemplate" class="d-none">
+    <div class="row g-2 align-items-center mb-2 resident-item-row">
+        <div class="col-md-7">
+            <select class="form-select form-select-sm select-resident">
+                <option value="0">-- Chọn cư dân --</option>
+                @foreach (var cd in danhSachCuDan)
+                {
+                    <option value="@cd.MaCuDan">@cd.HoTen - Căn @(cd.MaCanHoNavigation?.SoCanHo ?? "---") (CCCD: @(cd.SoCccd ?? "---"))</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <select class="form-select form-select-sm select-relation">
+                <option value="CHU_SO_HUU">Chủ sở hữu (CHU_SO_HUU)</option>
+                <option value="NGUOI_SU_DUNG">Người sử dụng (NGUOI_SU_DUNG)</option>
+                <option value="DUOC_UY_QUYEN">Được ủy quyền (DUOC_UY_QUYEN)</option>
+            </select>
+        </div>
+        <div class="col-md-1 text-end">
+            <button type="button" class="btn btn-sm btn-outline-danger border-0" onclick="removeResidentRow(this)">
+                <i class="bi bi-x-circle-fill"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL 2: XÁC NHẬN XÓA                      -->
+<!-- ========================================== -->
+<div class="modal fade" id="deleteVehicleModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow text-center">
+            <div class="modal-body p-4">
+                <div class="text-danger mb-3">
+                    <i class="bi bi-exclamation-octagon fs-1"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Xác Nhận Xóa?</h5>
+                <p class="text-muted small mb-3">Bạn có chắc chắn muốn xóa xe biển số <strong id="deleteVehiclePlate" class="text-dark"></strong> khỏi hệ thống?</p>
+                <input type="hidden" id="deleteVehicleId" value="0" />
+
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-outline-secondary px-3" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger px-4" id="btnConfirmDelete" onclick="confirmDeleteVehicle()">Xóa Ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const vehicleModal = new bootstrap.Modal(document.getElementById('vehicleModal'));
+        const deleteVehicleModal = new bootstrap.Modal(document.getElementById('deleteVehicleModal'));
+        const antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // Preview ảnh phương tiện
+        function previewImage(input) {
+            const imgPreview = document.getElementById('imgPreview');
+            const noImgText = document.getElementById('noImgText');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    imgPreview.src = e.target.result;
+                    imgPreview.classList.remove('d-none');
+                    noImgText.classList.add('d-none');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Thêm dòng chọn cư dân
+        function addResidentRow(selectedMaCuDan = 0, selectedMoiQuanHe = "CHU_SO_HUU") {
+            const container = document.getElementById('residentRowsContainer');
+            const templateHtml = document.getElementById('residentRowTemplate').innerHTML;
+            
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = templateHtml;
+            const newRow = tempDiv.firstElementChild;
+
+            if (selectedMaCuDan > 0) {
+                newRow.querySelector('.select-resident').value = selectedMaCuDan;
+                newRow.querySelector('.select-relation').value = selectedMoiQuanHe;
+            }
+
+            container.appendChild(newRow);
+        }
+
+        // Xóa dòng cư dân
+        function removeResidentRow(btn) {
+            btn.closest('.resident-item-row').remove();
+        }
+
+        // Reset & Mở Modal Đăng ký xe
+        function openCreateModal() {
+            document.getElementById('vehicleForm').reset();
+            document.getElementById('MaPhuongTien').value = '0';
+            document.getElementById('AnhPhuongTien').value = '';
+            document.getElementById('residentRowsContainer').innerHTML = '';
+            document.getElementById('imgPreview').classList.add('d-none');
+            document.getElementById('noImgText').classList.remove('d-none');
+            document.getElementById('modalVehicleAlert').classList.add('d-none');
+            
+            // Mặc định tạo sẵn 1 dòng thêm cư dân
+            addResidentRow();
+
+            document.getElementById('vehicleModalTitle').innerHTML = '<i class="bi bi-car-front-fill me-2"></i>Đăng Ký Phương Tiện Mới';
+            vehicleModal.show();
+        }
+
+        // Lấy dữ liệu xe & danh sách cư dân qua AJAX và mở Modal Sửa
+        async function openEditModal(id) {
+            document.getElementById('modalVehicleAlert').classList.add('d-none');
+            document.getElementById('residentRowsContainer').innerHTML = '';
+
+            try {
+                const response = await fetch(`/Admin/PhuongTien/GetById/${id}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('MaPhuongTien').value = result.data.maPhuongTien;
+                    document.getElementById('BienSo').value = result.data.bienSo;
+                    document.getElementById('MaLoaiXe').value = result.data.maLoaiXe;
+                    document.getElementById('HangXe').value = result.data.hangXe || '';
+                    document.getElementById('MauXe').value = result.data.mauXe || '';
+                    document.getElementById('AnhPhuongTien').value = result.data.anhPhuongTien || '';
+                    document.getElementById('TrangThai').value = result.data.trangThai;
+
+                    // Hiển thị Thumbnail ảnh xe
+                    const imgPreview = document.getElementById('imgPreview');
+                    const noImgText = document.getElementById('noImgText');
+                    if (result.data.anhPhuongTien) {
+                        imgPreview.src = result.data.anhPhuongTien;
+                        imgPreview.classList.remove('d-none');
+                        noImgText.classList.add('d-none');
+                    } else {
+                        imgPreview.classList.add('d-none');
+                        noImgText.classList.remove('d-none');
+                    }
+
+                    // Tải danh sách cư dân liên kết vào form
+                    if (result.data.danhSachCuDan && result.data.danhSachCuDan.length > 0) {
+                        result.data.danhSachCuDan.forEach(item => {
+                            addResidentRow(item.maCuDan, item.moiQuanHe);
+                        });
+                    } else {
+                        addResidentRow();
+                    }
+
+                    document.getElementById('vehicleModalTitle').innerHTML = '<i class="bi bi-pencil-square me-2"></i>Cập Nhật Phương Tiện';
+                    vehicleModal.show();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi kết nối máy chủ!');
+            }
+        }
+
+        // Lưu thông tin phương tiện và quan hệ cư dân qua AJAX
+        async function saveVehicle() {
+            // Tổng hợp dữ liệu cư dân liên kết từ các dòng dynamic
+            const residentItems = [];
+            const rows = document.querySelectorAll('#residentRowsContainer .resident-item-row');
+            rows.forEach(row => {
+                const maCuDan = parseInt(row.querySelector('.select-resident').value) || 0;
+                const moiQuanHe = row.querySelector('.select-relation').value;
+                if (maCuDan > 0) {
+                    residentItems.push({ MaCuDan: maCuDan, MoiQuanHe: moiQuanHe });
+                }
+            });
+
+            document.getElementById('JsonCuDanLienKet').value = JSON.stringify(residentItems);
+
+            const formElement = document.getElementById('vehicleForm');
+            const formData = new FormData(formElement);
+            const alertDiv = document.getElementById('modalVehicleAlert');
+            const btnSave = document.getElementById('btnSaveVehicle');
+
+            if (!formData.get('BienSo') || !formData.get('MaLoaiXe')) {
+                alertDiv.innerHTML = 'Vui lòng nhập Biển số xe và chọn Loại xe!';
+                alertDiv.classList.remove('d-none');
+                return;
+            }
+
+            btnSave.disabled = true;
+
+            try {
+                const response = await fetch('/Admin/PhuongTien/Save', {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': antiForgeryToken },
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    vehicleModal.hide();
+                    location.reload();
+                } else {
+                    alertDiv.innerHTML = result.message;
+                    alertDiv.classList.remove('d-none');
+                }
+            } catch (err) {
+                alertDiv.innerHTML = 'Có lỗi xảy ra khi truyền dữ liệu!';
+                alertDiv.classList.remove('d-none');
+            } finally {
+                btnSave.disabled = false;
+            }
+        }
+
+        // Mở Modal Xác Nhận Xóa
+        function openDeleteModal(id, plate) {
+            document.getElementById('deleteVehicleId').value = id;
+            document.getElementById('deleteVehiclePlate').innerText = plate;
+            deleteVehicleModal.show();
+        }
+
+        // Thực thi Xóa phương tiện qua AJAX
+        async function confirmDeleteVehicle() {
+            const id = document.getElementById('deleteVehicleId').value;
+            const btnConfirm = document.getElementById('btnConfirmDelete');
+            btnConfirm.disabled = true;
+
+            try {
+                const response = await fetch(`/Admin/PhuongTien/Delete/${id}`, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': antiForgeryToken }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    deleteVehicleModal.hide();
+                    location.reload();
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                alert('Có lỗi xảy ra khi thực hiện xóa!');
+            } finally {
+                btnConfirm.disabled = false;
+            }
+        }
+
+        // Bộ lọc bảng tìm kiếm
+        function filterTable() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            const selectedType = document.getElementById('typeFilter').value;
+            const rows = document.querySelectorAll('#vehicleTable tbody tr.vehicle-row');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                const typeId = row.getAttribute('data-type');
+
+                const matchKeyword = text.includes(keyword);
+                const matchType = !selectedType || typeId === selectedType;
+
+                if (matchKeyword && matchType) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,138 @@
+@model QuanLyBaiXe.Web.ViewModels.CuDan.HoSoCuDanViewModel
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<div class="row g-4">
+    <!-- Thống kê nhanh -->
+    <div class="col-12">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card bg-primary text-white p-3 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-uppercase small fw-semibold opacity-75">Phương tiện liên kết</div>
+                            <h2 class="fw-bold mb-0 mt-1">@Model.TongPhuongTien</h2>
+                        </div>
+                        <i class="bi bi-car-front fs-1 opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-success text-white p-3 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-uppercase small fw-semibold opacity-75">Vé tháng hiệu lực</div>
+                            <h2 class="fw-bold mb-0 mt-1">@Model.TongVeThangHieuLuc</h2>
+                        </div>
+                        <i class="bi bi-card-checklist fs-1 opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-warning text-dark p-3 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-uppercase small fw-semibold">Xe đang trong bãi</div>
+                            <h2 class="fw-bold mb-0 mt-1">@Model.TongLuotGuiDangTrongBai</h2>
+                        </div>
+                        <i class="bi bi-p-square-fill fs-1 text-dark opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông tin cư dân & tài khoản -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center py-3">
+                <span class="fs-5 text-primary"><i class="bi bi-person-lines-fill me-2"></i>Thông tin cá nhân</span>
+                <span class="badge @(Model.TrangThaiCuDan == "DANG_O" ? "bg-success" : "bg-secondary")">
+                    @(Model.TrangThaiCuDan ?? "Chưa xác định")
+                </span>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <label class="col-sm-4 text-muted">Họ và tên:</label>
+                    <div class="col-sm-8 fw-semibold text-dark">@(Model.HoTen ?? "Chưa cập nhật")</div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-4 text-muted">Số CCCD / Định danh:</label>
+                    <div class="col-sm-8 fw-semibold">@(Model.SoCccd ?? "Chưa cập nhật")</div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-4 text-muted">Số điện thoại:</label>
+                    <div class="col-sm-8">@(Model.SoDienThoaiCuDan ?? Model.SoDienThoai ?? "Chưa cập nhật")</div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-4 text-muted">Email liên hệ:</label>
+                    <div class="col-sm-8">@(Model.EmailCuDan ?? Model.Email ?? "Chưa cập nhật")</div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-4 text-muted">Quan hệ chủ hộ:</label>
+                    <div class="col-sm-8">
+                        @if (Model.LaChuHo == true)
+                        {
+                            <span class="badge bg-primary">Chủ hộ</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Thành viên căn hộ</span>
+                        }
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="row mb-3">
+                    <label class="col-sm-4 text-muted">Tên đăng nhập:</label>
+                    <div class="col-sm-8 text-primary fw-bold">@Model.TenDangNhap</div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-4 text-muted">Ngày tạo tài khoản:</label>
+                    <div class="col-sm-8">@(Model.NgayTao?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")</div>
+                </div>
+                <div class="mt-4">
+                    <a asp-action="DoiMatKhau" class="btn btn-outline-primary">
+                        <i class="bi bi-shield-lock me-1"></i>Đổi mật khẩu tài khoản
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông tin căn hộ liên kết -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-header py-3">
+                <span class="fs-5 text-primary"><i class="bi bi-building me-2"></i>Căn hộ liên kết</span>
+            </div>
+            <div class="card-body">
+                @if (Model.MaCanHo.HasValue)
+                {
+                    <div class="text-center p-4 bg-light rounded-3 mb-3 border">
+                        <i class="bi bi-door-open-fill text-primary" style="font-size: 3rem;"></i>
+                        <h3 class="fw-bold text-dark mt-2 mb-1">Phòng @Model.SoCanHo</h3>
+                        <div class="text-muted">Tòa nhà: <strong>@Model.ToaNha</strong> | Tầng: <strong>@Model.Tang</strong></div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-5 text-muted">Chủ hộ:</div>
+                        <div class="col-7 fw-semibold">@(Model.TenChuHo ?? "N/A")</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-5 text-muted">SĐT Chủ hộ:</div>
+                        <div class="col-7">@(Model.SoDienThoaiChuHo ?? "N/A")</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>Tài khoản của bạn hiện chưa được gắn với căn hộ cụ thể nào. Vui lòng liên hệ Ban Quản Lý tòa nhà.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

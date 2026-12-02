@@ -1,0 +1,29 @@
+@using QuanLyBaiXe.Web.Models
+@model IReadOnlyList<LanXe>
+
+@foreach (var cong in Model.GroupBy(l => l.Huong))
+{
+    var laCongVao = cong.Key == LanXe.CongVao;
+    var action = laCongVao ? "CongVao" : "CongRa";
+    <section class="mb-4">
+        <h2 class="h5 mb-3">@(laCongVao ? "Cổng vào" : "Cổng ra")</h2>
+        <div class="row g-3">
+            @foreach (var lan in cong)
+            {
+                <div class="col-sm-6">
+                    <a asp-action="@action" asp-route-maLan="@lan.MaLan"
+                       class="card card-station text-decoration-none p-4">
+                        <span class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="h5 text-light mb-0">@lan.TenLan</span>
+                            @if (lan.LaLanTongHop)
+                            {
+                                <span class="small text-info">Ô tô và xe máy</span>
+                            }
+                            <i class="bi bi-arrow-right text-info" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+}

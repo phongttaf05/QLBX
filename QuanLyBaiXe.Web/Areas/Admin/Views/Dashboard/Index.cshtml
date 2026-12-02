@@ -1,0 +1,240 @@
+@model QuanLyBaiXe.Web.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard Thống kê";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0 text-dark"><i class="bi bi-speedometer2 text-primary me-2"></i>Tổng Quan Bãi Xe</h3>
+    <span class="badge bg-white text-dark shadow-sm px-3 py-2 border fs-6">
+        <i class="bi bi-calendar3 me-2 text-primary"></i>Hôm nay: @DateTime.Now.ToString("dd/MM/yyyy")
+    </span>
+</div>
+
+<!-- KPI Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm border-start border-primary border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">XE ĐANG TRONG BÃI</p>
+                        <h3 class="fw-bold text-primary mb-0">@Model.TongXeTrongBai</h3>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-p-square text-primary fs-3"></i>
+                    </div>
+                </div>
+                <div class="mt-2 small text-muted">
+                    <span class="me-2"><i class="bi bi-bicycle me-1"></i>Xe máy: <strong>@Model.XeMayTrongBai</strong></span>
+                    <span><i class="bi bi-car-front me-1"></i>Ô tô: <strong>@Model.OtoTrongBai</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm border-start border-success border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">DOANH THU HÔM NAY</p>
+                        <h3 class="fw-bold text-success mb-0">@Model.DoanhThuHomNay.ToString("N0") <small class="fs-6">đ</small></h3>
+                    </div>
+                    <div class="bg-success bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-cash-stack text-success fs-3"></i>
+                    </div>
+                </div>
+                <div class="mt-2 small text-muted">
+                    <span>Tháng này: <strong>@Model.DoanhThuThangNay.ToString("N0") đ</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm border-start border-info border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">VÉ THÁNG HIỆU LỰC</p>
+                        <h3 class="fw-bold text-info mb-0">@Model.VeThangDangHiuLuc</h3>
+                    </div>
+                    <div class="bg-info bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-card-checklist text-info fs-3"></i>
+                    </div>
+                </div>
+                <div class="mt-2 small text-muted">
+                    <span>Vào hôm nay: <strong>@Model.LuotVaoHomNay</strong> lượt</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm border-start border-danger border-4 rounded-3">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small fw-semibold mb-1">CẢNH BÁO CHỜ XỬ LÝ</p>
+                        <h3 class="fw-bold text-danger mb-0">@Model.CanhBaoChuaXuLy</h3>
+                    </div>
+                    <div class="bg-danger bg-opacity-10 p-3 rounded-circle">
+                        <i class="bi bi-exclamation-triangle text-danger fs-3"></i>
+                    </div>
+                </div>
+                <div class="mt-2 small text-muted">
+                    <span>Ra hôm nay: <strong>@Model.LuotRaHomNay</strong> lượt</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts & Data Section -->
+<div class="row g-4 mb-4">
+    <!-- Chart: Revenue 7 days -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3 border-0">
+                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-graph-up-arrow text-primary me-2"></i>Biểu Đồ Doanh Thu 7 Ngày Gần Nhất</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart" height="110"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Methods Breakdown -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3 border-0">
+                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-pie-chart text-success me-2"></i>Phương Thức Thanh Toán</h6>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-center">
+                <div class="mb-3 p-3 bg-light rounded border">
+                    <span class="text-muted small d-block">TIỀN MẶT</span>
+                    <h5 class="fw-bold text-dark mb-0">@Model.DoanhThuTienMat.ToString("N0") VNĐ</h5>
+                </div>
+                <div class="p-3 bg-light rounded border">
+                    <span class="text-muted small d-block">CHUYỂN KHOẢN / VÍ ĐIỆN TỬ</span>
+                    <h5 class="fw-bold text-primary mb-0">@Model.DoanhThuChuyenKhoan.ToString("N0") VNĐ</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Logs & Alerts Table -->
+<div class="row g-4">
+    <!-- Recent Parking Logs -->
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-0">
+                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-clock-history text-primary me-2"></i>Lượt Xe Vào/Ra Mới Nhất</h6>
+                <a asp-area="Admin" asp-controller="LuotGuiXe" asp-action="Index" class="btn btn-sm btn-outline-primary">Xem tất cả</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Biển số</th>
+                            <th>Loại xe</th>
+                            <th>Loại vé</th>
+                            <th>Thời gian vào</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.LuotGuiGanDay)
+                        {
+                            <tr>
+                                <td class="fw-bold text-primary">@item.BienSo</td>
+                                <td>@item.LoaiXe</td>
+                                <td>
+                                    <span class="badge @(item.LoaiVe == "VE_THANG" ? "bg-info" : "bg-secondary")">
+                                        @(item.LoaiVe == "VE_THANG" ? "Vé tháng" : "Vé lượt")
+                                    </span>
+                                </td>
+                                <td class="small">@item.ThoiGianVao.ToString("dd/MM HH:mm")</td>
+                                <td>
+                                    @if (item.TrangThaiLuot == "TRONG_BAI")
+                                    {
+                                        <span class="badge bg-success">Trong bãi</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Đã ra</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Alerts -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-0">
+                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-bell text-danger me-2"></i>Cảnh Báo Chưa Xử Lý</h6>
+                <a asp-area="Admin" asp-controller="CanhBao" asp-action="Index" class="btn btn-sm btn-outline-danger">Xem tất cả</a>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    @if (!Model.CanhBaoMoi.Any())
+                    {
+                        <li class="list-group-item text-center text-muted py-4">Không có cảnh báo mới phát sinh</li>
+                    }
+                    @foreach (var alert in Model.CanhBaoMoi)
+                    {
+                        <li class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <span class="badge bg-danger">@alert.LoaiCanhBao</span>
+                                <small class="text-muted">@alert.ThoiGianTao.ToString("HH:mm dd/MM")</small>
+                            </div>
+                            <p class="mb-0 small text-dark">@alert.NoiDung</p>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        const revenueChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: @Json.Serialize(Model.ChartLabels),
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: @Json.Serialize(Model.ChartRevenueData),
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#0d6efd'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) { return value.toLocaleString('vi-VN') + ' đ'; }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}
